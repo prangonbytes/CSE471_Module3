@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="260" viewBox="0 0 420 260">
+ <defs><linearGradient id="satin" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#071e4d"/><stop offset=".24" stop-color="#174a91"/><stop offset=".43" stop-color="#9bbbe7"/><stop offset=".58" stop-color="#245aab"/><stop offset=".8" stop-color="#0d2c65"/><stop offset="1" stop-color="#071735"/></linearGradient><filter id="shadow"><feGaussianBlur stdDeviation="6"/></filter><clipPath id="panel"><path d="M30 70 Q110 10 210 47 T390 70 L382 190 Q285 235 200 202 T30 190Z"/></clipPath></defs>
+ <path d="M30 77 Q110 17 210 54 T390 77 L382 197 Q285 242 200 209 T30 197Z" fill="#071735" opacity=".3" filter="url(#shadow)"/>
+ <g clip-path="url(#panel)"><rect x="20" y="30" width="390" height="190" fill="url(#satin)"/><path d="M-10 160 Q110 36 210 95 T440 75" fill="none" stroke="#d7e8ff" stroke-width="24" opacity=".15"/><path d="M-10 175 Q110 51 210 110 T440 90" fill="none" stroke="#fff" stroke-width="4" opacity=".25"/><path d="M0 205 Q150 75 280 142 T450 126" fill="none" stroke="#030d26" stroke-width="18" opacity=".25"/></g>
+ <path d="M30 70 Q110 10 210 47 T390 70" fill="none" stroke="#d7e8ff" stroke-width="2" opacity=".42"/>
+</svg>

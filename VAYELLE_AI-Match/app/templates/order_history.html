@@ -1,0 +1,85 @@
+{% extends "base.html" %}
+{% block title %}Order History — VAYELLE{% endblock %}
+
+{% block extra_head %}
+<style>
+.orders-table { width:100%; border-collapse:collapse; }
+.orders-table th { background:var(--surface); padding:12px 16px; text-align:left; font-size:0.8rem; font-weight:700; text-transform:uppercase; letter-spacing:.06em; color:var(--text-muted); border-bottom:2px solid var(--border); }
+.orders-table td { padding:14px 16px; border-bottom:1px solid var(--border); font-size:0.875rem; vertical-align:middle; }
+.orders-table tr:hover td { background:var(--bg); }
+.status-badge { padding:3px 10px; border-radius:12px; font-size:0.75rem; font-weight:700; }
+.status-success { background:#d1fae5; color:#065f46; }
+.status-pending { background:#fef9c3; color:#854d0e; }
+.status-fail { background:#fee2e2; color:#991b1b; }
+.empty-orders { text-align:center; padding:80px 24px; color:var(--text-muted); }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="container" style="padding:40px 24px;">
+  <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:24px;flex-wrap:wrap;gap:12px;">
+    <div>
+      <h2 style="font-weight:800;color:var(--text-heading);">📦 Order History</h2>
+      <p style="color:var(--text-muted);">Your VAYELLE purchase history.</p>
+    </div>
+    <a href="{{ url_for('main.checkout') }}" class="btn btn-primary">New Order</a>
+  </div>
+
+  {% if orders %}
+    <div style="overflow-x:auto;border-radius:14px;border:1px solid var(--border);">
+      <table class="orders-table">
+        <thead>
+          <tr>
+            <th>Transaction ID</th>
+            <th>Shoe</th>
+            <th>Size</th>
+            <th>Amount</th>
+            <th>Payment</th>
+            <th>Order</th>
+            <th>Date</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for order in orders %}
+            <tr>
+              <td>
+                <span style="font-family:monospace;font-size:0.8rem;color:var(--text-muted);">
+                  {{ order.tran_id or '—' }}
+                </span>
+              </td>
+              <td>{{ order.shoe_name or order.get('val_id') or '—' }}</td>
+              <td>{% if order.size_eu %}EU {{ order.size_eu }}{% else %}—{% endif %}</td>
+              <td style="font-weight:700;color:var(--accent);">৳{{ "{:,.0f}".format(order.amount|default(0)|float) }}</td>
+              <td>
+                <span class="status-badge {% if order.status in ['VALID','success','PAID'] %}status-success{% elif order.status in ['FAILED','failed','CANCELLED','INIT_FAILED'] %}status-fail{% else %}status-pending{% endif %}">
+                  {{ order.payment_status or order.status or 'unknown' }}
+                </span>
+              </td>
+              <td>
+                {% set ord_status = order.order_status or ('CONFIRMED' if order.status in ['VALID','success','PAID'] else ('UNCONFIRMED' if order.status in ['FAILED','failed','CANCELLED','INIT_FAILED'] else 'PENDING')) %}
+                <span class="status-badge {% if ord_status == 'CONFIRMED' %}status-success{% elif ord_status == 'UNCONFIRMED' %}status-fail{% else %}status-pending{% endif %}">
+                  {{ ord_status }}
+                </span>
+              </td>
+              <td style="color:var(--text-muted);">
+                {% if order.created_at %}
+                  {{ order.created_at.strftime('%b %d, %Y') if order.created_at.strftime is defined else order.created_at }}
+                {% else %}
+                  —
+                {% endif %}
+              </td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  {% else %}
+    <div class="empty-orders">
+      <div style="font-size:4rem;margin-bottom:16px;">📦</div>
+      <h3 style="margin-bottom:8px;">No orders yet</h3>
+      <p>Your completed orders will appear here.</p>
+      <a href="{{ url_for('main.explore') }}" class="btn btn-accent" style="margin-top:16px;">Explore Shoes</a>
+    </div>
+  {% endif %}
+</div>
+{% endblock %}

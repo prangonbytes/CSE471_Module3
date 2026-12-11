@@ -1,0 +1,293 @@
+{% extends "base.html" %}
+{% block title %}Peel-off &amp; Paint Art Studio — VAYELLE{% endblock %}
+
+{% block extra_head %}
+<style>
+  .vy-peel-hero {
+    background: linear-gradient(135deg, #0F172A 0%, #1E293B 55%, #334155 100%);
+    color: #FAFAF8;
+    border-radius: 24px;
+    padding: clamp(28px, 4vw, 48px);
+    margin: 24px auto 28px;
+    max-width: 1280px;
+    position: relative;
+    overflow: hidden;
+    border: 1px solid rgba(212, 175, 55, 0.28);
+  }
+  .vy-peel-kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.72rem;
+    font-weight: 850;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    color: #FCD34D;
+    margin-bottom: 10px;
+  }
+  .vy-peel-hero h1 {
+    font-size: clamp(1.75rem, 3vw, 2.55rem);
+    font-weight: 850;
+    letter-spacing: -0.03em;
+    margin: 0 0 12px;
+    color: #FFFFFF;
+  }
+  .vy-peel-hero p {
+    max-width: 680px;
+    font-size: 0.96rem;
+    line-height: 1.6;
+    color: #CBD5E1;
+    margin: 0 0 22px;
+  }
+  .vy-peel-modes-legend {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    max-width: 820px;
+  }
+  @media (max-width: 680px) {
+    .vy-peel-modes-legend { grid-template-columns: 1fr; }
+  }
+  .vy-peel-mode-pill {
+    background: rgba(255, 255, 255, 0.07);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 14px;
+    padding: 13px 16px;
+  }
+  .vy-peel-mode-pill strong {
+    display: block;
+    font-size: 0.84rem;
+    color: #FDE68A;
+    margin-bottom: 4px;
+  }
+  .vy-peel-mode-pill span {
+    font-size: 0.78rem;
+    color: #E2E8F0;
+    line-height: 1.45;
+  }
+  .vy-peel-gallery-wrap {
+    max-width: 1280px;
+    margin: 0 auto 64px;
+    padding: 0 20px;
+  }
+  .vy-peel-section-head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+  }
+  .vy-peel-section-head h2 {
+    margin: 0;
+    font-size: 1.35rem;
+    font-weight: 850;
+    color: #0F172A;
+    letter-spacing: -0.02em;
+  }
+  .vy-peel-section-head span {
+    font-size: 0.82rem;
+    color: #64748B;
+  }
+  .vy-peel-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+  }
+  @media (max-width: 840px) {
+    .vy-peel-grid { grid-template-columns: 1fr; }
+  }
+  .vy-peel-card {
+    background: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-radius: 20px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+  }
+  .vy-peel-card:hover {
+    transform: translateY(-3px);
+    border-color: #D4AF37;
+    box-shadow: 0 18px 40px rgba(15, 23, 42, 0.10);
+  }
+  .vy-peel-card-media {
+    background: radial-gradient(circle at 50% 45%, #FFFFFF 0%, #F1F5F9 100%);
+    aspect-ratio: 16 / 10;
+    display: grid;
+    place-items: center;
+    position: relative;
+    padding: 18px;
+    border-bottom: 1px solid #E2E8F0;
+  }
+  .vy-peel-card-media img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+  }
+  .vy-peel-compat-badges {
+    position: absolute;
+    top: 14px;
+    left: 14px;
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .vy-peel-badge {
+    font-size: 0.65rem;
+    font-weight: 800;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: #0F172A;
+    color: #FAFAF8;
+  }
+  .vy-peel-badge.is-gold {
+    background: #FEF3C7;
+    color: #92400E;
+    border: 1px solid #FCD34D;
+  }
+  .vy-peel-card-body {
+    padding: 20px 22px 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    flex: 1;
+  }
+  .vy-peel-card-top {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .vy-peel-card-top h3 {
+    margin: 0;
+    font-size: 1.18rem;
+    font-weight: 850;
+    color: #0F172A;
+  }
+  .vy-peel-price {
+    font-size: 0.96rem;
+    font-weight: 800;
+    color: #747966;
+  }
+  .vy-peel-tagline {
+    margin: 0;
+    font-size: 0.84rem;
+    color: #475569;
+    line-height: 1.5;
+  }
+  .vy-peel-panel-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .vy-peel-panel-tag {
+    font-size: 0.7rem;
+    font-weight: 700;
+    color: #334155;
+    background: #F8FAFC;
+    border: 1px solid #E2E8F0;
+    border-radius: 999px;
+    padding: 4px 10px;
+  }
+  .vy-peel-card-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: auto;
+    padding-top: 6px;
+  }
+  .vy-peel-cta {
+    flex: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: #0F172A;
+    color: #FFFFFF;
+    text-decoration: none;
+    border-radius: 10px;
+    padding: 11px 16px;
+    font-size: 0.82rem;
+    font-weight: 800;
+    transition: background 0.16s ease;
+  }
+  .vy-peel-cta:hover {
+    background: #B84E31;
+    color: #FFFFFF;
+  }
+  .vy-peel-cta-sec {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: #F8FAFC;
+    color: #0F172A;
+    border: 1px solid #CBD5E1;
+    text-decoration: none;
+    border-radius: 10px;
+    padding: 11px 14px;
+    font-size: 0.8rem;
+    font-weight: 750;
+  }
+  .vy-peel-cta-sec:hover {
+    border-color: #0F172A;
+  }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="vy-peel-gallery-wrap">
+  <section class="vy-peel-hero">
+    <div class="vy-peel-kicker">Dedicated Customization Atelier</div>
+    <h1>PEEL-OFF &amp; PAINT ART STUDIO</h1>
+    <p>
+      Curated exclusively for four multi-panel VAYELLE sneakers engineered with fitted 3D overlay skins and UV-mapped artwork panels.
+    </p>
+    <div class="vy-peel-modes-legend">
+      <div class="vy-peel-mode-pill">
+        <strong>A. Peel-off Material</strong>
+        <span>Separate curved decorative material skins with realistic thickness and tactile weave fitted over each panel.</span>
+      </div>
+      <div class="vy-peel-mode-pill">
+        <strong>B. Paint Art</strong>
+        <span>Artistic illustrations, cartoon motifs, and murals applied directly onto the shoe panel surface.</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="vy-peel-section-head">
+    <h2>Select a Compatible Sneaker (4 Models)</h2>
+    <span>Only sneakers with panel-separated Peel-off overlay geometry are shown here.</span>
+  </div>
+
+  <div class="vy-peel-grid" id="peelOffGalleryGrid">
+    {% for shoe in compatible_sneakers %}
+    <article class="vy-peel-card" data-peel-shoe-id="{{ shoe.id }}">
+      <div class="vy-peel-card-media">
+        <div class="vy-peel-compat-badges">
+          <span class="vy-peel-badge">Peel-off Material</span>
+          <span class="vy-peel-badge is-gold">Paint Art</span>
+        </div>
+        <img src="{{ shoe.preview_image }}" alt="{{ shoe.name }} 3D preview" loading="lazy">
+      </div>
+      <div class="vy-peel-card-body">
+        <div class="vy-peel-card-top">
+          <h3>{{ shoe.name }}</h3>
+          <span class="vy-peel-price">&#2547;{{ "{:,.0f}".format(shoe.base_price) }}</span>
+        </div>
+        <p class="vy-peel-tagline">{{ shoe.tagline }}</p>
+        <div class="vy-peel-panel-tags">
+          {% for panel_label in shoe.panels %}
+          <span class="vy-peel-panel-tag">{{ panel_label }}</span>
+          {% endfor %}
+        </div>
+        <div class="vy-peel-card-actions">
+          <a href="{{ url_for('main.peel_off_studio', shoe_id=shoe.id) }}" class="vy-peel-cta">Customize Peel-off &amp; Paint Art</a>
+          <a href="{{ url_for('main.viewer', shoe_id=shoe.id, workspace='peel_off', tab='peel_paint') }}" class="vy-peel-cta-sec">Full 3D</a>
+        </div>
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

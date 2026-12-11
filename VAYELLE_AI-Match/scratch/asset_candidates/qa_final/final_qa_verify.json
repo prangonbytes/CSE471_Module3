@@ -1,0 +1,495 @@
+{
+  "sneaker/ctar0403_shoe.glb": {
+    "load_time_s": 1.05,
+    "initial_materials": {
+      "Sole": "#ffffff",
+      "Insole": "#cccccc",
+      "Main_Body": "#ffffff",
+      "Main_Shoe_Inside": "#ffffff",
+      "Laces": "#ffffff",
+      "Tag": "#cccccc",
+      "Flap": "#ffffff"
+    },
+    "meshes": [
+      {
+        "name": "Plane040",
+        "visible": true
+      },
+      {
+        "name": "Plane040_1",
+        "visible": true
+      },
+      {
+        "name": "Plane040_2",
+        "visible": true
+      },
+      {
+        "name": "Plane040_3",
+        "visible": true
+      },
+      {
+        "name": "Laces005",
+        "visible": true
+      },
+      {
+        "name": "Shoe_Flap008",
+        "visible": true
+      },
+      {
+        "name": "Shoe_Flap009",
+        "visible": true
+      }
+    ],
+    "isolated_tests": [
+      {
+        "target": "Main_Body",
+        "set_hex": "#b91c1c",
+        "api_returned": true,
+        "actually_changed": [
+          "Main_Body"
+        ],
+        "verified_unchanged": [
+          "Sole",
+          "Insole",
+          "Main_Shoe_Inside",
+          "Laces",
+          "Tag",
+          "Flap"
+        ],
+        "isolated_pass": true,
+        "screenshot": {
+          "file": "qa_final/final_ctar_upper.png",
+          "bytes": 86241
+        }
+      },
+      {
+        "target": "Sole",
+        "set_hex": "#111827",
+        "api_returned": true,
+        "actually_changed": [
+          "Sole"
+        ],
+        "verified_unchanged": [
+          "Insole",
+          "Main_Body",
+          "Main_Shoe_Inside",
+          "Laces",
+          "Tag",
+          "Flap"
+        ],
+        "isolated_pass": true,
+        "screenshot": {
+          "file": "qa_final/final_ctar_sole.png",
+          "bytes": 88206
+        }
+      },
+      {
+        "target": "Laces",
+        "set_hex": "#2563eb",
+        "api_returned": true,
+        "actually_changed": [
+          "Laces"
+        ],
+        "verified_unchanged": [
+          "Sole",
+          "Insole",
+          "Main_Body",
+          "Main_Shoe_Inside",
+          "Tag",
+          "Flap"
+        ],
+        "isolated_pass": true,
+        "screenshot": {
+          "file": "qa_final/final_ctar_laces.png",
+          "bytes": 68351
+        }
+      },
+      {
+        "target": "Flap",
+        "set_hex": "#16a34a",
+        "api_returned": true,
+        "actually_changed": [
+          "Flap"
+        ],
+        "verified_unchanged": [
+          "Sole",
+          "Insole",
+          "Main_Body",
+          "Main_Shoe_Inside",
+          "Laces",
+          "Tag"
+        ],
+        "isolated_pass": true,
+        "screenshot": null
+      },
+      {
+        "target": "Tag",
+        "set_hex": "#eab308",
+        "api_returned": true,
+        "actually_changed": [
+          "Tag"
+        ],
+        "verified_unchanged": [
+          "Sole",
+          "Insole",
+          "Main_Body",
+          "Main_Shoe_Inside",
+          "Laces",
+          "Flap"
+        ],
+        "isolated_pass": true,
+        "screenshot": null
+      },
+      {
+        "target": "Insole",
+        "set_hex": "#9333ea",
+        "api_returned": true,
+        "actually_changed": [
+          "Insole"
+        ],
+        "verified_unchanged": [
+          "Sole",
+          "Main_Body",
+          "Main_Shoe_Inside",
+          "Laces",
+          "Tag",
+          "Flap"
+        ],
+        "isolated_pass": true,
+        "screenshot": null
+      },
+      {
+        "target": "Main_Shoe_Inside",
+        "set_hex": "#0d9488",
+        "api_returned": true,
+        "actually_changed": [
+          "Main_Shoe_Inside"
+        ],
+        "verified_unchanged": [
+          "Sole",
+          "Insole",
+          "Main_Body",
+          "Laces",
+          "Tag",
+          "Flap"
+        ],
+        "isolated_pass": true,
+        "screenshot": null
+      }
+    ],
+    "extra_analysis": null
+  },
+  "sneaker/natali_pp_model.glb": {
+    "load_time_s": 0.22,
+    "initial_materials": {
+      "laces": "#ffffff",
+      "mesh": "#ffffff",
+      "caps": "#ffffff",
+      "inner": "#ffffff",
+      "sole": "#ffffff",
+      "stripes": "#ffffff",
+      "band": "#ffffff",
+      "patch": "#ffffff"
+    },
+    "meshes": [
+      {
+        "name": "shoe",
+        "visible": true
+      },
+      {
+        "name": "shoe_1",
+        "visible": true
+      },
+      {
+        "name": "shoe_2",
+        "visible": true
+      },
+      {
+        "name": "shoe_3",
+        "visible": true
+      },
+      {
+        "name": "shoe_4",
+        "visible": true
+      },
+      {
+        "name": "shoe_5",
+        "visible": true
+      },
+      {
+        "name": "shoe_6",
+        "visible": true
+      },
+      {
+        "name": "shoe_7",
+        "visible": true
+      }
+    ],
+    "isolated_tests": [
+      {
+        "target": "mesh",
+        "set_hex": "#b91c1c",
+        "api_returned": true,
+        "actually_changed": [
+          "mesh"
+        ],
+        "verified_unchanged": [
+          "laces",
+          "caps",
+          "inner",
+          "sole",
+          "stripes",
+          "band",
+          "patch"
+        ],
+        "isolated_pass": true,
+        "screenshot": {
+          "file": "qa_final/final_natali_upper.png",
+          "bytes": 93964
+        }
+      },
+      {
+        "target": "sole",
+        "set_hex": "#111827",
+        "api_returned": true,
+        "actually_changed": [
+          "sole"
+        ],
+        "verified_unchanged": [
+          "laces",
+          "mesh",
+          "caps",
+          "inner",
+          "stripes",
+          "band",
+          "patch"
+        ],
+        "isolated_pass": true,
+        "screenshot": {
+          "file": "qa_final/final_natali_sole.png",
+          "bytes": 78130
+        }
+      },
+      {
+        "target": "laces",
+        "set_hex": "#2563eb",
+        "api_returned": true,
+        "actually_changed": [
+          "laces"
+        ],
+        "verified_unchanged": [
+          "mesh",
+          "caps",
+          "inner",
+          "sole",
+          "stripes",
+          "band",
+          "patch"
+        ],
+        "isolated_pass": true,
+        "screenshot": {
+          "file": "qa_final/final_natali_laces.png",
+          "bytes": 69983
+        }
+      },
+      {
+        "target": "caps",
+        "set_hex": "#16a34a",
+        "api_returned": true,
+        "actually_changed": [
+          "caps"
+        ],
+        "verified_unchanged": [
+          "laces",
+          "mesh",
+          "inner",
+          "sole",
+          "stripes",
+          "band",
+          "patch"
+        ],
+        "isolated_pass": true,
+        "screenshot": null
+      },
+      {
+        "target": "inner",
+        "set_hex": "#eab308",
+        "api_returned": true,
+        "actually_changed": [
+          "inner"
+        ],
+        "verified_unchanged": [
+          "laces",
+          "mesh",
+          "caps",
+          "sole",
+          "stripes",
+          "band",
+          "patch"
+        ],
+        "isolated_pass": true,
+        "screenshot": null
+      },
+      {
+        "target": "stripes",
+        "set_hex": "#9333ea",
+        "api_returned": true,
+        "actually_changed": [
+          "stripes"
+        ],
+        "verified_unchanged": [
+          "laces",
+          "mesh",
+          "caps",
+          "inner",
+          "sole",
+          "band",
+          "patch"
+        ],
+        "isolated_pass": true,
+        "screenshot": null
+      },
+      {
+        "target": "band",
+        "set_hex": "#0d9488",
+        "api_returned": true,
+        "actually_changed": [
+          "band"
+        ],
+        "verified_unchanged": [
+          "laces",
+          "mesh",
+          "caps",
+          "inner",
+          "sole",
+          "stripes",
+          "patch"
+        ],
+        "isolated_pass": true,
+        "screenshot": null
+      },
+      {
+        "target": "patch",
+        "set_hex": "#db2777",
+        "api_returned": true,
+        "actually_changed": [
+          "patch"
+        ],
+        "verified_unchanged": [
+          "laces",
+          "mesh",
+          "caps",
+          "inner",
+          "sole",
+          "stripes",
+          "band"
+        ],
+        "isolated_pass": true,
+        "screenshot": null
+      }
+    ],
+    "extra_analysis": null
+  },
+  "heel/clover_heel.glb": {
+    "load_time_s": 0.0,
+    "initial_materials": {
+      "inner_side": "#cccccc",
+      "body": "#940004",
+      "inner_base": "#cc7254",
+      "sole": "#010101"
+    },
+    "meshes": [
+      {
+        "name": "inner_side",
+        "visible": true
+      },
+      {
+        "name": "body",
+        "visible": true
+      },
+      {
+        "name": "inner_base",
+        "visible": true
+      },
+      {
+        "name": "shadow_plane",
+        "visible": false
+      },
+      {
+        "name": "sole",
+        "visible": true
+      }
+    ],
+    "isolated_tests": [
+      {
+        "target": "body",
+        "set_hex": "#1d4ed8",
+        "api_returned": true,
+        "actually_changed": [
+          "body"
+        ],
+        "verified_unchanged": [
+          "inner_side",
+          "inner_base",
+          "sole"
+        ],
+        "isolated_pass": true,
+        "screenshot": {
+          "file": "qa_final/final_clover_body.png",
+          "bytes": 55170
+        }
+      },
+      {
+        "target": "sole",
+        "set_hex": "#d97706",
+        "api_returned": true,
+        "actually_changed": [
+          "sole"
+        ],
+        "verified_unchanged": [
+          "inner_side",
+          "body",
+          "inner_base"
+        ],
+        "isolated_pass": true,
+        "screenshot": {
+          "file": "qa_final/final_clover_sole.png",
+          "bytes": 59022
+        }
+      },
+      {
+        "target": "inner_base",
+        "set_hex": "#16a34a",
+        "api_returned": true,
+        "actually_changed": [
+          "inner_base"
+        ],
+        "verified_unchanged": [
+          "inner_side",
+          "body",
+          "sole"
+        ],
+        "isolated_pass": true,
+        "screenshot": null
+      },
+      {
+        "target": "inner_side",
+        "set_hex": "#db2777",
+        "api_returned": true,
+        "actually_changed": [
+          "inner_side"
+        ],
+        "verified_unchanged": [
+          "body",
+          "inner_base",
+          "sole"
+        ],
+        "isolated_pass": true,
+        "screenshot": null
+      }
+    ],
+    "extra_analysis": {
+      "note": "Clover meshes verified via __QA_GET_STATE__"
+    }
+  }
+}

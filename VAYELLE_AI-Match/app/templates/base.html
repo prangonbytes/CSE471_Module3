@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}VAYELLE — Match It. Vibe It.{% endblock %}</title>
+  
+  <!-- VAYELLE Core Stylesheets -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/components.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/responsive.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/premium-redesign.css') }}">
+  
+  {% block extra_head %}{% endblock %}
+</head>
+<body>
+  <!-- VAYELLE premium navigation -->
+  <header class="vayelle-header">
+    <div class="header-inner">
+      <a href="{{ url_for('main.index') }}" class="vayelle-logo" aria-label="VAYELLE home">
+        <span class="vayelle-wordmark">VAYELLE<span class="brand-mark">●</span></span>
+        <span class="vayelle-tagline">Match it. Vibe it.</span>
+      </a>
+
+      <nav class="site-nav" id="primaryNav" aria-label="Main navigation">
+        <ul class="nav-links">
+          <li><a href="{{ url_for('main.explore') }}" class="{% if request.path == '/explore' %}active{% endif %}">Shop</a></li>
+          <li class="nav-studio">
+            <details>
+              <summary>Design Studio <span aria-hidden="true">⌄</span></summary>
+              <div class="nav-dropdown nav-studio-dropdown">
+                <a href="{{ url_for('main.studio') }}">Open Design Studio</a>
+                <span class="nav-studio-dropdown-label">Choose your shoe</span>
+                {% set has_nav_shoes = namespace(value=false) %}
+                <div class="nav-studio-dropdown-grid">
+                  {% for gender_label in ['Men', 'Women', 'Unisex'] %}
+                    {% set gender_shoes = nav_catalog_groups.get(gender_label, []) %}
+                    {% if gender_shoes %}
+                      {% set has_nav_shoes.value = true %}
+                      <div class="nav-studio-dropdown-column">
+                        <span class="nav-studio-dropdown-group" tabindex="0">{{ gender_label }}</span>
+                        <div class="nav-studio-dropdown-panel">
+                          {% set dropdown_categories = ['Casual', 'Formal', 'Sneakers', 'Heels', 'Sandals', 'Loafers', 'Boots', 'Sport'] %}
+                          {% for category_name in dropdown_categories %}
+                            {% set category_shoes = namespace(items=[]) %}
+                            {% for nav_shoe in gender_shoes %}
+                              {% if (nav_shoe.category or 'Footwear')|lower == category_name|lower %}
+                                {% set _ = category_shoes.items.append(nav_shoe) %}
+                              {% endif %}
+                            {% endfor %}
+                            {% if category_shoes.items %}
+                              <span class="nav-studio-category-label">{{ category_name }}</span>
+                              {% for nav_shoe in category_shoes.items %}
+                                <a href="{{ url_for('main.studio', shoe_id=nav_shoe._id|string) }}">
+                                  {{ nav_shoe.shoe_name or nav_shoe.name or 'VAYELLE Shoe' }}
+                                </a>
+                              {% endfor %}
+                            {% endif %}
+                          {% endfor %}
+                          {% set other_shoes = namespace(items=[]) %}
+                          {% for nav_shoe in gender_shoes %}
+                            {% set shoe_category = (nav_shoe.category or 'Footwear')|lower %}
+                            {% if shoe_category not in ['casual','formal','sneakers','heels','sandals','loafers','boots','sport'] %}
+                              {% set _ = other_shoes.items.append(nav_shoe) %}
+                            {% endif %}
+                          {% endfor %}
+                          {% if other_shoes.items %}
+                            <span class="nav-studio-category-label">Other</span>
+                            {% for nav_shoe in other_shoes.items %}
+                              <a href="{{ url_for('main.studio', shoe_id=nav_shoe._id|string) }}">
+                                {{ nav_shoe.shoe_name or nav_shoe.name or 'VAYELLE Shoe' }}
+                              </a>
+                            {% endfor %}
+                          {% endif %}
+                        </div>
+                      </div>
+                    {% endif %}
+                  {% endfor %}
+                </div>
+                {% if not has_nav_shoes.value %}
+                  <a href="{{ url_for('main.explore') }}">Browse shoes</a>
+                {% endif %}
+              </div>
+            </details>
+          </li>
+          <li><a href="{{ url_for('main.peel_off_gallery') }}" class="{% if '/peel-off' in request.path %}active{% endif %}">Peel-off</a></li>
+          <li><a href="{{ url_for('colors.color_studio') }}" class="{% if '/colors' in request.path %}active{% endif %}">Color Studio</a></li>
+          <li><a href="{{ url_for('main.outfit_upload') }}" class="{% if '/outfit-upload' in request.path %}active{% endif %}">AI Match</a></li>
+          <li class="nav-more">
+            <details>
+              <summary>More <span aria-hidden="true">⌄</span></summary>
+              <div class="nav-dropdown">
+                <a href="{{ url_for('colors.choose_design') }}">Choose Your Design</a>
+                <a href="{{ url_for('main.budget') }}">Budget Search</a>
+                <a href="{{ url_for('main.size_guide') }}">Size Guide</a>
+                <a href="{{ url_for('main.community_gallery') }}">Community</a>
+                {% if session.get('user_id') %}<a href="{{ url_for('main.my_designs') }}">My Designs</a>{% endif %}
+                {% if session.get('role') == 'manager' %}<a href="{{ url_for('manager.dashboard') }}">Manager Dashboard</a>{% endif %}
+              </div>
+            </details>
+          </li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <a href="{{ url_for('main.checkout') }}" class="header-bag-link" aria-label="Open cart">Cart <span>↗</span></a>
+        {% if session.get('user_id') %}
+          <a href="{{ url_for('main.profile') }}" class="header-account-link">{{ session.get('user_name', 'Account') }}</a>
+          <a href="{{ url_for('auth.logout') }}" class="header-signin-link">Sign out</a>
+        {% else %}
+          <a href="{{ url_for('auth.login') }}" class="header-signin-link">Sign in</a>
+          <a href="{{ url_for('auth.register') }}" class="header-register-link">Join VAYELLE</a>
+        {% endif %}
+        <button type="button" class="mobile-menu-btn" id="mobileMenuToggle" aria-label="Open navigation" aria-expanded="false" aria-controls="primaryNav">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Flash Toast Notifications -->
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+      <div class="toast-container" id="flask-toast-container">
+        {% for category, message in messages %}
+          <div class="toast {{ category }} fade-up" style="display:flex;justify-content:space-between;align-items:center;">
+            <span>{{ message }}</span>
+            <button onclick="this.parentElement.remove()" style="background:none;border:none;color:white;cursor:pointer;font-weight:bold;margin-left:12px;">✕</button>
+          </div>
+        {% endfor %}
+      </div>
+    {% endif %}
+  {% endwith %}
+
+  <!-- Main Content -->
+  <main class="main-content">
+    {% block content %}{% endblock %}
+  </main>
+
+  <!-- VAYELLE premium footer -->
+  <footer class="vayelle-footer">
+    <div class="footer-inner">
+      <div class="footer-feature-row">
+        <div>
+          <p class="footer-kicker">YOUR DESIGN. YOUR SIGNATURE.</p>
+          <h2>Make every step<br>feel like yours.</h2>
+        </div>
+        <a href="{{ url_for('colors.choose_design') }}" class="footer-cta">Start designing <span>↗</span></a>
+      </div>
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <h3>VAYELLE<span class="brand-mark">●</span></h3>
+          <p>Custom footwear, thoughtful details, and AI-powered style discovery. Match it. Vibe it.</p>
+        </div>
+        <div class="footer-col"><h4>Discover</h4><ul>
+          <li><a href="{{ url_for('main.explore') }}">Shop all shoes</a></li>
+          <li><a href="{{ url_for('main.budget') }}">Shop by budget</a></li>
+          <li><a href="{{ url_for('main.community_gallery') }}">Community designs</a></li>
+        </ul></div>
+        <div class="footer-col"><h4>Create</h4><ul>
+          <li><a href="{{ url_for('main.studio') }}">Design Studio</a></li>
+          <li><a href="{{ url_for('colors.color_studio') }}">Color Studio</a></li>
+          <li><a href="{{ url_for('main.outfit_upload') }}">AI outfit match</a></li>
+          <li><a href="{{ url_for('main.size_guide') }}">Size guide</a></li>
+        </ul></div>
+        <div class="footer-col"><h4>Account</h4><ul>
+          {% if session.get('user_id') %}<li><a href="{{ url_for('main.profile') }}">My profile</a></li><li><a href="{{ url_for('main.my_designs') }}">My designs</a></li><li><a href="{{ url_for('auth.logout') }}">Sign out</a></li>
+          {% else %}<li><a href="{{ url_for('auth.login') }}">Sign in</a></li><li><a href="{{ url_for('auth.register') }}">Create an account</a></li>{% endif %}
+          {% if session.get('role') == 'manager' %}<li><a href="{{ url_for('manager.dashboard') }}">Manager dashboard</a></li>{% endif %}
+        </ul></div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 VAYELLE · CSE471 Team 03</p>
+        <p>Designed in Dhaka, Bangladesh · Prices in BDT (৳)</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Core JavaScript Scripts -->
+  <script src="{{ url_for('static', filename='js/data.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/store.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/colors.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+  
+  <script>
+    (function () {
+      var toggle = document.getElementById('mobileMenuToggle');
+      var nav = document.getElementById('primaryNav');
+      if (!toggle || !nav) return;
+      var studioMenu = nav.querySelector('.nav-studio details');
+      if (studioMenu) {
+        studioMenu.addEventListener('mouseenter', function () {
+          studioMenu.open = true;
+        });
+        studioMenu.addEventListener('mouseleave', function () {
+          if (!studioMenu.contains(document.activeElement)) studioMenu.open = false;
+        });
+        studioMenu.addEventListener('focusout', function (event) {
+          if (!studioMenu.contains(event.relatedTarget)) studioMenu.open = false;
+        });
+      }
+      toggle.addEventListener('click', function () {
+        var open = nav.classList.toggle('is-open');
+        toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+        toggle.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
+        toggle.textContent = open ? '✕' : '☰';
+      });
+      nav.querySelectorAll('a').forEach(function (link) {
+        link.addEventListener('click', function () {
+          nav.classList.remove('is-open');
+          toggle.setAttribute('aria-expanded', 'false');
+          toggle.textContent = '☰';
+        });
+      });
+    })();
+  </script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

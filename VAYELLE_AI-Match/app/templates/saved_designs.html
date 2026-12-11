@@ -1,0 +1,528 @@
+{% extends "base.html" %}
+{% block title %}My Designs — VAYELLE{% endblock %}
+
+{% block extra_head %}
+<style>
+.designs-page {
+  background: var(--bg-primary, #FAFAF8);
+  padding: 40px 24px 64px;
+  min-height: 70vh;
+}
+.designs-shell {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+.designs-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 28px;
+}
+.designs-kicker {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent, #747966);
+  margin-bottom: 6px;
+}
+.designs-title {
+  font-weight: 800;
+  font-size: clamp(1.65rem, 2.8vw, 2.2rem);
+  color: var(--text-heading, #0F172A);
+  margin: 0 0 6px;
+}
+.designs-subtitle {
+  color: var(--text-muted, #64748B);
+  margin: 0;
+  font-size: 0.95rem;
+}
+.designs-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 24px;
+}
+.design-card {
+  display: flex;
+  flex-direction: column;
+  background: #FFFFFF;
+  border: 1px solid var(--border-color, #E5E7EB);
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 4px 18px rgba(15, 23, 42, 0.05);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.design-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 28px rgba(15, 23, 42, 0.09);
+}
+.design-preview {
+  height: 214px;
+  padding: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 4.5rem;
+  background: #FFFFFF;
+  border-bottom: 1px solid #F1F5F9;
+  overflow: hidden;
+}
+.design-preview img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+.design-info {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 18px 20px 20px;
+}
+.design-head-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 4px;
+}
+.design-name {
+  font-weight: 700;
+  font-size: 1rem;
+  color: var(--text-heading, #0F172A);
+}
+.design-price {
+  color: var(--accent, #747966);
+  font-weight: 700;
+  font-size: 0.88rem;
+  white-space: nowrap;
+}
+.design-meta {
+  font-size: 0.82rem;
+  color: var(--text-muted, #64748B);
+  margin-bottom: 14px;
+}
+.design-actions {
+  margin-top: auto;
+  padding-top: 12px;
+  border-top: 1px solid #F1F5F9;
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.designs-empty {
+  text-align: center;
+  padding: 72px 24px;
+  background: #FFFFFF;
+  border: 1px solid var(--border-color, #E5E7EB);
+  border-radius: 20px;
+  max-width: 520px;
+  margin: 0 auto;
+  color: var(--text-muted, #64748B);
+}
+
+/* Publish Modal */
+.publish-modal-bg {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.56);
+  backdrop-filter: blur(4px);
+  z-index: 9999;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  overflow-y: auto;
+  box-sizing: border-box;
+}
+.publish-modal-bg.open {
+  display: flex;
+}
+.publish-modal {
+  background: #FFFFFF;
+  color: var(--text-heading, #0F172A);
+  border: 1px solid var(--border-color, #E5E7EB);
+  border-radius: 18px;
+  box-shadow: 0 24px 60px rgba(15, 23, 42, 0.22);
+  max-width: 460px;
+  width: 100%;
+  padding: 24px;
+  box-sizing: border-box;
+  position: relative;
+}
+.publish-modal-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+.publish-modal-title {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: var(--text-heading, #0F172A);
+}
+.publish-design-sub {
+  margin: 4px 0 0;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--accent, #747966);
+}
+.publish-close-btn {
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+  border-radius: 999px;
+  border: 1px solid var(--border-color, #E5E7EB);
+  background: #FAFAF8;
+  color: var(--text-heading, #0F172A);
+  font-size: 1.15rem;
+  line-height: 1;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.publish-close-btn:hover {
+  background: #F1F5F9;
+}
+.publish-modal-desc {
+  color: var(--text-muted, #64748B);
+  font-size: 0.875rem;
+  line-height: 1.5;
+  margin: 0 0 18px;
+}
+.publish-check-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 11px 12px;
+  border-radius: 10px;
+  background: #FAFAF8;
+  border: 1px solid var(--border-color, #E5E7EB);
+  cursor: pointer;
+  margin-bottom: 10px;
+  box-sizing: border-box;
+}
+.publish-check-row input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  min-width: 18px;
+  flex-shrink: 0;
+  margin: 2px 0 0 0;
+  accent-color: #0F172A;
+  cursor: pointer;
+}
+.publish-check-text {
+  font-size: 0.86rem;
+  line-height: 1.45;
+  color: #334155;
+}
+.publish-field-group {
+  margin-top: 14px;
+}
+.publish-field-label {
+  display: block;
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--text-heading, #0F172A);
+  margin-bottom: 6px;
+}
+.publish-textarea {
+  width: 100%;
+  box-sizing: border-box;
+  min-height: 88px;
+  padding: 10px 12px;
+  border: 1.5px solid var(--border-color, #E5E7EB);
+  border-radius: 10px;
+  background: #FAFAF8;
+  color: var(--text-heading, #0F172A);
+  font-family: inherit;
+  font-size: 0.9rem;
+  line-height: 1.45;
+  resize: vertical;
+  transition: border-color 0.16s ease, background-color 0.16s ease;
+}
+.publish-textarea:focus {
+  outline: none;
+  border-color: var(--text-heading, #0F172A);
+  background: #FFFFFF;
+}
+.publish-msg {
+  display: none;
+  margin-top: 14px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  font-size: 0.86rem;
+  font-weight: 500;
+}
+.publish-modal-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border-color, #E5E7EB);
+}
+@media (max-width: 640px) {
+  .designs-page {
+    padding: 28px 16px 48px;
+  }
+  .designs-grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+  .publish-modal {
+    padding: 20px;
+  }
+  .publish-modal-actions {
+    flex-direction: column-reverse;
+    align-items: stretch;
+  }
+  .publish-modal-actions .btn {
+    width: 100%;
+  }
+}
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="designs-page">
+  <div class="designs-shell">
+    <div class="designs-header">
+      <div>
+        <span class="designs-kicker">Personal Studio</span>
+        <h1 class="designs-title">My Designs</h1>
+        <p class="designs-subtitle">Manage your saved custom footwear, reopen in Studio, or publish to the Community Gallery.</p>
+      </div>
+      <a href="{{ url_for('main.studio') }}" class="btn btn-accent">+ New Design</a>
+    </div>
+
+    {% if designs %}
+      <div class="designs-grid">
+        {% for d in designs %}
+          <article class="design-card">
+            <div class="design-preview">
+              {% if d.thumbnail_url %}
+                <img src="{{ d.thumbnail_url }}" alt="{{ d.design_name or 'Custom Shoe' }}" onerror="this.replaceWith(document.createTextNode('👟'))">
+              {% else %}
+                👟
+              {% endif %}
+            </div>
+            <div class="design-info">
+              <div class="design-head-row">
+                <div class="design-name">{{ d.design_name or 'Custom Shoe' }}</div>
+                <div class="design-price">৳{{ "{:,.0f}".format(d.estimated_price|default(2500)|float) }}</div>
+              </div>
+              <div class="design-meta">
+                {{ d.shoe_name or 'VAYELLE Silhouette' }}
+                {% if d.created_at %} · {{ d.created_at.strftime('%b %d, %Y') if d.created_at.strftime is defined else d.created_at }}{% endif %}
+                {% if d.remix_of %} · <span style="color:var(--accent,#747966);font-weight:600;">Remix</span>{% endif %}
+              </div>
+              <div class="design-actions">
+                <a href="{{ url_for('main.studio') }}?design_id={{ d._id }}" class="btn btn-primary btn-sm">Edit</a>
+                <a href="{{ url_for('main.viewer') }}?design_id={{ d._id }}" class="btn btn-outline btn-sm">3D</a>
+                <button
+                  type="button"
+                  class="btn btn-outline btn-sm"
+                  data-design-id="{{ d._id }}"
+                  data-design-name="{{ d.design_name or 'Custom Shoe' }}"
+                  onclick="openPublishFromButton(this)">Publish</button>
+                <button type="button" class="btn btn-outline btn-sm" style="color:#dc2626;border-color:#fca5a5;" onclick="deleteDesign('{{ d._id }}', this)">Delete</button>
+              </div>
+            </div>
+          </article>
+        {% endfor %}
+      </div>
+    {% else %}
+      <div class="designs-empty">
+        <div style="font-size:3.5rem;margin-bottom:14px;" aria-hidden="true">👟</div>
+        <h2 style="margin:0 0 8px;color:var(--text-heading,#0F172A);font-size:1.35rem;font-weight:700;">No saved designs yet</h2>
+        <p style="margin:0 0 20px;line-height:1.5;">Start customizing a shoe in Design Studio to save your first look.</p>
+        <a href="{{ url_for('main.studio') }}" class="btn btn-accent">Go to Design Studio</a>
+      </div>
+    {% endif %}
+  </div>
+</div>
+
+<!-- Publish Modal -->
+<div class="publish-modal-bg" id="publishModal" role="dialog" aria-modal="true" aria-labelledby="publishModalTitle">
+  <div class="publish-modal" onclick="event.stopPropagation()">
+    <div class="publish-modal-header">
+      <div>
+        <h3 class="publish-modal-title" id="publishModalTitle">Publish to Community</h3>
+        <p class="publish-design-sub" id="publishDesignName"></p>
+      </div>
+      <button type="button" class="publish-close-btn" id="publishCloseBtn" aria-label="Close publish dialog" onclick="closePublish()">×</button>
+    </div>
+
+    <p class="publish-modal-desc">Share your custom design with the VAYELLE community. Choose whether to attach your display name or publish anonymously.</p>
+    <input type="hidden" id="publishDesignId">
+
+    <label class="publish-check-row" for="publishConsent">
+      <input type="checkbox" id="publishConsent">
+      <span class="publish-check-text">I consent to publishing this design publicly on the VAYELLE Community Gallery. <strong>(Required)</strong></span>
+    </label>
+
+    <label class="publish-check-row" for="displayProfile">
+      <input type="checkbox" id="displayProfile">
+      <span class="publish-check-text">Show my name as the creator (unchecked = "Anonymous Designer")</span>
+    </label>
+
+    <div class="publish-field-group">
+      <label class="publish-field-label" for="publishCaption">Caption (optional)</label>
+      <textarea id="publishCaption" class="publish-textarea" rows="3" maxlength="200" placeholder="Share the story or palette behind your custom shoe…"></textarea>
+    </div>
+
+    <div id="publishMsg" class="publish-msg" role="status" aria-live="polite"></div>
+
+    <div class="publish-modal-actions">
+      <button type="button" class="btn btn-outline btn-sm" id="publishCancelBtn" onclick="closePublish()">Cancel</button>
+      <button type="button" class="btn btn-accent btn-sm" id="publishSubmitBtn" onclick="submitPublish()">Publish Design</button>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+function openPublishFromButton(btn) {
+  if (!btn) return;
+  openPublish(btn.getAttribute('data-design-id') || '', btn.getAttribute('data-design-name') || 'Custom Shoe');
+}
+
+function openPublish(designId, name) {
+  document.getElementById('publishDesignId').value = designId || '';
+  var sub = document.getElementById('publishDesignName');
+  if (sub) sub.textContent = name ? ('Design: ' + name) : '';
+  document.getElementById('publishConsent').checked = false;
+  document.getElementById('displayProfile').checked = false;
+  document.getElementById('publishCaption').value = '';
+  var msgEl = document.getElementById('publishMsg');
+  if (msgEl) {
+    msgEl.style.display = 'none';
+    msgEl.textContent = '';
+  }
+  var submitBtn = document.getElementById('publishSubmitBtn');
+  if (submitBtn) {
+    submitBtn.disabled = false;
+    submitBtn.textContent = 'Publish Design';
+  }
+  document.getElementById('publishModal').classList.add('open');
+}
+
+function closePublish() {
+  var modal = document.getElementById('publishModal');
+  if (modal) modal.classList.remove('open');
+}
+
+document.addEventListener('DOMContentLoaded', function () {
+  var modalBg = document.getElementById('publishModal');
+  if (modalBg) {
+    modalBg.addEventListener('click', function (e) {
+      if (e.target === modalBg) closePublish();
+    });
+  }
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && modalBg && modalBg.classList.contains('open')) {
+      closePublish();
+    }
+  });
+});
+
+async function submitPublish() {
+  var designId = document.getElementById('publishDesignId').value;
+  var consent = document.getElementById('publishConsent').checked;
+  if (!consent) {
+    showPublishMsg('You must check the consent box to publish.', true);
+    return;
+  }
+  var submitBtn = document.getElementById('publishSubmitBtn');
+  if (submitBtn && submitBtn.disabled) return;
+  if (submitBtn) {
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Publishing...';
+  }
+
+  var payload = {
+    design_id: designId,
+    publish_consent: true,
+    display_profile: document.getElementById('displayProfile').checked,
+    caption: document.getElementById('publishCaption').value.trim()
+  };
+
+  try {
+    var r = await fetch('/api/community/publish', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'X-Requested-With': 'XMLHttpRequest',
+        'Accept': 'application/json'
+      },
+      credentials: 'same-origin',
+      body: JSON.stringify(payload)
+    });
+    var contentType = r.headers.get('content-type') || '';
+    if (r.status === 401 || r.redirected || contentType.indexOf('application/json') === -1) {
+      window.location.href = '/login?next=/my-designs';
+      return;
+    }
+    var d = await r.json().catch(function () { return null; });
+    if (r.ok && d && d.success) {
+      showPublishMsg('✓ Published! ' + (d.message || 'Your design is now live in the Community Gallery.'), false);
+      setTimeout(closePublish, 1800);
+    } else {
+      showPublishMsg((d && d.error) || 'Publish failed.', true);
+    }
+  } catch (err) {
+    console.error('Publish error:', err);
+    showPublishMsg('Network error while publishing. Please try again.', true);
+  } finally {
+    if (submitBtn) {
+      submitBtn.disabled = false;
+      submitBtn.textContent = 'Publish Design';
+    }
+  }
+}
+
+function showPublishMsg(msg, isErr) {
+  var el = document.getElementById('publishMsg');
+  if (!el) return;
+  el.textContent = msg;
+  el.style.background = isErr ? '#FEF2F2' : '#ECFDF5';
+  el.style.border = isErr ? '1px solid #FECACA' : '1px solid #A7F3D0';
+  el.style.color = isErr ? '#991B1B' : '#065F46';
+  el.style.display = 'block';
+}
+
+async function deleteDesign(designId, btn) {
+  if (!confirm('Delete this design? This cannot be undone.')) return;
+  try {
+    var r = await fetch('/api/designs/' + encodeURIComponent(designId), {
+      method: 'DELETE',
+      headers: { 'X-Requested-With': 'XMLHttpRequest', 'Accept': 'application/json' },
+      credentials: 'same-origin'
+    });
+    var d = await r.json().catch(function () { return null; });
+    if (r.ok && d && d.success) {
+      var card = btn.closest('.design-card');
+      if (card) {
+        card.style.opacity = '0.3';
+        card.style.pointerEvents = 'none';
+        setTimeout(function () { card.remove(); }, 350);
+      }
+    } else {
+      alert((d && d.error) || 'Delete failed.');
+    }
+  } catch (err) {
+    console.error('Delete error:', err);
+    alert('Network error while deleting design.');
+  }
+}
+</script>
+{% endblock %}

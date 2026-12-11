@@ -1,0 +1,521 @@
+{
+  "source_archive": "shue 3d models for project.zip",
+  "renderer": "VTK vtkGLTFReader + offscreen render",
+  "models": [
+    {
+      "id": "imported-adidas_etrusco_libero",
+      "name": "Adidas Etrusco Libero",
+      "filename": "adidas_etrusco_libero.glb",
+      "model_path": "/static/models/imported/adidas_etrusco_libero.glb",
+      "status": "ready",
+      "preview_images": {
+        "three_quarter": "/static/images/model_previews/adidas_etrusco_libero_three_quarter.png",
+        "side": "/static/images/model_previews/adidas_etrusco_libero_side.png",
+        "front": "/static/images/model_previews/adidas_etrusco_libero_front.png",
+        "rear": "/static/images/model_previews/adidas_etrusco_libero_rear.png",
+        "top": "/static/images/model_previews/adidas_etrusco_libero_top.png",
+        "bottom": "/static/images/model_previews/adidas_etrusco_libero_bottom.png"
+      },
+      "geometry": {
+        "bounds": [
+          -47.83428955078125,
+          49.213199615478516,
+          -124.9726333618164,
+          61.0787467956543,
+          -137.07569885253906,
+          134.63710021972656
+        ],
+        "vertices": 122040,
+        "triangles": 228060
+      },
+      "preview_status": "complete",
+      "renderer": "VTK per-material color render from embedded GLB material factors"
+    },
+    {
+      "id": "imported-air_jordan_1",
+      "name": "Air Jordan 1",
+      "filename": "air_jordan_1.glb",
+      "model_path": "/static/models/imported/air_jordan_1.glb",
+      "status": "ready",
+      "preview_images": {
+        "three_quarter": "/static/images/model_previews/air_jordan_1_three_quarter.png",
+        "side": "/static/images/model_previews/air_jordan_1_side.png",
+        "front": "/static/images/model_previews/air_jordan_1_front.png",
+        "rear": "/static/images/model_previews/air_jordan_1_rear.png",
+        "top": "/static/images/model_previews/air_jordan_1_top.png",
+        "bottom": "/static/images/model_previews/air_jordan_1_bottom.png"
+      },
+      "geometry": {
+        "bounds": [
+          -16.402694702148438,
+          16.40269660949707,
+          -2.975107431411743,
+          12.847216606140137,
+          -10.751603126525879,
+          15.824845314025879
+        ],
+        "vertices": 42134,
+        "triangles": 59512
+      },
+      "preview_status": "complete",
+      "renderer": "VTK per-material color render from embedded GLB material factors"
+    },
+    {
+      "id": "imported-ankle_strap_sandal_high_heels",
+      "name": "Ankle Strap Sandal High Heels",
+      "filename": "ankle_strap_sandal_high_heels.glb",
+      "model_path": "/static/models/imported/ankle_strap_sandal_high_heels.glb",
+      "status": "ready",
+      "preview_images": {
+        "three_quarter": "/static/images/model_previews/ankle_strap_sandal_high_heels_three_quarter.png",
+        "side": "/static/images/model_previews/ankle_strap_sandal_high_heels_side.png",
+        "front": "/static/images/model_previews/ankle_strap_sandal_high_heels_front.png",
+        "rear": "/static/images/model_previews/ankle_strap_sandal_high_heels_rear.png",
+        "top": "/static/images/model_previews/ankle_strap_sandal_high_heels_top.png",
+        "bottom": "/static/images/model_previews/ankle_strap_sandal_high_heels_bottom.png"
+      },
+      "geometry": {
+        "bounds": [
+          -0.033623356372117996,
+          0.029557183384895325,
+          2.275963925058022e-05,
+          0.18512235581874847,
+          -0.08752026408910751,
+          0.10191492736339569
+        ],
+        "vertices": 53949,
+        "triangles": 40788
+      },
+      "preview_status": "complete",
+      "renderer": "VTK per-material color render from embedded GLB material factors"
+    },
+    {
+      "id": "imported-caged_heels_v1",
+      "name": "Caged Heels V1",
+      "filename": "caged_heels_v1.glb",
+      "model_path": "/static/models/imported/caged_heels_v1.glb",
+      "status": "ready",
+      "preview_images": {
+        "three_quarter": "/static/images/model_previews/caged_heels_v1_three_quarter.png",
+        "side": "/static/images/model_previews/caged_heels_v1_side.png",
+        "front": "/static/images/model_previews/caged_heels_v1_front.png",
+        "rear": "/static/images/model_previews/caged_heels_v1_rear.png",
+        "top": "/static/images/model_previews/caged_heels_v1_top.png",
+        "bottom": "/static/images/model_previews/caged_heels_v1_bottom.png"
+      },
+      "geometry": {
+        "bounds": [
+          -0.9973940253257751,
+          0.45621851086616516,
+          0.0026936593931168318,
+          1.188758373260498,
+          -0.4950230121612549,
+          0.5009724497795105
+        ],
+        "vertices": 24114,
+        "triangles": 35056
+      },
+      "preview_status": "complete",
+      "renderer": "VTK per-material color render from embedded GLB material factors"
+    },
+    {
+      "id": "imported-cat_shoe_-_left",
+      "name": "Cat Shoe   Left",
+      "filename": "cat_shoe_-_left.glb",
+      "model_path": "/static/models/imported/cat_shoe_-_left.glb",
+      "status": "ready",
+      "preview_status": "complete",
+      "preview_images": {
+        "three_quarter": "/static/images/model_previews/cat_shoe_-_left_three_quarter.png",
+        "side": "/static/images/model_previews/cat_shoe_-_left_side.png",
+        "front": "/static/images/model_previews/cat_shoe_-_left_front.png",
+        "rear": "/static/images/model_previews/cat_shoe_-_left_rear.png",
+        "top": "/static/images/model_previews/cat_shoe_-_left_top.png",
+        "bottom": "/static/images/model_previews/cat_shoe_-_left_bottom.png"
+      },
+      "geometry": {
+        "bounds": [
+          -0.7615707763197703,
+          0.7931887874051777,
+          0.011581592974888723,
+          0.8418599499682446,
+          -0.2776010036468506,
+          0.28195101022720337
+        ],
+        "vertices": 49527,
+        "triangles": 90040
+      },
+      "renderer_fallback": "trimesh geometry import + VTK rendering",
+      "renderer": "VTK per-material color render from embedded GLB material factors"
+    },
+    {
+      "id": "imported-chain_strap_high_heels",
+      "name": "Chain Strap High Heels",
+      "filename": "chain_strap_high_heels.glb",
+      "model_path": "/static/models/imported/chain_strap_high_heels.glb",
+      "status": "ready",
+      "preview_status": "complete",
+      "preview_images": {
+        "three_quarter": "/static/images/model_previews/chain_strap_high_heels_three_quarter.png",
+        "side": "/static/images/model_previews/chain_strap_high_heels_side.png",
+        "front": "/static/images/model_previews/chain_strap_high_heels_front.png",
+        "rear": "/static/images/model_previews/chain_strap_high_heels_rear.png",
+        "top": "/static/images/model_previews/chain_strap_high_heels_top.png",
+        "bottom": "/static/images/model_previews/chain_strap_high_heels_bottom.png"
+      },
+      "geometry": {
+        "bounds": [
+          -0.04787203669548035,
+          0.03514205664396286,
+          -0.0006288002309528495,
+          0.2095997228034053,
+          -0.07760213585490763,
+          0.10641187974826295
+        ],
+        "vertices": 101783,
+        "triangles": 159550
+      },
+      "renderer_fallback": "trimesh geometry import + VTK rendering",
+      "renderer": "VTK per-material color render from embedded GLB material factors"
+    },
+    {
+      "id": "imported-curvy_sandal_high_heels",
+      "name": "Curvy Sandal High Heels",
+      "filename": "curvy_sandal_high_heels.glb",
+      "model_path": "/static/models/imported/curvy_sandal_high_heels.glb",
+      "status": "ready",
+      "preview_images": {
+        "three_quarter": "/static/images/model_previews/curvy_sandal_high_heels_three_quarter.png",
+        "side": "/static/images/model_previews/curvy_sandal_high_heels_side.png",
+        "front": "/static/images/model_previews/curvy_sandal_high_heels_front.png",
+        "rear": "/static/images/model_previews/curvy_sandal_high_heels_rear.png",
+        "top": "/static/images/model_previews/curvy_sandal_high_heels_top.png",
+        "bottom": "/static/images/model_previews/curvy_sandal_high_heels_bottom.png"
+      },
+      "geometry": {
+        "bounds": [
+          -0.05074691399931908,
+          0.04179694131016731,
+          5.3522177040576935e-05,
+          0.18655945360660553,
+          -0.0965099036693573,
+          0.11758258193731308
+        ],
+        "vertices": 73389,
+        "triangles": 141692
+      },
+      "preview_status": "complete",
+      "renderer": "VTK per-material color render from embedded GLB material factors"
+    },
+    {
+      "id": "imported-duinn_shoes_womens_hiking_sandal_sport",
+      "name": "Duinn Shoes Womens Hiking Sandal Sport",
+      "filename": "duinn_shoes_womens_hiking_sandal_sport.glb",
+      "model_path": "/static/models/imported/duinn_shoes_womens_hiking_sandal_sport.glb",
+      "status": "ready",
+      "preview_images": {
+        "three_quarter": "/static/images/model_previews/duinn_shoes_womens_hiking_sandal_sport_three_quarter.png",
+        "side": "/static/images/model_previews/duinn_shoes_womens_hiking_sandal_sport_side.png",
+        "front": "/static/images/model_previews/duinn_shoes_womens_hiking_sandal_sport_front.png",
+        "rear": "/static/images/model_previews/duinn_shoes_womens_hiking_sandal_sport_rear.png",
+        "top": "/static/images/model_previews/duinn_shoes_womens_hiking_sandal_sport_top.png",
+        "bottom": "/static/images/model_previews/duinn_shoes_womens_hiking_sandal_sport_bottom.png"
+      },
+      "geometry": {
+        "bounds": [
+          -0.052452072501182556,
+          0.05245206877589226,
+          -6.653883247054182e-06,
+          0.10691216588020325,
+          -0.12250006198883057,
+          0.12250000983476639
+        ],
+        "vertices": 81279,
+        "triangles": 147810
+      },
+      "preview_status": "complete",
+      "renderer": "VTK per-material color render from embedded GLB material factors"
+    },
+    {
+      "id": "imported-free_shoe_model",
+      "name": "Free Shoe Model",
+      "filename": "free_shoe_model.glb",
+      "model_path": "/static/models/imported/free_shoe_model.glb",
+      "status": "ready",
+      "preview_status": "complete",
+      "preview_images": {
+        "three_quarter": "/static/images/model_previews/free_shoe_model_three_quarter.png",
+        "side": "/static/images/model_previews/free_shoe_model_side.png",
+        "front": "/static/images/model_previews/free_shoe_model_front.png",
+        "rear": "/static/images/model_previews/free_shoe_model_rear.png",
+        "top": "/static/images/model_previews/free_shoe_model_top.png",
+        "bottom": "/static/images/model_previews/free_shoe_model_bottom.png"
+      },
+      "geometry": {
+        "bounds": [
+          -3.071230888366699,
+          3.071230888366699,
+          -3.770483016967773,
+          3.7704830169677725,
+          -4.163440227508545,
+          4.163440227508546
+        ],
+        "vertices": 200987,
+        "triangles": 327600
+      },
+      "renderer_fallback": "trimesh geometry import + VTK rendering",
+      "renderer": "VTK per-material color render from embedded GLB material factors"
+    },
+    {
+      "id": "imported-leather_jewel",
+      "name": "Leather Jewel",
+      "filename": "leather_jewel.glb",
+      "model_path": "/static/models/imported/leather_jewel.glb",
+      "status": "ready",
+      "preview_images": {
+        "three_quarter": "/static/images/model_previews/leather_jewel_three_quarter.png",
+        "side": "/static/images/model_previews/leather_jewel_side.png",
+        "front": "/static/images/model_previews/leather_jewel_front.png",
+        "rear": "/static/images/model_previews/leather_jewel_rear.png",
+        "top": "/static/images/model_previews/leather_jewel_top.png",
+        "bottom": "/static/images/model_previews/leather_jewel_bottom.png"
+      },
+      "geometry": {
+        "bounds": [
+          -0.1489786058664322,
+          0.1489786058664322,
+          -0.10582931339740753,
+          0.15133161842823029,
+          -0.10195650905370712,
+          0.10382493585348129
+        ],
+        "vertices": 25742,
+        "triangles": 37132
+      },
+      "preview_status": "complete",
+      "renderer": "VTK per-material color render from embedded GLB material factors"
+    },
+    {
+      "id": "imported-leather_shoes",
+      "name": "Leather Shoes",
+      "filename": "leather_shoes.glb",
+      "model_path": "/static/models/imported/leather_shoes.glb",
+      "status": "ready",
+      "preview_images": {
+        "three_quarter": "/static/images/model_previews/leather_shoes_three_quarter.png",
+        "side": "/static/images/model_previews/leather_shoes_side.png",
+        "front": "/static/images/model_previews/leather_shoes_front.png",
+        "rear": "/static/images/model_previews/leather_shoes_rear.png",
+        "top": "/static/images/model_previews/leather_shoes_top.png",
+        "bottom": "/static/images/model_previews/leather_shoes_bottom.png"
+      },
+      "geometry": {
+        "bounds": [
+          -207.95787048339844,
+          322.4306640625,
+          -0.03975335508584976,
+          187.99110412597656,
+          -105.65619659423828,
+          267.0122375488281
+        ],
+        "vertices": 31890,
+        "triangles": 39364
+      },
+      "preview_status": "complete",
+      "renderer": "VTK per-material color render from embedded GLB material factors"
+    },
+    {
+      "id": "imported-nike_east_k_75_low_poly_freebie",
+      "name": "Nike East K 75 Low Poly Freebie",
+      "filename": "nike_east_k_75_low_poly_freebie.glb",
+      "model_path": "/static/models/imported/nike_east_k_75_low_poly_freebie.glb",
+      "status": "ready",
+      "preview_images": {
+        "three_quarter": "/static/images/model_previews/nike_east_k_75_low_poly_freebie_three_quarter.png",
+        "side": "/static/images/model_previews/nike_east_k_75_low_poly_freebie_side.png",
+        "front": "/static/images/model_previews/nike_east_k_75_low_poly_freebie_front.png",
+        "rear": "/static/images/model_previews/nike_east_k_75_low_poly_freebie_rear.png",
+        "top": "/static/images/model_previews/nike_east_k_75_low_poly_freebie_top.png",
+        "bottom": "/static/images/model_previews/nike_east_k_75_low_poly_freebie_bottom.png"
+      },
+      "geometry": {
+        "bounds": [
+          -0.1829531192779541,
+          0.1829531192779541,
+          -0.11959258466959,
+          0.11959258466959,
+          -0.20070046186447144,
+          0.20070046186447144
+        ],
+        "vertices": 13068,
+        "triangles": 21752
+      },
+      "preview_status": "complete",
+      "renderer": "VTK per-material color render from embedded GLB material factors"
+    },
+    {
+      "id": "imported-skechers_shoe",
+      "name": "Skechers Shoe",
+      "filename": "skechers_shoe.glb",
+      "model_path": "/static/models/imported/skechers_shoe.glb",
+      "status": "ready",
+      "preview_images": {
+        "three_quarter": "/static/images/model_previews/skechers_shoe_three_quarter.png",
+        "side": "/static/images/model_previews/skechers_shoe_side.png",
+        "front": "/static/images/model_previews/skechers_shoe_front.png",
+        "rear": "/static/images/model_previews/skechers_shoe_rear.png",
+        "top": "/static/images/model_previews/skechers_shoe_top.png",
+        "bottom": "/static/images/model_previews/skechers_shoe_bottom.png"
+      },
+      "geometry": {
+        "bounds": [
+          -0.18653468787670135,
+          0.18653468787670135,
+          -0.07449803501367569,
+          0.07449803501367569,
+          -0.07307757437229156,
+          0.07307756692171097
+        ],
+        "vertices": 5745,
+        "triangles": 10188
+      },
+      "preview_status": "complete",
+      "renderer": "VTK per-material color render from embedded GLB material factors"
+    },
+    {
+      "id": "imported-sneaker_b33",
+      "name": "Sneaker B33",
+      "filename": "sneaker_b33.glb",
+      "model_path": "/static/models/imported/sneaker_b33.glb",
+      "status": "ready",
+      "preview_images": {
+        "three_quarter": "/static/images/model_previews/sneaker_b33_three_quarter.png",
+        "side": "/static/images/model_previews/sneaker_b33_side.png",
+        "front": "/static/images/model_previews/sneaker_b33_front.png",
+        "rear": "/static/images/model_previews/sneaker_b33_rear.png",
+        "top": "/static/images/model_previews/sneaker_b33_top.png",
+        "bottom": "/static/images/model_previews/sneaker_b33_bottom.png"
+      },
+      "geometry": {
+        "bounds": [
+          -0.774094820022583,
+          0.7843585014343262,
+          0.016270171850919724,
+          0.6497378349304199,
+          -0.28962820768356323,
+          0.289725124835968
+        ],
+        "vertices": 64493,
+        "triangles": 99428
+      },
+      "preview_status": "complete",
+      "renderer": "VTK per-material color render from embedded GLB material factors"
+    },
+    {
+      "id": "imported-used_canguro_shoes_____free",
+      "name": "Used Canguro Shoes     Free",
+      "filename": "used_canguro_shoes_____free.glb",
+      "model_path": "/static/models/imported/used_canguro_shoes_____free.glb",
+      "status": "ready",
+      "preview_images": {
+        "three_quarter": "/static/images/model_previews/used_canguro_shoes_____free_three_quarter.png",
+        "side": "/static/images/model_previews/used_canguro_shoes_____free_side.png",
+        "front": "/static/images/model_previews/used_canguro_shoes_____free_front.png",
+        "rear": "/static/images/model_previews/used_canguro_shoes_____free_rear.png",
+        "top": "/static/images/model_previews/used_canguro_shoes_____free_top.png",
+        "bottom": "/static/images/model_previews/used_canguro_shoes_____free_bottom.png"
+      },
+      "geometry": {
+        "bounds": [
+          -3.0775949954986572,
+          3.0775949954986572,
+          -3.4861056804656982,
+          3.4861044883728027,
+          -8.53435230255127,
+          8.534361839294434
+        ],
+        "vertices": 20579,
+        "triangles": 35024
+      },
+      "preview_status": "complete"
+    },
+    {
+      "id": "imported-ysl_high_heels",
+      "name": "Ysl High Heels",
+      "filename": "ysl_high_heels.glb",
+      "model_path": "/static/models/imported/ysl_high_heels.glb",
+      "status": "ready",
+      "preview_images": {
+        "three_quarter": "/static/images/model_previews/ysl_high_heels_three_quarter.png",
+        "side": "/static/images/model_previews/ysl_high_heels_side.png",
+        "front": "/static/images/model_previews/ysl_high_heels_front.png",
+        "rear": "/static/images/model_previews/ysl_high_heels_rear.png",
+        "top": "/static/images/model_previews/ysl_high_heels_top.png",
+        "bottom": "/static/images/model_previews/ysl_high_heels_bottom.png"
+      },
+      "geometry": {
+        "bounds": [
+          -0.03931502252817154,
+          0.0313863605260849,
+          -0.0005623005563393235,
+          0.17910611629486084,
+          -0.07852278649806976,
+          0.10569243878126144
+        ],
+        "vertices": 117265,
+        "triangles": 186532
+      },
+      "preview_status": "complete"
+    },
+    {
+      "id": "imported-zapato_de_salon_slingback",
+      "name": "Zapato De Salon Slingback",
+      "filename": "zapato_de_salon_slingback.glb",
+      "model_path": "/static/models/imported/zapato_de_salon_slingback.glb",
+      "status": "ready",
+      "preview_images": {
+        "three_quarter": "/static/images/model_previews/zapato_de_salon_slingback_three_quarter.png",
+        "side": "/static/images/model_previews/zapato_de_salon_slingback_side.png",
+        "front": "/static/images/model_previews/zapato_de_salon_slingback_front.png",
+        "rear": "/static/images/model_previews/zapato_de_salon_slingback_rear.png",
+        "top": "/static/images/model_previews/zapato_de_salon_slingback_top.png",
+        "bottom": "/static/images/model_previews/zapato_de_salon_slingback_bottom.png"
+      },
+      "geometry": {
+        "bounds": [
+          -0.7757755517959595,
+          0.7803953289985657,
+          -0.000641331251244992,
+          0.857737123966217,
+          -0.29325181245803833,
+          0.2809525430202484
+        ],
+        "vertices": 26494,
+        "triangles": 44820
+      },
+      "preview_status": "complete"
+    }
+  ],
+  "errors": [],
+  "handled_render_fallbacks": [
+    {
+      "file": "cat_shoe_-_left.glb",
+      "reason": "VTK reader does not support required KHR_materials_pbrSpecularGlossiness; completed using trimesh geometry fallback"
+    },
+    {
+      "file": "chain_strap_high_heels.glb",
+      "reason": "VTK reader does not support required KHR_materials_pbrSpecularGlossiness; completed using trimesh geometry fallback"
+    },
+    {
+      "file": "free_shoe_model.glb",
+      "reason": "VTK reader does not support required KHR_materials_pbrSpecularGlossiness; completed using trimesh geometry fallback"
+    }
+  ],
+  "summary": {
+    "model_count": 17,
+    "complete_previews": 17,
+    "views_per_model": 6,
+    "total_preview_images": 102,
+    "unresolved_render_errors": 0
+  }
+}

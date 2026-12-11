@@ -1,0 +1,82 @@
+{
+  "version": 1,
+  "coordinate_frame": {
+    "length_axis": "+X",
+    "width_axis": "Z",
+    "top_mating_y": 0.0,
+    "export_yup": false
+  },
+  "soles": [
+    {
+      "slug": "flat",
+      "name": "Flat Classic",
+      "glb_url": "/static/models/soles/flat.glb",
+      "preview_url": "/static/models/soles/previews/flat.png",
+      "height_ratio": 0.1,
+      "description": "Low-profile cupsole with stitched foxing collar and herringbone tread.",
+      "compatible_categories": [
+        "sneaker",
+        "sneakers",
+        "casual",
+        "sport"
+      ]
+    },
+    {
+      "slug": "platform",
+      "name": "Platform",
+      "glb_url": "/static/models/soles/platform.glb",
+      "preview_url": "/static/models/soles/previews/platform.png",
+      "height_ratio": 0.17,
+      "description": "Balanced elevated cupsole platform with pinstripe sidewall band.",
+      "compatible_categories": [
+        "sneaker",
+        "sneakers",
+        "casual",
+        "sport"
+      ]
+    },
+    {
+      "slug": "chunky",
+      "name": "Chunky (Lugged)",
+      "glb_url": "/static/models/soles/chunky.glb",
+      "preview_url": "/static/models/soles/previews/chunky.png",
+      "height_ratio": 0.2,
+      "description": "Sculpted maximalist midsole with heel stabilizer and deep traction lugs.",
+      "compatible_categories": [
+        "sneaker",
+        "sneakers",
+        "casual",
+        "sport"
+      ]
+    },
+    {
+      "slug": "runner",
+      "name": "Runner Spring",
+      "glb_url": "/static/models/soles/runner.glb",
+      "preview_url": "/static/models/soles/previews/runner.png",
+      "height_ratio": 0.15,
+      "description": "Tapered responsive EVA running sole with aerodynamic speed channel.",
+      "compatible_categories": [
+        "sneaker",
+        "sneakers",
+        "casual",
+        "sport"
+      ]
+    },
+    {
+      "slug": "wedge",
+      "name": "Wedge Heel",
+      "glb_url": "/static/models/soles/wedge.glb",
+      "preview_url": "/static/models/soles/previews/wedge.png",
+      "height_ratio": 0.22,
+      "description": "Graduated heel-to-toe wedge lift with sculpted arch contour.",
+      "compatible_categories": [
+        "sneaker",
+        "sneakers",
+        "casual",
+        "sport",
+        "wedge"
+      ]
+    }
+  ]
+}

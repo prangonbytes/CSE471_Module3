@@ -1,0 +1,69 @@
+{
+  "handoff_version": "1.0",
+  "generated": "2026-11-27",
+  "objective": "Targeted search for a realistic women's high-heel GLB with independently selectable heel stem, upper/body, outsole, and insole",
+  "workspace": "D:/Cse 471 project test/VAYELLE_INTEGRATION_TEST",
+  "search_status": "EXHAUSTED_TARGETED_SEARCH — No unauthenticated public GLB found with independent heel stem geometry better than clover_heel.glb",
+  "existing_fallback_preserved": {
+    "filename": "heel/clover_heel.glb",
+    "local_path": "D:/Cse 471 project test/VAYELLE_INTEGRATION_TEST/scratch/asset_candidates/heel/clover_heel.glb",
+    "file_size_bytes": 256524,
+    "grade": "B",
+    "note": "Best available realistic multi-part high heel (4 usable nodes: body, sole, inner_base, inner_side), but stiletto heel stem is merged into 'body'."
+  },
+  "new_candidates": [
+    {
+      "id": "steve_madden_heels",
+      "model_name": "Steve Madden Women's High Heels",
+      "source_repo": "https://github.com/PathumiJayasiri/3D-online-footweare-system",
+      "direct_download_url": "https://raw.githubusercontent.com/PathumiJayasiri/3D-online-footweare-system/main/public/heels_shoes_steve_madden_womens.glb",
+      "local_path": "D:/Cse 471 project test/VAYELLE_INTEGRATION_TEST/scratch/asset_candidates/heel/steve_madden_heels.glb",
+      "file_size_bytes": 7807924,
+      "download_status": "DOWNLOADED_AND_VALIDATED",
+      "license": "Unknown (re-hosted Sketchfab FBX conversion; no LICENSE in repo)",
+      "visual_description": "Realistic women's high-heel shoe (3D photogrammetry scan origin: Sketchfab_model / 5eece2bde1d5483db41d7d8c3c5048a7.fbx)",
+      "mesh_nodes": [
+        "Sketchfab_model",
+        "5eece2bde1d5483db41d7d8c3c5048a7.fbx",
+        "RootNode",
+        "Steve_Madden",
+        "Steve_Madden_ASSET_MAT_MR_0 (Mesh[0], 65532 verts)",
+        "Steve_Madden_ASSET_MAT_MR_0 (Mesh[1], 24500 verts)"
+      ],
+      "materials": ["ASSET_MAT_MR"],
+      "textures": 3,
+      "separate_heel_mesh": false,
+      "separate_upper_outsole": false,
+      "why_promising_initially": "Directly downloadable realistic women's high-heel GLB from a 3D footwear e-commerce repository",
+      "limitations": [
+        "Single unified material (ASSET_MAT_MR) across 2 vertex-split scan meshes",
+        "No separate heel stem, upper, outsole, or insole geometry",
+        "Not suitable for independent component customization without manual 3D segmentation"
+      ],
+      "preliminary_assessment": "REJECT for component customization (Grade C structure despite realistic scan)"
+    }
+  ],
+  "sources_checked_and_ruled_out": [
+    {
+      "source": "GitHub (19+ footwear configurator repos + stiletto/heel queries)",
+      "result": "Most repos reuse sneaker models (shoe-draco.glb). d3dx13/Stiletto-3D-Model only contains SolidWorks .SLDASM, no GLB. PathumiJayasiri/3D-online-footweare-system had steve_madden_heels.glb (single-material scan)."
+    },
+    {
+      "source": "Poly Pizza (high+heel, stiletto, heels, pump)",
+      "result": "14 models inspected via GLB header Range requests. Models are tiny low-poly assets (8-56 KB, 1-2 primitives) or unrelated (e.g., d1ObkvlzSk- is 'Master Sword', 1BQ8a5WQ9o_ is scaffolding)."
+    },
+    {
+      "source": "Creazilla (3831776-set-of-heels-3d-model)",
+      "result": "HTTP 403 Forbidden (automated access blocked)."
+    },
+    {
+      "source": "Clara.io API",
+      "result": "Connection timed out (service unavailable)."
+    },
+    {
+      "source": "HuggingFace (GSO / ABO)",
+      "result": "Photogrammetry scans (single unified mesh) or furniture-heavy."
+    }
+  ],
+  "recommendation_for_claude": "Do not spend further effort on steve_madden_heels.glb for component customization (it has only 1 material ASSET_MAT_MR). Retain heel/clover_heel.glb (Grade B) as the primary fallback, or split its 'body' node into 'upper' and 'heel_stem' in 3D software if independent heel-stem coloring is strictly required."
+}

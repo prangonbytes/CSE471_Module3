@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Verify Natali-PP Sneaker (8 Primitives)</title>
+  <style>
+    body { margin: 0; overflow: hidden; background: #f3f4f6; font-family: sans-serif; }
+    #hud { position: fixed; top: 12px; left: 12px; background: rgba(255,255,255,0.92); padding: 10px 14px; border-radius: 8px; font-size: 13px; box-shadow: 0 2px 8px rgba(0,0,0,0.12); z-index: 10; }
+    .swatch { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 6px; vertical-align: middle; border: 1px solid #ccc; }
+  </style>
+</head>
+<body>
+  <div id="hud">Loading natali_pp_model.glb...</div>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/loaders/GLTFLoader.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/loaders/DRACOLoader.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/controls/OrbitControls.js"></script>
+  <script>
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color(0xf3f4f6);
+    const camera = new THREE.PerspectiveCamera(40, window.innerWidth / window.innerHeight, 0.05, 100);
+    const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.outputEncoding = THREE.sRGBEncoding;
+    document.body.appendChild(renderer.domElement);
+
+    const controls = new THREE.OrbitControls(camera, renderer.domElement);
+    camera.position.set(1.6, 0.9, 1.8);
+    controls.update();
+
+    scene.add(new THREE.AmbientLight(0xffffff, 0.8));
+    const dir1 = new THREE.DirectionalLight(0xffffff, 1.1);
+    dir1.position.set(3, 5, 4);
+    scene.add(dir1);
+    const dir2 = new THREE.DirectionalLight(0xffffff, 0.5);
+    dir2.position.set(-3, 2, -4);
+    scene.add(dir2);
+
+    const dracoLoader = new THREE.DRACOLoader();
+    dracoLoader.setDecoderPath('https://www.gstatic.com/draco/versioned/decoders/1.5.6/');
+
+    const loader = new THREE.GLTFLoader();
+    loader.setDRACOLoader(dracoLoader);
+
+    const params = new URLSearchParams(window.location.search);
+    const customize = params.get('customize') === '1';
+
+    const customColors = {
+      laces: '#1e3a8a',
+      mesh: '#dc2626',
+      caps: '#111827',
+      inner: '#f59e0b',
+      sole: '#f8fafc',
+      stripes: '#facc15',
+      band: '#0f766e',
+      patch: '#ec4899'
+    };
+
+    loader.load('natali_pp_model.glb', (gltf) => {
+      const root = gltf.scene;
+      scene.add(root);
+
+      const box = new THREE.Box3().setFromObject(root);
+      const center = box.getCenter(new THREE.Vector3());
+      const size = box.getSize(new THREE.Vector3());
+      root.position.sub(center);
+      const maxDim = Math.max(size.x, size.y, size.z);
+      camera.position.set(maxDim * 1.3, maxDim * 0.65, maxDim * 1.4);
+      controls.target.set(0, 0, 0);
+      controls.update();
+
+      const parts = [];
+      root.traverse((obj) => {
+        if (obj.isMesh && obj.material) {
+          const matName = obj.material.name || obj.name;
+          if (customize && customColors[matName]) {
+            obj.material = obj.material.clone();
+            obj.material.color.set(customColors[matName]);
+          }
+          const hex = '#' + obj.material.color.getHexString();
+          parts.push(`<div><span class="swatch" style="background:${hex}"></span>${matName} (${hex})</div>`);
+        }
+      });
+
+      document.getElementById('hud').innerHTML =
+        `<strong>natali_pp_model.glb</strong> (${customize ? 'CUSTOMIZED' : 'DEFAULT'})<br/>` +
+        `Meshes/Primitives: ${parts.length}<br/>` + parts.join('');
+      window.__MODEL_LOADED__ = true;
+      window.__PARTS_COUNT__ = parts.length;
+    }, undefined, (err) => {
+      document.getElementById('hud').innerText = 'LOAD ERROR: ' + err;
+      window.__MODEL_ERROR__ = String(err);
+    });
+
+    function animate() {
+      requestAnimationFrame(animate);
+      renderer.render(scene, camera);
+    }
+    animate();
+  </script>
+</body>
+</html>

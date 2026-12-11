@@ -1,0 +1,85 @@
+<!-- Shared Cloudflare Workers AI On-Foot Preview Modal -->
+<div id="vyAiPreviewModal" class="vy-ai-modal" role="dialog" aria-modal="true" aria-labelledby="aiPreviewModalTitle" hidden>
+  <div class="vy-ai-dialog">
+    <div class="vy-ai-header">
+      <div>
+        <span class="vy-ai-kicker">VAYELLE · AI Lifestyle Preview</span>
+        <div class="vy-ai-title-row">
+          <h2 id="aiPreviewModalTitle">AI Preview</h2>
+          <span class="vy-ai-pill" id="aiPreviewShoeName">VAYELLE Shoe</span>
+          <span class="vy-ai-pill" id="aiPreviewCategoryBadge">Sneakers</span>
+          <span class="vy-ai-pill is-dark" id="aiPreviewContextBadge">Men's Lifestyle</span>
+        </div>
+      </div>
+
+      <div>
+        <button type="button" id="aiPreviewReturnBtn" class="btn btn-primary btn-sm" onclick="VayelleAiPreview.close()">← Return to Customization</button>
+      </div>
+    </div>
+
+    <div class="vy-ai-body">
+      <div>
+        <div class="vy-ai-stage-wrap">
+          <img id="aiPreviewResultImg" class="vy-ai-result-img" alt="AI generated on-foot lifestyle preview" hidden />
+
+          <div id="aiPreviewLoading" class="vy-ai-loading">
+            <div class="vy-ai-spinner" aria-hidden="true"></div>
+            <div style="font-weight:700;font-size:0.95rem;" id="aiPreviewLoadingText">Creating your AI On-Foot Preview...</div>
+            <div style="font-size:0.78rem;color:#6b675f;">Generating a realistic lifestyle scene featuring your customized shoe.</div>
+          </div>
+
+          <div id="aiPreviewErrorState" class="vy-ai-error-state" hidden>
+            <div class="vy-ai-error-title" id="aiPreviewErrorTitle">AI Preview Unavailable</div>
+            <div class="vy-ai-error-msg" id="aiPreviewErrorMsg">Could not generate the preview right now.</div>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:4px;">
+              <button type="button" id="aiPreviewRetryBtn" class="btn btn-primary btn-sm" onclick="VayelleAiPreview.retry()">↻ Retry</button>
+              <button type="button" class="btn btn-outline btn-sm" onclick="VayelleAiPreview.close()">Return to Customization</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="vy-ai-toolbar">
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button type="button" id="aiPreviewVariationBtn" class="btn btn-outline btn-sm" onclick="VayelleAiPreview.regenerateVariation()">✨ Generate Another Variation</button>
+            <a id="aiPreviewDownloadBtn" class="btn btn-ghost btn-sm" download="vayelle-ai-preview.png" hidden>⬇ Save Image</a>
+          </div>
+          <span id="aiPreviewStatusNote" style="font-size:0.76rem;color:#6b675f;">Generated directly from your current design.</span>
+        </div>
+      </div>
+
+      <aside class="vy-ai-sidebar" aria-label="AI Preview options">
+        <div id="aiPreviewGenderBox" hidden>
+          <div class="vy-ai-label">Presentation (Unisex)</div>
+          <div id="aiPreviewGenderSwitch" class="vy-ai-gender-switch" role="group" aria-label="Choose male or female lifestyle presentation">
+            <button type="button" class="vy-ai-gender-btn is-active" data-presentation="men" onclick="VayelleAiPreview.setPresentation('men')">Men's Style</button>
+            <button type="button" class="vy-ai-gender-btn" data-presentation="women" onclick="VayelleAiPreview.setPresentation('women')">Women's Style</button>
+          </div>
+        </div>
+
+        <div>
+          <div class="vy-ai-label">Lifestyle Scene</div>
+          <div class="vy-ai-variations" id="aiPreviewVariationList">
+            <button type="button" class="vy-ai-var-btn is-selected" data-variation="urban_street" onclick="VayelleAiPreview.setVariation('urban_street')">
+              <span class="vy-ai-var-title">Urban Street</span>
+              <span class="vy-ai-var-sub">Outdoor concrete &amp; natural daylight</span>
+            </button>
+            <button type="button" class="vy-ai-var-btn" data-variation="editorial_studio" onclick="VayelleAiPreview.setVariation('editorial_studio')">
+              <span class="vy-ai-var-title">Editorial Studio</span>
+              <span class="vy-ai-var-sub">Minimal seamless studio &amp; softbox light</span>
+            </button>
+            <button type="button" class="vy-ai-var-btn" data-variation="warm_minimal" onclick="VayelleAiPreview.setVariation('warm_minimal')">
+              <span class="vy-ai-var-title">Warm Minimal</span>
+              <span class="vy-ai-var-sub">Travertine courtyard &amp; golden hour</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="vy-ai-ref-card">
+          <div class="vy-ai-label" style="margin-bottom:6px;">Captured Design Reference</div>
+          <img id="aiPreviewRefImg" class="vy-ai-ref-img" alt="Captured customized shoe reference" />
+          <div class="vy-ai-note">Your current colors, materials, Peel-off skins, Paint Art, and decorations are sent securely to Cloudflare Workers AI.</div>
+        </div>
+      </aside>
+    </div>
+  </div>
+</div>

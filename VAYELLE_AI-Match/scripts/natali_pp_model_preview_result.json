@@ -1,0 +1,14 @@
+{
+  "source": "app/static/models/sneaker/natali_pp_model.glb",
+  "preview_images": {
+    "three_quarter": "/static/images/model_previews/natali_pp_model_three_quarter.png",
+    "side": "/static/images/model_previews/natali_pp_model_side.png",
+    "front": "/static/images/model_previews/natali_pp_model_front.png",
+    "rear": "/static/images/model_previews/natali_pp_model_rear.png",
+    "top": "/static/images/model_previews/natali_pp_model_top.png",
+    "bottom": "/static/images/model_previews/natali_pp_model_bottom.png"
+  },
+  "geometry_count": 8,
+  "triangles": 22700,
+  "status": "ready"
+}

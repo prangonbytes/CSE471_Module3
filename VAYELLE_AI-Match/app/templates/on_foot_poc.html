@@ -1,0 +1,172 @@
+{% extends "base.html" %}
+{% block title %}2D On-Foot Preview PoC — VAYELLE Runner{% endblock %}
+
+{% block extra_head %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/on_foot_poc.css') }}">
+<script src="{{ url_for('static', filename='js/shoe_configs.js') }}"></script>
+<script src="{{ url_for('static', filename='js/vayelle_customizer_state.js') }}"></script>
+<script src="{{ url_for('static', filename='js/vayelle_peel_paint.js') }}"></script>
+<script src="{{ url_for('static', filename='js/vayelle_on_foot_poc.js') }}"></script>
+{% endblock %}
+
+{% block content %}
+<div class="vy-poc-shell">
+  <div class="vy-poc-card">
+    <header class="vy-poc-header">
+      <div>
+        <span class="vy-poc-kicker">VAYELLE · Live Wearing Context (2D Mask PoC)</span>
+        <div class="vy-poc-title-row">
+          <h1>On-Foot Preview</h1>
+          <span class="vy-poc-pill">VAYELLE Runner</span>
+          <span class="vy-poc-pill">Sneakers</span>
+          <span class="vy-poc-pill is-dark" id="pocContextBadge">Men's On-Foot Preview</span>
+        </div>
+      </div>
+
+      <div>
+        <a href="{{ url_for('main.peel_off_studio', shoe_id='vayelle-runner') }}" class="btn btn-primary btn-sm">← Return to Customization</a>
+      </div>
+    </header>
+
+    <div class="vy-poc-body">
+      <div class="vy-poc-stage-col">
+        <div class="vy-poc-stage-wrap">
+          <canvas id="pocCanvas" class="vy-poc-canvas" width="1600" height="1000"></canvas>
+          <div id="pocLoading" class="vy-poc-loading">
+            <div class="vy-poc-spinner" aria-hidden="true"></div>
+            <span>Compositing your VAYELLE Runner onto photograph…</span>
+          </div>
+        </div>
+
+        <div class="vy-poc-toolbar">
+          <div class="vy-poc-zoom-group">
+            <button type="button" class="vy-poc-tool-btn" onclick="VayelleOnFootPoC.zoom(-0.2)">Zoom −</button>
+            <span id="pocZoomReadout" class="vy-poc-zoom-readout">100%</span>
+            <button type="button" class="vy-poc-tool-btn" onclick="VayelleOnFootPoC.zoom(0.2)">Zoom +</button>
+            <button type="button" class="vy-poc-tool-btn" onclick="VayelleOnFootPoC.resetView()">Reset View</button>
+          </div>
+          <span class="vy-poc-tagline">Step into your design. Real photographic lighting &amp; stitched seams.</span>
+        </div>
+      </div>
+
+      <aside class="vy-poc-sidebar" aria-label="Lifestyle templates and VAYELLE Runner test controls">
+        <div>
+          <div class="vy-poc-section-label">Lifestyle Templates (VAYELLE Runner)</div>
+          <div class="vy-poc-template-list">
+            <button type="button" class="vy-poc-tpl-card is-selected" data-gender="men" onclick="VayelleOnFootPoC.setGender('men')">
+              <img class="vy-poc-tpl-thumb" src="/static/images/on_foot_poc/mens_urban_street/base.jpg" alt="Men's Urban Street">
+              <div>
+                <div class="vy-poc-tpl-title">Men's · Urban Street</div>
+                <div class="vy-poc-tpl-sub">Outdoor concrete · Low-top</div>
+              </div>
+              <span class="vy-poc-tpl-check">✓</span>
+            </button>
+
+            <button type="button" class="vy-poc-tpl-card" data-gender="women" onclick="VayelleOnFootPoC.setGender('women')">
+              <img class="vy-poc-tpl-thumb" src="/static/images/on_foot_poc/womens_editorial_studio/base.jpg" alt="Women's City Walkway">
+              <div>
+                <div class="vy-poc-tpl-title">Women's · City Walkway</div>
+                <div class="vy-poc-tpl-sub">Cuffed denim · Low-top</div>
+              </div>
+              <span class="vy-poc-tpl-check">✓</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="vy-poc-controls-box">
+          <div class="vy-poc-section-label" style="margin-bottom:2px;">Live VAYELLE Runner State</div>
+
+          <div class="vy-poc-row">
+            <label for="pocColorUpper">Upper Color</label>
+            <div class="vy-poc-color-wrap">
+              <span class="vy-poc-hex" id="pocHex_upperColor">#F5F5F5</span>
+              <input id="pocColorUpper" type="color" class="vy-poc-color-input" oninput="VayelleOnFootPoC.updateField('upperColor', this.value)">
+            </div>
+          </div>
+
+          <div class="vy-poc-row">
+            <label for="pocColorSole">Sole Color</label>
+            <div class="vy-poc-color-wrap">
+              <span class="vy-poc-hex" id="pocHex_soleColor">#F7F7F5</span>
+              <input id="pocColorSole" type="color" class="vy-poc-color-input" oninput="VayelleOnFootPoC.updateField('soleColor', this.value)">
+            </div>
+          </div>
+
+          <div class="vy-poc-row">
+            <label for="pocColorLaces">Laces Color</label>
+            <div class="vy-poc-color-wrap">
+              <span class="vy-poc-hex" id="pocHex_lacesColor">#F8F8F8</span>
+              <input id="pocColorLaces" type="color" class="vy-poc-color-input" oninput="VayelleOnFootPoC.updateField('lacesColor', this.value)">
+            </div>
+          </div>
+
+          <div>
+            <label class="vy-poc-section-label" for="pocPaintArtSelect" style="display:block;margin-bottom:4px;">Paint Art Panel Layer</label>
+            <div style="display:grid;grid-template-columns:1fr 120px;gap:6px;">
+              <select id="pocPaintArtSelect" class="vy-poc-select" onchange="VayelleOnFootPoC.updateField('paintArtId', this.value)"></select>
+              <select id="pocPaintArtPanel" class="vy-poc-select" onchange="VayelleOnFootPoC.updateField('paintArtPanel', this.value)">
+                <option value="toe_cap">Toe Cap</option>
+                <option value="side_panel_outer">Side Panel</option>
+                <option value="heel_counter">Heel Counter</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label class="vy-poc-section-label" for="pocPeelOffSelect" style="display:block;margin-bottom:4px;">Peel-off Material Layer</label>
+            <div style="display:grid;grid-template-columns:1fr 120px;gap:6px;">
+              <select id="pocPeelOffSelect" class="vy-poc-select" onchange="VayelleOnFootPoC.updateField('peelOffId', this.value)"></select>
+              <select id="pocPeelOffPanel" class="vy-poc-select" onchange="VayelleOnFootPoC.updateField('peelOffPanel', this.value)">
+                <option value="side_panel_outer">Side Panel</option>
+                <option value="toe_cap">Toe Cap</option>
+                <option value="heel_counter">Heel Counter</option>
+              </select>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  var params = new URLSearchParams(window.location.search);
+  var cfg = (typeof vayelleGetConfig === 'function') ? vayelleGetConfig('vayelle-runner') : null;
+  if (typeof VayelleState !== 'undefined' && cfg) {
+    VayelleState.setProductId('vayelle-runner');
+    VayelleState.fromURLParams(params, cfg);
+  }
+
+  var stateUpper = (typeof VayelleState !== 'undefined' && VayelleState.getColor('Main_Body')) || params.get('upper') || '#F5F5F5';
+  var stateSole  = (typeof VayelleState !== 'undefined' && VayelleState.getColor('Sole')) || params.get('sole') || '#F7F7F5';
+  var stateLaces = (typeof VayelleState !== 'undefined' && VayelleState.getColor('Laces')) || params.get('laces') || '#F8F8F8';
+
+  var draftPP = (typeof VayellePeelPaint !== 'undefined')
+    ? VayellePeelPaint.loadDraft('vayelle-runner', params.get('design_id') || '')
+    : { peel_off: {}, paint_art: {} };
+
+  var paintArtPanel = 'toe_cap', paintArtId = '';
+  var paintMap = draftPP.paint_art || {};
+  if (paintMap.Toe_Cap) { paintArtPanel = 'toe_cap'; paintArtId = paintMap.Toe_Cap; }
+  else if (paintMap.Side_Panel_Outer) { paintArtPanel = 'side_panel_outer'; paintArtId = paintMap.Side_Panel_Outer; }
+  else if (paintMap.Heel_Counter) { paintArtPanel = 'heel_counter'; paintArtId = paintMap.Heel_Counter; }
+
+  var peelOffPanel = 'side_panel_outer', peelOffId = '';
+  var peelMap = draftPP.peel_off || {};
+  if (peelMap.Side_Panel_Outer) { peelOffPanel = 'side_panel_outer'; peelOffId = peelMap.Side_Panel_Outer; }
+  else if (peelMap.Toe_Cap) { peelOffPanel = 'toe_cap'; peelOffId = peelMap.Toe_Cap; }
+  else if (peelMap.Heel_Counter) { peelOffPanel = 'heel_counter'; peelOffId = peelMap.Heel_Counter; }
+
+  VayelleOnFootPoC.init({
+    upperColor: stateUpper,
+    soleColor: stateSole,
+    lacesColor: stateLaces,
+    paintArtPanel: paintArtPanel,
+    paintArtId: paintArtId,
+    peelOffPanel: peelOffPanel,
+    peelOffId: peelOffId,
+  });
+})();
+</script>
+{% endblock %}

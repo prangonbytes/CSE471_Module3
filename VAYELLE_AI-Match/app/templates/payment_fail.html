@@ -1,0 +1,76 @@
+﻿{% extends 'base.html' %}
+{% set is_cancelled = (outcome|default('failed') == 'cancelled') %}
+{% block title %}{% if is_cancelled %}Payment Cancelled{% else %}Payment Failed{% endif %} — Try Again | VAYELLE{% endblock %}
+{% block extra_head %}
+<style>
+.pf-page { min-height:80vh; display:flex; align-items:center; justify-content:center; background:var(--stone-50); padding:40px 20px; }
+.pf-card { background:#fff; border-radius:24px; max-width:540px; width:100%; overflow:hidden; box-shadow:0 8px 40px rgba(0,0,0,.08); border:1.5px solid {{ '#fde68a' if is_cancelled else '#fecaca' }}; }
+.pf-top { background:{{ 'linear-gradient(135deg,#fffbeb,#fef3c7)' if is_cancelled else 'linear-gradient(135deg,#fef2f2,#ffe4e6)' }}; padding:40px 32px; text-align:center; border-bottom:1.5px solid {{ '#fde68a' if is_cancelled else '#fecaca' }}; }
+.pf-icon { width:72px; height:72px; border-radius:50%; background:{{ 'linear-gradient(135deg,#f59e0b,#d97706)' if is_cancelled else 'linear-gradient(135deg,#ef4444,#dc2626)' }}; display:flex; align-items:center; justify-content:center; margin:0 auto 16px; box-shadow:0 8px 24px {{ 'rgba(245,158,11,.35)' if is_cancelled else 'rgba(239,68,68,.35)' }}; animation:pf-shake .5s ease; }
+.pf-icon svg { color:#fff; }
+.pf-top h1 { font-size:1.6rem; font-weight:800; color:{{ '#92400e' if is_cancelled else '#991b1b' }}; margin:0 0 6px; }
+.pf-top p  { color:{{ '#b45309' if is_cancelled else '#b91c1c' }}; font-size:.9rem; margin:0; }
+.pf-body { padding:28px 32px; }
+.pf-reason { background:{{ '#fffbeb' if is_cancelled else '#fef2f2' }}; border:1px solid {{ '#fde68a' if is_cancelled else '#fecaca' }}; border-radius:12px; padding:14px 16px; margin-bottom:20px; font-size:.85rem; color:{{ '#92400e' if is_cancelled else '#dc2626' }}; }
+.pf-order-ref { background:var(--stone-50); border:1px solid var(--stone-200); border-radius:12px; padding:12px 16px; margin-bottom:20px; font-size:.82rem; color:var(--stone-700); }
+.pf-order-row { display:flex; justify-content:space-between; padding:4px 0; border-bottom:1px solid var(--stone-200); }
+.pf-order-row:last-child { border-bottom:none; }
+.pf-tips { display:flex; flex-direction:column; gap:8px; margin-bottom:24px; }
+.pf-tip { display:flex; gap:10px; align-items:flex-start; padding:10px 12px; background:var(--stone-50); border:1px solid var(--stone-200); border-radius:10px; font-size:.82rem; color:var(--stone-700); }
+.pf-actions { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+@media(max-width:420px){ .pf-actions { grid-template-columns:1fr; } }
+.pf-btn-primary { display:flex; align-items:center; justify-content:center; gap:7px; padding:13px; border-radius:12px; font-weight:700; font-size:.88rem; background:linear-gradient(135deg,#747966,#0F172A); color:#fff; text-decoration:none; transition:all .2s; }
+.pf-btn-primary:hover { transform:translateY(-2px); }
+.pf-btn-outline { display:flex; align-items:center; justify-content:center; gap:7px; padding:13px; border-radius:12px; font-weight:700; font-size:.88rem; border:1.5px solid var(--stone-300); color:var(--stone-700); background:#fff; text-decoration:none; transition:all .2s; }
+.pf-btn-outline:hover { border-color:#747966; color:#747966; }
+@keyframes pf-shake { 0%,100%{transform:translateX(0);} 20%,60%{transform:translateX(-8px);} 40%,80%{transform:translateX(8px);} }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="pf-page">
+  <div class="pf-card">
+    <div class="pf-top">
+      <div class="pf-icon">
+        <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+          {% if is_cancelled %}
+          <circle cx="12" cy="12" r="9"/><line x1="9" y1="9" x2="15" y2="15"/>
+          {% else %}
+          <path d="M18 6 6 18"/><path d="m6 6 12 12"/>
+          {% endif %}
+        </svg>
+      </div>
+      <h1>{% if is_cancelled %}Payment Cancelled{% else %}Payment Failed{% endif %}</h1>
+      <p>{% if is_cancelled %}You cancelled the payment on SSLCommerz Sandbox. Your order was not confirmed.{% else %}Your transaction could not be completed. Your order was not confirmed.{% endif %}</p>
+    </div>
+    <div class="pf-body">
+      <div class="pf-reason">{% if is_cancelled %}⚠️{% else %}❌{% endif %} {{ reason }}</div>
+
+      {% if order and order.get('tran_id') %}
+      <div class="pf-order-ref">
+        <div class="pf-order-row"><span>Transaction ID</span><strong style="font-family:monospace;">{{ order.get('tran_id') }}</strong></div>
+        {% if order.get('shoe_name') %}
+        <div class="pf-order-row"><span>Shoe &amp; Size</span><strong>{{ order.get('shoe_name') }}{% if order.get('size_eu') %} · EU {{ order.get('size_eu') }}{% endif %}</strong></div>
+        {% endif %}
+        {% if order.get('amount') %}
+        <div class="pf-order-row"><span>Amount</span><strong>৳{{ '{:,.0f}'.format(order.get('amount')|float) }} {{ order.get('currency', 'BDT') }}</strong></div>
+        {% endif %}
+        <div class="pf-order-row"><span>Order Status</span><strong>{{ order.get('status', 'CANCELLED' if is_cancelled else 'FAILED') }} (Unconfirmed)</strong></div>
+      </div>
+      {% endif %}
+
+      <p style="font-size:.82rem;font-weight:700;color:var(--stone-700);margin:0 0 10px;">{% if is_cancelled %}What you can do next:{% else %}Common reasons &amp; next steps:{% endif %}</p>
+      <div class="pf-tips">
+        <div class="pf-tip"><span>💳</span>Return to checkout whenever you are ready to retry payment.</div>
+        <div class="pf-tip"><span>🏦</span>On the SSLCommerz Sandbox page, choose an officially supported test method (Mobile Banking, Net Banking, or Sandbox Test Cards).</div>
+        <div class="pf-tip"><span>🔒</span>No money was charged or transferred for this unconfirmed order.</div>
+      </div>
+
+      <div class="pf-actions">
+        <a href="{{ url_for('main.checkout') }}" class="pf-btn-primary">🔄 Return to Checkout</a>
+        <a href="{{ url_for('main.index') }}" class="pf-btn-outline">🏠 Go Home</a>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="384" viewBox="0 0 512 384" role="img" aria-label="Clear Crystal Cluster with Metal Settings">
+<defs>
+ <linearGradient id="silverSeat" x1="0" y1="0" x2=".8" y2="1"><stop stop-color="#ffffff"/><stop offset=".24" stop-color="#b9c2cf"/><stop offset=".54" stop-color="#f2f5f8"/><stop offset="1" stop-color="#687382"/></linearGradient>
+ <linearGradient id="goldSeat" x1="0" y1="0" x2=".85" y2="1"><stop stop-color="#fff0b2"/><stop offset=".24" stop-color="#b98632"/><stop offset=".5" stop-color="#f5d98b"/><stop offset=".78" stop-color="#95601f"/><stop offset="1" stop-color="#f8df9a"/></linearGradient>
+ <radialGradient id="clearGem" cx="28%" cy="18%" r="88%"><stop stop-color="#ffffff"/><stop offset=".22" stop-color="#faffff"/><stop offset=".48" stop-color="#dce8f4"/><stop offset=".74" stop-color="#91a7bf"/><stop offset="1" stop-color="#46576d"/></radialGradient>
+ <radialGradient id="champagneGem" cx="25%" cy="20%" r="85%"><stop stop-color="#fffef5"/><stop offset=".3" stop-color="#fff1c8"/><stop offset=".62" stop-color="#d7b36c"/><stop offset="1" stop-color="#80551e"/></radialGradient>
+ <linearGradient id="threadGold" x1="0" y1="0" x2=".2" y2="1"><stop stop-color="#fff3bd"/><stop offset=".18" stop-color="#d6a64b"/><stop offset=".38" stop-color="#fff0ac"/><stop offset=".62" stop-color="#9a651f"/><stop offset=".82" stop-color="#edc46a"/><stop offset="1" stop-color="#8e5b1b"/></linearGradient>
+ <linearGradient id="threadHighlight" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fffbe3"/><stop offset=".5" stop-color="#f1d48b"/><stop offset="1" stop-color="#9c6a28"/></linearGradient>
+ <radialGradient id="seedGold" cx="30%" cy="22%" r="85%"><stop stop-color="#fff5cf"/><stop offset=".35" stop-color="#e5bd6b"/><stop offset=".8" stop-color="#a56e27"/><stop offset="1" stop-color="#6b4318"/></radialGradient>
+ <filter id="softShadow" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="2.3"/></filter>
+ <filter id="tinyShadow" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="1.1"/></filter>
+ <clipPath id="paveClip"><path d="M74 140 Q256 65 438 140 L438 244 Q256 318 74 244Z"/></clipPath>
+</defs>
+<g transform="translate(256.00 185.00) rotate(0)">
+      <ellipse cx="1.2" cy="2.6" rx="33.04" ry="28.56" fill="#111827" opacity=".18" filter="url(#tinyShadow)"/>
+      <circle r="31.36" fill="url(#goldSeat)" stroke="#6c7480" stroke-width=".8"/>
+      <circle r="25.48" fill="url(#clearGem)" stroke="#ffffff" stroke-opacity=".78" stroke-width=".75"/>
+      <path d="M0 -24.08 L19.60 -4.20 L3.36 20.16 L-17.36 3.36Z" fill="#ffffff" opacity=".38"/>
+      <path d="M0 -24.08 L-17.36 3.36 L0 1.12Z" fill="#ffffff" opacity=".78"/>
+      <path d="M0 -24.08 L19.60 -4.20 L0 1.12Z" fill="#ffffff" opacity=".55"/>
+      <path d="M-17.36 3.36 L3.36 20.16 L19.60 -4.20" fill="none" stroke="#526274" stroke-opacity=".48" stroke-width=".65"/>
+      <ellipse cx="-7.84" cy="-10.92" rx="6.16" ry="2.94" fill="#fff" opacity=".92"/>
+    </g><g transform="translate(208.00 145.00) rotate(37)">
+      <ellipse cx="1.2" cy="2.6" rx="21.24" ry="18.36" fill="#111827" opacity=".18" filter="url(#tinyShadow)"/>
+      <circle r="20.16" fill="url(#silverSeat)" stroke="#6c7480" stroke-width=".8"/>
+      <circle r="16.38" fill="url(#clearGem)" stroke="#ffffff" stroke-opacity=".78" stroke-width=".75"/>
+      <path d="M0 -15.48 L12.60 -2.70 L2.16 12.96 L-11.16 2.16Z" fill="#ffffff" opacity=".38"/>
+      <path d="M0 -15.48 L-11.16 2.16 L0 0.72Z" fill="#ffffff" opacity=".78"/>
+      <path d="M0 -15.48 L12.60 -2.70 L0 0.72Z" fill="#ffffff" opacity=".55"/>
+      <path d="M-11.16 2.16 L2.16 12.96 L12.60 -2.70" fill="none" stroke="#526274" stroke-opacity=".48" stroke-width=".65"/>
+      <ellipse cx="-5.04" cy="-7.02" rx="3.96" ry="1.89" fill="#fff" opacity=".92"/>
+    </g><g transform="translate(304.00 145.00) rotate(74)">
+      <ellipse cx="1.2" cy="2.6" rx="21.24" ry="18.36" fill="#111827" opacity=".18" filter="url(#tinyShadow)"/>
+      <circle r="20.16" fill="url(#silverSeat)" stroke="#6c7480" stroke-width=".8"/>
+      <circle r="16.38" fill="url(#champagneGem)" stroke="#ffffff" stroke-opacity=".78" stroke-width=".75"/>
+      <path d="M0 -15.48 L12.60 -2.70 L2.16 12.96 L-11.16 2.16Z" fill="#ffffff" opacity=".38"/>
+      <path d="M0 -15.48 L-11.16 2.16 L0 0.72Z" fill="#ffffff" opacity=".78"/>
+      <path d="M0 -15.48 L12.60 -2.70 L0 0.72Z" fill="#ffffff" opacity=".55"/>
+      <path d="M-11.16 2.16 L2.16 12.96 L12.60 -2.70" fill="none" stroke="#526274" stroke-opacity=".48" stroke-width=".65"/>
+      <ellipse cx="-5.04" cy="-7.02" rx="3.96" ry="1.89" fill="#fff" opacity=".92"/>
+    </g><g transform="translate(195.00 220.00) rotate(21)">
+      <ellipse cx="1.2" cy="2.6" rx="20.06" ry="17.34" fill="#111827" opacity=".18" filter="url(#tinyShadow)"/>
+      <circle r="19.04" fill="url(#goldSeat)" stroke="#6c7480" stroke-width=".8"/>
+      <circle r="15.47" fill="url(#clearGem)" stroke="#ffffff" stroke-opacity=".78" stroke-width=".75"/>
+      <path d="M0 -14.62 L11.90 -2.55 L2.04 12.24 L-10.54 2.04Z" fill="#ffffff" opacity=".38"/>
+      <path d="M0 -14.62 L-10.54 2.04 L0 0.68Z" fill="#ffffff" opacity=".78"/>
+      <path d="M0 -14.62 L11.90 -2.55 L0 0.68Z" fill="#ffffff" opacity=".55"/>
+      <path d="M-10.54 2.04 L2.04 12.24 L11.90 -2.55" fill="none" stroke="#526274" stroke-opacity=".48" stroke-width=".65"/>
+      <ellipse cx="-4.76" cy="-6.63" rx="3.74" ry="1.78" fill="#fff" opacity=".92"/>
+    </g><g transform="translate(317.00 220.00) rotate(58)">
+      <ellipse cx="1.2" cy="2.6" rx="20.06" ry="17.34" fill="#111827" opacity=".18" filter="url(#tinyShadow)"/>
+      <circle r="19.04" fill="url(#silverSeat)" stroke="#6c7480" stroke-width=".8"/>
+      <circle r="15.47" fill="url(#clearGem)" stroke="#ffffff" stroke-opacity=".78" stroke-width=".75"/>
+      <path d="M0 -14.62 L11.90 -2.55 L2.04 12.24 L-10.54 2.04Z" fill="#ffffff" opacity=".38"/>
+      <path d="M0 -14.62 L-10.54 2.04 L0 0.68Z" fill="#ffffff" opacity=".78"/>
+      <path d="M0 -14.62 L11.90 -2.55 L0 0.68Z" fill="#ffffff" opacity=".55"/>
+      <path d="M-10.54 2.04 L2.04 12.24 L11.90 -2.55" fill="none" stroke="#526274" stroke-opacity=".48" stroke-width=".65"/>
+      <ellipse cx="-4.76" cy="-6.63" rx="3.74" ry="1.78" fill="#fff" opacity=".92"/>
+    </g><g transform="translate(240.00 250.00) rotate(5)">
+      <ellipse cx="1.2" cy="2.6" rx="16.52" ry="14.28" fill="#111827" opacity=".18" filter="url(#tinyShadow)"/>
+      <circle r="15.68" fill="url(#silverSeat)" stroke="#6c7480" stroke-width=".8"/>
+      <circle r="12.74" fill="url(#champagneGem)" stroke="#ffffff" stroke-opacity=".78" stroke-width=".75"/>
+      <path d="M0 -12.04 L9.80 -2.10 L1.68 10.08 L-8.68 1.68Z" fill="#ffffff" opacity=".38"/>
+      <path d="M0 -12.04 L-8.68 1.68 L0 0.56Z" fill="#ffffff" opacity=".78"/>
+      <path d="M0 -12.04 L9.80 -2.10 L0 0.56Z" fill="#ffffff" opacity=".55"/>
+      <path d="M-8.68 1.68 L1.68 10.08 L9.80 -2.10" fill="none" stroke="#526274" stroke-opacity=".48" stroke-width=".65"/>
+      <ellipse cx="-3.92" cy="-5.46" rx="3.08" ry="1.47" fill="#fff" opacity=".92"/>
+    </g><g transform="translate(278.00 250.00) rotate(42)">
+      <ellipse cx="1.2" cy="2.6" rx="16.52" ry="14.28" fill="#111827" opacity=".18" filter="url(#tinyShadow)"/>
+      <circle r="15.68" fill="url(#goldSeat)" stroke="#6c7480" stroke-width=".8"/>
+      <circle r="12.74" fill="url(#clearGem)" stroke="#ffffff" stroke-opacity=".78" stroke-width=".75"/>
+      <path d="M0 -12.04 L9.80 -2.10 L1.68 10.08 L-8.68 1.68Z" fill="#ffffff" opacity=".38"/>
+      <path d="M0 -12.04 L-8.68 1.68 L0 0.56Z" fill="#ffffff" opacity=".78"/>
+      <path d="M0 -12.04 L9.80 -2.10 L0 0.56Z" fill="#ffffff" opacity=".55"/>
+      <path d="M-8.68 1.68 L1.68 10.08 L9.80 -2.10" fill="none" stroke="#526274" stroke-opacity=".48" stroke-width=".65"/>
+      <ellipse cx="-3.92" cy="-5.46" rx="3.08" ry="1.47" fill="#fff" opacity=".92"/>
+    </g><g transform="translate(256.00 105.00) rotate(79)">
+      <ellipse cx="1.2" cy="2.6" rx="15.34" ry="13.26" fill="#111827" opacity=".18" filter="url(#tinyShadow)"/>
+      <circle r="14.56" fill="url(#silverSeat)" stroke="#6c7480" stroke-width=".8"/>
+      <circle r="11.83" fill="url(#clearGem)" stroke="#ffffff" stroke-opacity=".78" stroke-width=".75"/>
+      <path d="M0 -11.18 L9.10 -1.95 L1.56 9.36 L-8.06 1.56Z" fill="#ffffff" opacity=".38"/>
+      <path d="M0 -11.18 L-8.06 1.56 L0 0.52Z" fill="#ffffff" opacity=".78"/>
+      <path d="M0 -11.18 L9.10 -1.95 L0 0.52Z" fill="#ffffff" opacity=".55"/>
+      <path d="M-8.06 1.56 L1.56 9.36 L9.10 -1.95" fill="none" stroke="#526274" stroke-opacity=".48" stroke-width=".65"/>
+      <ellipse cx="-3.64" cy="-5.07" rx="2.86" ry="1.36" fill="#fff" opacity=".92"/>
+    </g>
+</svg>

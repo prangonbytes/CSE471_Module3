@@ -1,0 +1,575 @@
+{
+  "sneaker/natali_pp_model.glb": {
+    "initial_state": {
+      "loaded": true,
+      "materials": {
+        "laces": "#ffffff",
+        "mesh": "#ffffff",
+        "caps": "#ffffff",
+        "inner": "#ffffff",
+        "sole": "#ffffff",
+        "stripes": "#ffffff",
+        "band": "#ffffff",
+        "patch": "#ffffff"
+      },
+      "meshes": [
+        {
+          "name": "shoe",
+          "visible": true
+        },
+        {
+          "name": "shoe_1",
+          "visible": true
+        },
+        {
+          "name": "shoe_2",
+          "visible": true
+        },
+        {
+          "name": "shoe_3",
+          "visible": true
+        },
+        {
+          "name": "shoe_4",
+          "visible": true
+        },
+        {
+          "name": "shoe_5",
+          "visible": true
+        },
+        {
+          "name": "shoe_6",
+          "visible": true
+        },
+        {
+          "name": "shoe_7",
+          "visible": true
+        }
+      ]
+    },
+    "tests": [
+      {
+        "label": "default",
+        "screenshot": "sneaker/qa_natali_default.png",
+        "bytes": 65069,
+        "state": {
+          "loaded": true,
+          "materials": {
+            "laces": "#ffffff",
+            "mesh": "#ffffff",
+            "caps": "#ffffff",
+            "inner": "#ffffff",
+            "sole": "#ffffff",
+            "stripes": "#ffffff",
+            "band": "#ffffff",
+            "patch": "#ffffff"
+          },
+          "meshes": [
+            {
+              "name": "shoe",
+              "visible": true
+            },
+            {
+              "name": "shoe_1",
+              "visible": true
+            },
+            {
+              "name": "shoe_2",
+              "visible": true
+            },
+            {
+              "name": "shoe_3",
+              "visible": true
+            },
+            {
+              "name": "shoe_4",
+              "visible": true
+            },
+            {
+              "name": "shoe_5",
+              "visible": true
+            },
+            {
+              "name": "shoe_6",
+              "visible": true
+            },
+            {
+              "name": "shoe_7",
+              "visible": true
+            }
+          ]
+        }
+      },
+      {
+        "label": "targeted_upper_sole_laces",
+        "screenshot": "sneaker/qa_natali_customized.png",
+        "bytes": 103582,
+        "state": {
+          "loaded": true,
+          "materials": {
+            "laces": "#2266dd",
+            "mesh": "#cc2222",
+            "caps": "#ffffff",
+            "inner": "#ffffff",
+            "sole": "#111111",
+            "stripes": "#ffffff",
+            "band": "#ffffff",
+            "patch": "#ffffff"
+          },
+          "meshes": [
+            {
+              "name": "shoe",
+              "visible": true
+            },
+            {
+              "name": "shoe_1",
+              "visible": true
+            },
+            {
+              "name": "shoe_2",
+              "visible": true
+            },
+            {
+              "name": "shoe_3",
+              "visible": true
+            },
+            {
+              "name": "shoe_4",
+              "visible": true
+            },
+            {
+              "name": "shoe_5",
+              "visible": true
+            },
+            {
+              "name": "shoe_6",
+              "visible": true
+            },
+            {
+              "name": "shoe_7",
+              "visible": true
+            }
+          ]
+        }
+      },
+      {
+        "label": "rainbow",
+        "screenshot": "sneaker/qa_natali_rainbow.png",
+        "bytes": 101644,
+        "state": {
+          "loaded": true,
+          "materials": {
+            "laces": "#e94560",
+            "mesh": "#f5a623",
+            "caps": "#f8e71c",
+            "inner": "#7ed321",
+            "sole": "#4a90e2",
+            "stripes": "#9b59b6",
+            "band": "#1abc9c",
+            "patch": "#e67e22"
+          },
+          "meshes": [
+            {
+              "name": "shoe",
+              "visible": true
+            },
+            {
+              "name": "shoe_1",
+              "visible": true
+            },
+            {
+              "name": "shoe_2",
+              "visible": true
+            },
+            {
+              "name": "shoe_3",
+              "visible": true
+            },
+            {
+              "name": "shoe_4",
+              "visible": true
+            },
+            {
+              "name": "shoe_5",
+              "visible": true
+            },
+            {
+              "name": "shoe_6",
+              "visible": true
+            },
+            {
+              "name": "shoe_7",
+              "visible": true
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "sneaker/ctar0403_shoe.glb": {
+    "initial_state": {
+      "loaded": true,
+      "materials": {
+        "Sole": "#ffffff",
+        "Insole": "#cccccc",
+        "Main_Body": "#ffffff",
+        "Main_Shoe_Inside": "#ffffff",
+        "Laces": "#ffffff",
+        "Tag": "#cccccc",
+        "Flap": "#ffffff"
+      },
+      "meshes": [
+        {
+          "name": "Plane040",
+          "visible": true
+        },
+        {
+          "name": "Plane040_1",
+          "visible": true
+        },
+        {
+          "name": "Plane040_2",
+          "visible": true
+        },
+        {
+          "name": "Plane040_3",
+          "visible": true
+        },
+        {
+          "name": "Laces005",
+          "visible": true
+        },
+        {
+          "name": "Shoe_Flap008",
+          "visible": true
+        },
+        {
+          "name": "Shoe_Flap009",
+          "visible": true
+        }
+      ]
+    },
+    "tests": [
+      {
+        "label": "default",
+        "screenshot": "sneaker/qa_ctar0403_default.png",
+        "bytes": 67570,
+        "state": {
+          "loaded": true,
+          "materials": {
+            "Sole": "#ffffff",
+            "Insole": "#cccccc",
+            "Main_Body": "#ffffff",
+            "Main_Shoe_Inside": "#ffffff",
+            "Laces": "#ffffff",
+            "Tag": "#cccccc",
+            "Flap": "#ffffff"
+          },
+          "meshes": [
+            {
+              "name": "Plane040",
+              "visible": true
+            },
+            {
+              "name": "Plane040_1",
+              "visible": true
+            },
+            {
+              "name": "Plane040_2",
+              "visible": true
+            },
+            {
+              "name": "Plane040_3",
+              "visible": true
+            },
+            {
+              "name": "Laces005",
+              "visible": true
+            },
+            {
+              "name": "Shoe_Flap008",
+              "visible": true
+            },
+            {
+              "name": "Shoe_Flap009",
+              "visible": true
+            }
+          ]
+        }
+      },
+      {
+        "label": "targeted_upper_sole_laces",
+        "screenshot": "sneaker/qa_ctar0403_customized.png",
+        "bytes": 94426,
+        "state": {
+          "loaded": true,
+          "materials": {
+            "Sole": "#111111",
+            "Insole": "#cccccc",
+            "Main_Body": "#cc2222",
+            "Main_Shoe_Inside": "#ffffff",
+            "Laces": "#2266dd",
+            "Tag": "#cccccc",
+            "Flap": "#ffffff"
+          },
+          "meshes": [
+            {
+              "name": "Plane040",
+              "visible": true
+            },
+            {
+              "name": "Plane040_1",
+              "visible": true
+            },
+            {
+              "name": "Plane040_2",
+              "visible": true
+            },
+            {
+              "name": "Plane040_3",
+              "visible": true
+            },
+            {
+              "name": "Laces005",
+              "visible": true
+            },
+            {
+              "name": "Shoe_Flap008",
+              "visible": true
+            },
+            {
+              "name": "Shoe_Flap009",
+              "visible": true
+            }
+          ]
+        }
+      },
+      {
+        "label": "rainbow",
+        "screenshot": "sneaker/qa_ctar0403_rainbow.png",
+        "bytes": 96722,
+        "state": {
+          "loaded": true,
+          "materials": {
+            "Sole": "#e94560",
+            "Insole": "#f5a623",
+            "Main_Body": "#f8e71c",
+            "Main_Shoe_Inside": "#7ed321",
+            "Laces": "#4a90e2",
+            "Tag": "#9b59b6",
+            "Flap": "#1abc9c"
+          },
+          "meshes": [
+            {
+              "name": "Plane040",
+              "visible": true
+            },
+            {
+              "name": "Plane040_1",
+              "visible": true
+            },
+            {
+              "name": "Plane040_2",
+              "visible": true
+            },
+            {
+              "name": "Plane040_3",
+              "visible": true
+            },
+            {
+              "name": "Laces005",
+              "visible": true
+            },
+            {
+              "name": "Shoe_Flap008",
+              "visible": true
+            },
+            {
+              "name": "Shoe_Flap009",
+              "visible": true
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "heel/clover_heel.glb": {
+    "initial_state": {
+      "loaded": true,
+      "materials": {
+        "inner_side": "#cccccc",
+        "body": "#940004",
+        "inner_base": "#cc7254",
+        "sole": "#010101"
+      },
+      "meshes": [
+        {
+          "name": "inner_side",
+          "visible": true
+        },
+        {
+          "name": "body",
+          "visible": true
+        },
+        {
+          "name": "inner_base",
+          "visible": true
+        },
+        {
+          "name": "shadow_plane",
+          "visible": false
+        },
+        {
+          "name": "sole",
+          "visible": true
+        }
+      ]
+    },
+    "tests": [
+      {
+        "label": "default",
+        "screenshot": "heel/qa_clover_default.png",
+        "bytes": 57950,
+        "state": {
+          "loaded": true,
+          "materials": {
+            "inner_side": "#cccccc",
+            "body": "#940004",
+            "inner_base": "#cc7254",
+            "sole": "#010101"
+          },
+          "meshes": [
+            {
+              "name": "inner_side",
+              "visible": true
+            },
+            {
+              "name": "body",
+              "visible": true
+            },
+            {
+              "name": "inner_base",
+              "visible": true
+            },
+            {
+              "name": "shadow_plane",
+              "visible": false
+            },
+            {
+              "name": "sole",
+              "visible": true
+            }
+          ]
+        }
+      },
+      {
+        "label": "customized_body_sole",
+        "screenshot": "heel/qa_clover_customized.png",
+        "bytes": 57641,
+        "state": {
+          "loaded": true,
+          "materials": {
+            "inner_side": "#cccccc",
+            "body": "#1a3a99",
+            "inner_base": "#22aa66",
+            "sole": "#e0a020"
+          },
+          "meshes": [
+            {
+              "name": "inner_side",
+              "visible": true
+            },
+            {
+              "name": "body",
+              "visible": true
+            },
+            {
+              "name": "inner_base",
+              "visible": true
+            },
+            {
+              "name": "shadow_plane",
+              "visible": false
+            },
+            {
+              "name": "sole",
+              "visible": true
+            }
+          ]
+        }
+      },
+      {
+        "label": "isolated_sole_only",
+        "screenshot": "heel/qa_clover_sole_only.png",
+        "bytes": 33233,
+        "state": {
+          "loaded": true,
+          "materials": {
+            "inner_side": "#cccccc",
+            "body": "#940004",
+            "inner_base": "#cc7254",
+            "sole": "#ff4400"
+          },
+          "meshes": [
+            {
+              "name": "inner_side",
+              "visible": false
+            },
+            {
+              "name": "body",
+              "visible": false
+            },
+            {
+              "name": "inner_base",
+              "visible": false
+            },
+            {
+              "name": "shadow_plane",
+              "visible": false
+            },
+            {
+              "name": "sole",
+              "visible": true
+            }
+          ]
+        }
+      },
+      {
+        "label": "isolated_body_only",
+        "screenshot": "heel/qa_clover_body_only.png",
+        "bytes": 57677,
+        "state": {
+          "loaded": true,
+          "materials": {
+            "inner_side": "#cccccc",
+            "body": "#940004",
+            "inner_base": "#cc7254",
+            "sole": "#ff4400"
+          },
+          "meshes": [
+            {
+              "name": "inner_side",
+              "visible": false
+            },
+            {
+              "name": "body",
+              "visible": true
+            },
+            {
+              "name": "inner_base",
+              "visible": false
+            },
+            {
+              "name": "shadow_plane",
+              "visible": false
+            },
+            {
+              "name": "sole",
+              "visible": false
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

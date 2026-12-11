@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="260" viewBox="0 0 420 260">
+ <defs>
+  <linearGradient id="red" x1="0" y1="0" x2=".85" y2="1"><stop stop-color="#ff6a72"/><stop offset=".2" stop-color="#b80925"/><stop offset=".55" stop-color="#690719"/><stop offset=".82" stop-color="#d51a32"/><stop offset="1" stop-color="#4d0616"/></linearGradient>
+  <linearGradient id="edge" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff" stop-opacity=".38"/><stop offset=".35" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#160006" stop-opacity=".58"/></linearGradient>
+  <pattern id="spark" width="23" height="21" patternUnits="userSpaceOnUse"><circle cx="4" cy="5" r="1.3" fill="#fff" opacity=".9"/><path d="M14 2 l1.4 4 3.6 1.2-3.6 1.2-1.4 4-1.3-4-3.6-1.2 3.6-1.2z" fill="#ffd7dc" opacity=".9"/><circle cx="7" cy="17" r=".9" fill="#ff99a7"/><path d="M21 14l1 2.4 2.1 1-2.1.8-1 2.4-.9-2.4-2-.8 2-.9z" fill="#fff" opacity=".65"/></pattern>
+  <clipPath id="patch"><path d="M32 68 C60 33 116 27 163 37 C214 13 270 29 301 44 C351 32 389 59 390 103 C411 149 373 204 319 206 C265 238 204 216 164 221 C102 239 47 213 38 174 C12 142 12 101 32 68Z"/></clipPath>
+  <filter id="shadow" x="-20%" y="-20%" width="140%" height="150%"><feGaussianBlur stdDeviation="7"/></filter>
+ </defs>
+ <path d="M32 74 C60 39 116 33 163 43 C214 19 270 35 301 50 C351 38 389 65 390 109 C411 155 373 210 319 212 C265 244 204 222 164 227 C102 245 47 219 38 180 C12 148 12 107 32 74Z" fill="#27020b" opacity=".5" filter="url(#shadow)"/>
+ <g clip-path="url(#patch)"><rect x="12" y="20" width="400" height="220" fill="url(#red)"/><rect x="12" y="20" width="400" height="220" fill="url(#spark)" opacity=".93"/><rect x="12" y="20" width="400" height="220" fill="url(#edge)"/></g>
+ <path d="M32 68 C60 33 116 27 163 37 C214 13 270 29 301 44 C351 32 389 59 390 103" fill="none" stroke="#ffd0d5" stroke-width="2" opacity=".55"/>
+</svg>

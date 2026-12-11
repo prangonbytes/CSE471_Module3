@@ -1,0 +1,14 @@
+{
+  "source": "app/static/models/sneaker/ctar0403_shoe.glb",
+  "preview_images": {
+    "three_quarter": "/static/images/model_previews/ctar0403_shoe_three_quarter.png",
+    "side": "/static/images/model_previews/ctar0403_shoe_side.png",
+    "front": "/static/images/model_previews/ctar0403_shoe_front.png",
+    "rear": "/static/images/model_previews/ctar0403_shoe_rear.png",
+    "top": "/static/images/model_previews/ctar0403_shoe_top.png",
+    "bottom": "/static/images/model_previews/ctar0403_shoe_bottom.png"
+  },
+  "geometry_count": 7,
+  "triangles": 90208,
+  "status": "ready"
+}

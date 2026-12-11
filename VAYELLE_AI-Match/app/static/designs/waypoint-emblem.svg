@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="384" viewBox="0 0 512 384" role="img" aria-label="Waypoint Emblem">
+  <circle cx="256" cy="192" r="116" fill="#f7f4ec" stroke="#20201e" stroke-width="14"/>
+  <circle cx="256" cy="192" r="76" fill="none" stroke="#b88b43" stroke-width="9"/>
+  <path d="m256 119 27 73-27 73-27-73z" fill="#b84e31" stroke="#20201e" stroke-width="8" stroke-linejoin="round"/>
+  <path d="M256 93v22m0 154v22m-93-99h22m142 0h22" stroke="#20201e" stroke-width="9" stroke-linecap="round"/>
+</svg>

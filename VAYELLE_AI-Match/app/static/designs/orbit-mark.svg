@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="384" viewBox="0 0 512 384" role="img" aria-label="Orbit Mark">
+  <circle cx="256" cy="192" r="92" fill="none" stroke="#20201e" stroke-width="16"/>
+  <ellipse cx="256" cy="192" rx="150" ry="54" fill="none" stroke="#b88b43" stroke-width="14" transform="rotate(-32 256 192)"/>
+  <circle cx="356" cy="105" r="17" fill="#b84e31"/>
+  <circle cx="256" cy="192" r="25" fill="#b88b43"/>
+</svg>

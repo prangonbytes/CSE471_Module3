@@ -1,0 +1,388 @@
+{% extends "base.html" %}
+{% block title %}{{ post.design_name or 'Community Design' }} — VAYELLE{% endblock %}
+
+{% block extra_head %}
+<style>
+.community-detail-page {
+  background: var(--bg-primary, #FAFAF8);
+  padding: 36px 24px 64px;
+  min-height: 70vh;
+}
+.community-detail-shell {
+  max-width: 1140px;
+  margin: 0 auto;
+}
+.detail-breadcrumb {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 24px;
+  font-size: 0.875rem;
+  color: var(--text-muted, #64748B);
+}
+.detail-breadcrumb a {
+  color: var(--text-muted, #64748B);
+  text-decoration: none;
+  font-weight: 500;
+}
+.detail-breadcrumb a:hover {
+  color: var(--text-heading, #0F172A);
+}
+.detail-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(320px, 400px);
+  gap: 32px;
+  align-items: start;
+}
+.design-preview-large {
+  background: #FFFFFF;
+  border-radius: 20px;
+  min-height: 380px;
+  padding: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 8rem;
+  border: 1px solid var(--border-color, #E5E7EB);
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.05);
+  overflow: hidden;
+}
+.design-preview-large img {
+  width: 100%;
+  height: 100%;
+  max-height: 430px;
+  object-fit: contain;
+  display: block;
+}
+.detail-caption {
+  margin: 16px 0 0;
+  padding: 14px 18px;
+  background: #FFFFFF;
+  border: 1px solid var(--border-color, #E5E7EB);
+  border-left: 3px solid var(--accent, #747966);
+  border-radius: 12px;
+  color: #475569;
+  font-style: italic;
+  font-size: 0.94rem;
+  line-height: 1.5;
+}
+.detail-panel {
+  background: #FFFFFF;
+  border-radius: 20px;
+  padding: 28px;
+  border: 1px solid var(--border-color, #E5E7EB);
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.05);
+}
+.detail-title {
+  font-weight: 800;
+  font-size: 1.55rem;
+  line-height: 1.25;
+  color: var(--text-heading, #0F172A);
+  margin: 0 0 12px;
+}
+.creator-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  background: var(--bg-primary, #FAFAF8);
+  border: 1px solid var(--border-color, #E5E7EB);
+  border-radius: 999px;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--text-heading, #0F172A);
+  margin-bottom: 18px;
+}
+.stat-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin: 0 0 18px;
+}
+.stat-item {
+  background: var(--bg-primary, #FAFAF8);
+  border: 1px solid var(--border-color, #E5E7EB);
+  border-radius: 14px;
+  padding: 12px 10px;
+  text-align: center;
+}
+.stat-num {
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: var(--text-heading, #0F172A);
+}
+.stat-label {
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--text-muted, #64748B);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-top: 2px;
+}
+.detail-meta-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 18px;
+  font-size: 0.86rem;
+  color: var(--text-muted, #64748B);
+}
+.detail-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.detail-actions .btn,
+.detail-like-btn {
+  width: 100%;
+  min-height: 44px;
+  border-radius: 999px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+  text-decoration: none;
+  box-sizing: border-box;
+  transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+}
+.detail-like-btn {
+  background: #FFFFFF;
+  color: var(--text-heading, #0F172A);
+  border: 1.5px solid #CBD5E1;
+}
+.detail-like-btn:hover {
+  background: #FFF1F2;
+  border-color: #FDA4AF;
+  color: #E11D48;
+}
+.detail-like-btn.liked {
+  background: #FFF1F2;
+  border-color: #FDA4AF;
+  color: #E11D48;
+}
+.detail-like-btn:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+.detail-toast {
+  display: none;
+  margin-top: 12px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  font-size: 0.84rem;
+}
+.detail-toast.error {
+  display: block;
+  background: #FEF2F2;
+  border: 1px solid #FECACA;
+  color: #991B1B;
+}
+@media (max-width: 860px) {
+  .detail-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  .design-preview-large {
+    min-height: 260px;
+    padding: 18px;
+  }
+}
+@media (max-width: 540px) {
+  .community-detail-page {
+    padding: 24px 16px 48px;
+  }
+  .detail-panel {
+    padding: 20px;
+  }
+}
+</style>
+{% endblock %}
+
+{% block content %}
+{% set current_uid = session.get('user_id')|string if session.get('user_id') else '' %}
+{% set is_liked = current_uid and (current_uid in post.get('liked_by', [])) %}
+<div class="community-detail-page">
+  <div class="community-detail-shell">
+    <nav class="detail-breadcrumb" aria-label="Breadcrumb">
+      <a href="{{ url_for('main.index') }}">Home</a>
+      <span>/</span>
+      <a href="{{ url_for('main.community_gallery') }}">Community</a>
+      <span>/</span>
+      <span style="color:var(--text-heading,#0F172A);font-weight:600;">{{ post.design_name or 'Design' }}</span>
+    </nav>
+
+    <div class="detail-grid">
+      <div>
+        <div class="design-preview-large">
+          {% if post.thumbnail_url %}
+            <img src="{{ post.thumbnail_url }}" alt="{{ post.design_name or 'Custom Design' }}" onerror="this.replaceWith(document.createTextNode('👟'))">
+          {% else %}
+            👟
+          {% endif %}
+        </div>
+        {% if post.caption %}
+          <blockquote class="detail-caption">"{{ post.caption }}"</blockquote>
+        {% endif %}
+      </div>
+
+      <aside class="detail-panel">
+        <h1 class="detail-title">{{ post.design_name or 'Custom Design' }}</h1>
+        <div class="creator-badge">
+          <span aria-hidden="true">👤</span>
+          <span>{{ post.display_creator or 'Community Creator' }}</span>
+        </div>
+
+        <div class="stat-row">
+          <div class="stat-item">
+            <div class="stat-num" id="detailLikesStat">{{ post.likes_count or 0 }}</div>
+            <div class="stat-label">Likes</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-num">{{ post.remix_count or 0 }}</div>
+            <div class="stat-label">Remixes</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-num">{% if post.estimated_price %}৳{{ "{:,.0f}".format(post.estimated_price|float) }}{% else %}—{% endif %}</div>
+            <div class="stat-label">Est. Price</div>
+          </div>
+        </div>
+
+        <div class="detail-meta-list">
+          {% if post.created_at %}
+            <div><strong>Published:</strong> {{ post.created_at.strftime('%B %d, %Y') if post.created_at.strftime is defined else post.created_at[:10] }}</div>
+          {% endif %}
+          {% if post.shoe_name %}
+            <div><strong>Base Shoe:</strong> {{ post.shoe_name }}</div>
+          {% endif %}
+        </div>
+
+        <div class="detail-actions">
+          {% if session.get('user_id') %}
+            <button
+              type="button"
+              id="likeBtn"
+              class="detail-like-btn {% if is_liked %}liked{% endif %}"
+              aria-pressed="{{ 'true' if is_liked else 'false' }}"
+              onclick="toggleCommunityLike('{{ post._id }}', this)">
+              <span class="like-heart" aria-hidden="true">{{ '♥' if is_liked else '♡' }}</span>
+              <span class="like-label">{{ 'Liked' if is_liked else 'Like' }}</span>
+              (<span id="likeCount">{{ post.likes_count or 0 }}</span>)
+            </button>
+            <button type="button" class="btn btn-accent" onclick="remixCommunityDesign('{{ post._id }}', this)">↺ Remix This Design</button>
+          {% else %}
+            <a href="{{ url_for('auth.login', next=request.path) }}" class="btn btn-primary">Sign In to Like &amp; Remix</a>
+          {% endif %}
+          <a href="{{ url_for('main.community_gallery') }}" class="btn btn-outline">← Back to Gallery</a>
+          <a href="{{ url_for('main.explore') }}" class="btn btn-ghost">Explore Shoes</a>
+        </div>
+
+        <div id="detailToast" class="detail-toast" role="status" aria-live="polite"></div>
+      </aside>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+function showDetailToast(message) {
+  var el = document.getElementById('detailToast');
+  if (!el) return;
+  el.textContent = message;
+  el.className = 'detail-toast error';
+}
+
+async function toggleCommunityLike(id, btnEl) {
+  var btn = btnEl || document.getElementById('likeBtn');
+  if (!btn || btn.dataset.busy === '1') return;
+  btn.dataset.busy = '1';
+  btn.disabled = true;
+
+  try {
+    var resp = await fetch('/api/community/like/' + encodeURIComponent(id), {
+      method: 'POST',
+      headers: {
+        'X-Requested-With': 'XMLHttpRequest',
+        'Accept': 'application/json'
+      },
+      credentials: 'same-origin'
+    });
+    var contentType = resp.headers.get('content-type') || '';
+    if (resp.status === 401 || resp.redirected || contentType.indexOf('application/json') === -1) {
+      window.location.href = '/login?next=' + encodeURIComponent(window.location.pathname);
+      return;
+    }
+
+    var data = await resp.json().catch(function () { return null; });
+    if (resp.ok && data && data.success) {
+      var liked = Boolean(data.liked);
+      btn.classList.toggle('liked', liked);
+      btn.setAttribute('aria-pressed', liked ? 'true' : 'false');
+      var heartEl = btn.querySelector('.like-heart');
+      var labelEl = btn.querySelector('.like-label');
+      if (heartEl) heartEl.textContent = liked ? '♥' : '♡';
+      if (labelEl) labelEl.textContent = liked ? 'Liked' : 'Like';
+
+      var c1 = document.getElementById('likeCount');
+      var c2 = document.getElementById('detailLikesStat');
+      if (c1 && typeof data.likes !== 'undefined') c1.textContent = String(data.likes);
+      if (c2 && typeof data.likes !== 'undefined') c2.textContent = String(data.likes);
+
+      var toast = document.getElementById('detailToast');
+      if (toast) toast.className = 'detail-toast';
+    } else {
+      showDetailToast((data && data.error) || 'Could not update like.');
+    }
+  } catch (err) {
+    console.error('Like toggle error:', err);
+    showDetailToast('Network error while updating like.');
+  } finally {
+    btn.dataset.busy = '0';
+    btn.disabled = false;
+  }
+}
+
+async function remixCommunityDesign(id, btnEl) {
+  if (btnEl && btnEl.dataset.busy === '1') return;
+  if (btnEl) {
+    btnEl.dataset.busy = '1';
+    btnEl.disabled = true;
+  }
+  try {
+    var resp = await fetch('/api/community/remix/' + encodeURIComponent(id), {
+      method: 'POST',
+      headers: {
+        'X-Requested-With': 'XMLHttpRequest',
+        'Accept': 'application/json'
+      },
+      credentials: 'same-origin'
+    });
+    var contentType = resp.headers.get('content-type') || '';
+    if (resp.status === 401 || resp.redirected || contentType.indexOf('application/json') === -1) {
+      window.location.href = '/login?next=' + encodeURIComponent(window.location.pathname);
+      return;
+    }
+    var data = await resp.json().catch(function () { return null; });
+    if (resp.ok && data && data.success) {
+      if (confirm((data.message || 'Design remixed!') + '\nOpen in Design Studio?')) {
+        window.location.href = '/studio?design_id=' + encodeURIComponent(data.new_design_id);
+      }
+    } else {
+      showDetailToast((data && data.error) || 'Remix failed.');
+    }
+  } catch (err) {
+    console.error('Remix error:', err);
+    showDetailToast('Network error while remixing design.');
+  } finally {
+    if (btnEl) {
+      btnEl.dataset.busy = '0';
+      btnEl.disabled = false;
+    }
+  }
+}
+</script>
+{% endblock %}

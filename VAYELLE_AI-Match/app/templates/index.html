@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}VAYELLE — Make it yours{% endblock %}
+{% block content %}
+<section class="home-hero">
+  <div class="home-hero-copy">
+    <p class="eyebrow">VAYELLE CUSTOM FOOTWEAR · DHAKA</p>
+    <h1>Not just a shoe.<br><em>Your point of view.</em></h1>
+    <p class="hero-lead">Start with a silhouette. Make the details yours. Explore materials, component colours and a live 3D preview in one creative studio.</p>
+    <div class="hero-actions"><a class="btn btn-dark btn-lg" href="{{ url_for('main.explore') }}">Shop the collection <span aria-hidden="true">↗</span></a><a class="btn btn-light-outline btn-lg" href="{{ url_for('colors.choose_design') }}">Start creating</a></div>
+    <div class="hero-proof-row"><span>01 · Choose a base</span><span>02 · Customize every detail</span><span>03 · Preview in 3D</span></div>
+  </div>
+  <div class="home-hero-visual"><img src="{{ url_for('static', filename='images/hero.jpg') }}" alt="VAYELLE footwear collection" onerror="this.style.display='none'"><div class="hero-sticker"><small>THE VAYELLE STUDIO</small><strong>Match it.<br>Vibe it.</strong><span>Make it yours.</span></div><div class="hero-index">01 / 04</div></div>
+</section>
+<section class="retail-strip"><div><strong>DESIGNED AROUND YOU</strong><span>Colour, material and component-level creativity</span></div><div><strong>LIVE PREVIEW</strong><span>Switch between product views and 3D</span></div><div><strong>MADE TO EXPLORE</strong><span>Find the silhouette that fits your style</span></div></section>
+<section class="retail-section collection-section">
+  <div class="retail-section-head"><div><p class="eyebrow">THE LINE-UP</p><h2>Find your next favourite.</h2><p>Explore VAYELLE silhouettes and choose the right starting point for your design.</p></div><a href="{{ url_for('main.explore') }}" class="text-link">View all footwear ↗</a></div>
+  <div class="retail-product-grid">
+    {% for shoe in shoes[:6] %}
+      {% set home_custom = (shoe.get('shoe_type') == 'customizable') %}
+      {% set home_preview = (shoe.get('preview_images') or {}).get('three_quarter') %}
+      {% set home_image = home_preview if home_custom and home_preview else (shoe.image_url or shoe.cloudinary_url or '') %}
+      <article class="retail-product-card"><a class="retail-product-image" href="{{ url_for('main.shoe_detail', shoe_id=shoe._id|string) }}"><img src="{{ home_image }}" alt="{{ shoe.shoe_name or shoe.name or 'VAYELLE shoe' }}" loading="lazy" onerror="this.closest('.retail-product-image')?.classList.add('image-unavailable');this.remove()">{% if home_custom %}<span class="product-tag">3D CUSTOMIZABLE</span>{% else %}<span class="product-tag">REGULAR SHOE</span>{% endif %}</a>
+      <div class="retail-product-meta"><div><span class="product-category">{{ shoe.category or 'FOOTWEAR' }} · {{ shoe.gender or 'UNISEX' }}</span><h3>{{ shoe.shoe_name or shoe.name }}</h3></div><strong>৳{{ "{:,.0f}".format((shoe.base_price or shoe.price or 0)|float) }}</strong></div><p>{{ shoe.description or 'A VAYELLE silhouette ready for your personal touch.' }}</p><div class="retail-card-actions"><a href="{{ url_for('main.shoe_detail', shoe_id=shoe._id|string) }}" class="text-link">View details ↗</a>{% if shoe.get('is_customizable') %}<a href="{{ url_for('main.studio') }}?shoe_id={{ shoe._id|string }}" class="text-link">Customize ↗</a>{% endif %}</div></article>
+    {% endfor %}
+  </div>
+</section>
+<section class="studio-feature-band"><div class="studio-feature-image"><img src="{{ url_for('static', filename='images/model_previews/customizer_shoe_three_quarter.png') }}" alt="VAYELLE Atelier 3D model preview" loading="lazy"></div><div class="studio-feature-copy"><p class="eyebrow">YOUR DESIGN SPACE</p><h2>Small details.<br><em>Big difference.</em></h2><p>Choose a colour story, customize visible shoe components, switch materials and sole profiles where supported, then inspect the result from multiple views.</p><div class="feature-links"><a href="{{ url_for('colors.color_studio') }}" class="btn btn-dark">Explore Color Studio</a><a href="{{ url_for('main.studio') }}?shoe_id=cloud-street" class="text-link">Open Design Studio ↗</a></div></div></section>
+<section class="retail-section experience-section"><div class="retail-section-head"><div><p class="eyebrow">THE VAYELLE EXPERIENCE</p><h2>From inspiration to your own design.</h2></div></div><div class="experience-grid"><a href="{{ url_for('main.explore') }}"><span>01</span><h3>Pick a silhouette</h3><p>Browse the collection and choose the right foundation.</p><b>Shop footwear ↗</b></a><a href="{{ url_for('colors.color_studio') }}"><span>02</span><h3>Build your palette</h3><p>Explore colour harmonies, HEX values and contrast.</p><b>Open Color Studio ↗</b></a><a href="{{ url_for('main.studio') }}?shoe_id=vayelle-atelier"><span>03</span><h3>Make it yours</h3><p>Change components, materials and details with live previews.</p><b>Start customizing ↗</b></a></div></section>
+{% endblock %}

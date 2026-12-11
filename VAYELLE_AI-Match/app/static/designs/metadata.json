@@ -1,0 +1,1096 @@
+[
+  {
+    "asset_id": "pearls",
+    "asset_name": "Pearl Cluster",
+    "category": "pearls",
+    "image_path": "/static/designs/pearls.svg",
+    "default_color": "#B88B43",
+    "supported_color_editing": true,
+    "supported_products": [
+      "*"
+    ],
+    "layer_type": "decal",
+    "license_source": "Original VAYELLE vector artwork; created for this project."
+  },
+  {
+    "asset_id": "pearl-single",
+    "asset_name": "Single Luminous Pearl",
+    "category": "pearls",
+    "image_path": "/static/designs/pearl-single.svg",
+    "default_color": "#B88B43",
+    "supported_color_editing": true,
+    "supported_products": [
+      "*"
+    ],
+    "layer_type": "decal",
+    "license_source": "Original VAYELLE vector artwork; created for this project."
+  },
+  {
+    "asset_id": "pearl-flower",
+    "asset_name": "Pearl Flower",
+    "category": "pearls",
+    "image_path": "/static/designs/pearl-flower.svg",
+    "default_color": "#B88B43",
+    "supported_color_editing": false,
+    "supported_products": [
+      "*"
+    ],
+    "layer_type": "decal",
+    "license_source": "Original VAYELLE vector artwork; created for this project."
+  },
+  {
+    "asset_id": "chain",
+    "asset_name": "Pearl Chain",
+    "category": "pearls",
+    "image_path": "/static/designs/chain.svg",
+    "default_color": "#B88B43",
+    "supported_color_editing": true,
+    "supported_products": [
+      "*"
+    ],
+    "layer_type": "decal",
+    "license_source": "Original VAYELLE vector artwork; created for this project."
+  },
+  {
+    "asset_id": "pearl-border",
+    "asset_name": "Pearl Beaded Border",
+    "category": "pearls",
+    "image_path": "/static/designs/pearl-border.svg",
+    "default_color": "#B88B43",
+    "supported_color_editing": true,
+    "supported_products": [
+      "*"
+    ],
+    "layer_type": "decal",
+    "license_source": "Original VAYELLE vector artwork; created for this project."
+  },
+  {
+    "asset_id": "pearl-drape",
+    "asset_name": "Pearl Drape Arrangement",
+    "category": "pearls",
+    "image_path": "/static/designs/pearl-drape.svg",
+    "default_color": "#B88B43",
+    "supported_color_editing": true,
+    "supported_products": [
+      "*"
+    ],
+    "layer_type": "decal",
+    "license_source": "Original VAYELLE vector artwork; created for this project."
+  },
+  {
+    "asset_id": "pearl-rosette",
+    "asset_name": "Pearl Rosette Motif",
+    "category": "pearls",
+    "image_path": "/static/designs/pearl-rosette.svg",
+    "default_color": "#B88B43",
+    "supported_color_editing": true,
+    "supported_products": [
+      "*"
+    ],
+    "layer_type": "decal",
+    "license_source": "Original VAYELLE vector artwork; created for this project."
+  },
+  {
+    "asset_id": "rose",
+    "asset_name": "Velvet Rose Patch",
+    "category": "floral",
+    "image_path": "/static/designs/rose.svg",
+    "default_color": "#B88B43",
+    "supported_color_editing": false,
+    "supported_products": [
+      "*"
+    ],
+    "layer_type": "decal",
+    "license_source": "Original VAYELLE vector artwork; created for this project."
+  },
+  {
+    "asset_id": "sprig",
+    "asset_name": "Botanical Embroidery Sprig",
+    "category": "floral",
+    "image_path": "/static/designs/sprig.svg",
+    "default_color": "#B88B43",
+    "supported_color_editing": false,
+    "supported_products": [
+      "*"
+    ],
+    "layer_type": "decal",
+    "license_source": "Original VAYELLE vector artwork; created for this project."
+  },
+  {
+    "asset_id": "floral-daisy",
+    "asset_name": "Daisy Embroidery",
+    "category": "floral",
+    "image_path": "/static/designs/floral-daisy.svg",
+    "default_color": "#B88B43",
+    "supported_color_editing": false,
+    "supported_products": [
+      "*"
+    ],
+    "layer_type": "decal",
+    "license_source": "Original VAYELLE vector artwork; created for this project."
+  },
+  {
+    "asset_id": "floral-bloom",
+    "asset_name": "Multicolour Bloom Cluster",
+    "category": "floral",
+    "image_path": "/static/designs/floral-bloom.svg",
+    "default_color": "#B88B43",
+    "supported_color_editing": false,
+    "supported_products": [
+      "*"
+    ],
+    "layer_type": "decal",
+    "license_source": "Original VAYELLE vector artwork; created for this project."
+  },
+  {
+    "asset_id": "floral-vine",
+    "asset_name": "Floral Vine Border",
+    "category": "floral",
+    "image_path": "/static/designs/floral-vine.svg",
+    "default_color": "#B88B43",
+    "supported_color_editing": false,
+    "supported_products": [
+      "*"
+    ],
+    "layer_type": "decal",
+    "license_source": "Original VAYELLE vector artwork; created for this project."
+  },
+  {
+    "asset_id": "floral-embroidery",
+    "asset_name": "Floral Embroidery Patch",
+    "category": "floral",
+    "image_path": "/static/designs/floral-embroidery.svg",
+    "default_color": "#B88B43",
+    "supported_color_editing": false,
+    "supported_products": [
+      "*"
+    ],
+    "layer_type": "decal",
+    "license_source": "Original VAYELLE vector artwork; created for this project."
+  },
+  {
+    "asset_id": "floral-mini",
+    "asset_name": "Mini Floral Trio",
+    "category": "floral",
+    "image_path": "/static/designs/floral-mini.svg",
+    "default_color": "#B88B43",
+    "supported_color_editing": false,
+    "supported_products": [
+      "*"
+    ],
+    "layer_type": "decal",
+    "license_source": "Original VAYELLE vector artwork; created for this project."
+  },
+  {
+    "asset_id": "crystal",
+    "asset_name": "Ice-cut Crystal Cluster",
+    "category": "stones",
+    "image_path": "/static/designs/crystal.svg",
+    "default_color": "#B88B43",
+    "supported_color_editing": true,
+    "supported_products": [
+      "*"
+    ],
+    "layer_type": "decal",
+    "license_source": "Original VAYELLE vector artwork refined using the user-supplied shoe embellishment references.",
+    "render_type": "physical_detail",
+    "physical_style": "crystal-cluster",
+    "default_radius": 0.013,
+    "setting_color": "#B5A06E",
+    "finish": "faceted_crystal"
+  },
+  {
+    "asset_id": "stone-rhinestone",
+    "asset_name": "Rhinestone Cluster",
+    "category": "stones",
+    "image_path": "/static/designs/stone-rhinestone.svg",
+    "default_color": "#B88B43",
+    "supported_color_editing": true,
+    "supported_products": [
+      "*"
+    ],
+    "layer_type": "decal",
+    "license_source": "Original VAYELLE vector artwork refined using the user-supplied shoe embellishment references.",
+    "render_type": "physical_detail",
+    "physical_style": "pave",
+    "default_radius": 0.015,
+    "setting_color": "#B89A60",
+    "finish": "pavé_crystal"
+  },
+  {
+    "asset_id": "crystal-flower",
+    "asset_name": "Crystal Flower",
+    "category": "stones",
+    "image_path": "/static/designs/crystal-flower.svg",
+    "default_color": "#B88B43",
+    "supported_color_editing": false,
+    "supported_products": [
+      "*"
+    ],
+    "layer_type": "decal",
+    "license_source": "Original VAYELLE vector artwork refined using the user-supplied shoe embellishment references.",
+    "render_type": "physical_detail",
+    "physical_style": "crystal-flower",
+    "default_radius": 0.015,
+    "setting_color": "#B89A60",
+    "finish": "faceted_crystal"
+  },
+  {
+    "asset_id": "diamond-star",
+    "asset_name": "Diamond Star Ornament",
+    "category": "stones",
+    "image_path": "/static/designs/diamond-star.svg",
+    "default_color": "#B88B43",
+    "supported_color_editing": true,
+    "supported_products": [
+      "*"
+    ],
+    "layer_type": "decal",
+    "license_source": "Original VAYELLE vector artwork refined using the user-supplied shoe embellishment references.",
+    "render_type": "physical_detail",
+    "physical_style": "diamond-star",
+    "default_radius": 0.016,
+    "setting_color": "#B89A60",
+    "finish": "faceted_crystal"
+  },
+  {
+    "asset_id": "stone-border",
+    "asset_name": "Crystal Border",
+    "category": "stones",
+    "image_path": "/static/designs/stone-border.svg",
+    "default_color": "#B88B43",
+    "supported_color_editing": false,
+    "supported_products": [
+      "*"
+    ],
+    "layer_type": "decal",
+    "license_source": "Original VAYELLE vector artwork refined using the user-supplied shoe embellishment references.",
+    "render_type": "physical_detail",
+    "physical_style": "pave-border",
+    "default_radius": 0.014,
+    "setting_color": "#B89A60",
+    "finish": "pavé_crystal"
+  },
+  {
+    "asset_id": "stone-teardrop",
+    "asset_name": "Teardrop Crystal Arrangement",
+    "category": "stones",
+    "image_path": "/static/designs/stone-teardrop.svg",
+    "default_color": "#B88B43",
+    "supported_color_editing": true,
+    "supported_products": [
+      "*"
+    ],
+    "layer_type": "decal",
+    "license_source": "Original VAYELLE vector artwork refined using the user-supplied shoe embellishment references.",
+    "render_type": "physical_detail",
+    "physical_style": "teardrop-halo",
+    "default_radius": 0.016,
+    "setting_color": "#B89A60",
+    "finish": "faceted_crystal"
+  },
+  {
+    "asset_id": "goldflower",
+    "asset_name": "Zardozi Lotus Bloom",
+    "category": "zardouzi",
+    "image_path": "/static/designs/goldflower.svg",
+    "default_color": "#B88B43",
+    "supported_color_editing": false,
+    "supported_products": [
+      "*"
+    ],
+    "layer_type": "decal",
+    "license_source": "Original VAYELLE vector artwork refined using the user-supplied footwear embellishment references.",
+    "render_type": "physical_detail",
+    "physical_style": "zardozi-flower",
+    "default_radius": 0.019,
+    "setting_color": "#B88937",
+    "finish": "raised_metallic_zardozi"
+  },
+  {
+    "asset_id": "zardozi-paisley",
+    "asset_name": "Gold Paisley Embroidery",
+    "category": "zardouzi",
+    "image_path": "/static/designs/zardozi-paisley.svg",
+    "default_color": "#B88B43",
+    "supported_color_editing": false,
+    "supported_products": [
+      "*"
+    ],
+    "layer_type": "decal",
+    "license_source": "Original VAYELLE vector artwork refined using the user-supplied footwear embellishment references.",
+    "render_type": "physical_detail",
+    "physical_style": "zardozi-paisley",
+    "default_radius": 0.02,
+    "setting_color": "#B88937",
+    "finish": "raised_metallic_zardozi"
+  },
+  {
+    "asset_id": "zardozi-bloom",
+    "asset_name": "Metallic Thread Flower",
+    "category": "zardouzi",
+    "image_path": "/static/designs/zardozi-bloom.svg",
+    "default_color": "#B88B43",
+    "supported_color_editing": false,
+    "supported_products": [
+      "*"
+    ],
+    "layer_type": "decal",
+    "license_source": "Original VAYELLE vector artwork refined using the user-supplied footwear embellishment references.",
+    "render_type": "physical_detail",
+    "physical_style": "zardozi-bloom",
+    "default_radius": 0.019,
+    "setting_color": "#B88937",
+    "finish": "raised_metallic_zardozi"
+  },
+  {
+    "asset_id": "zardozi-border",
+    "asset_name": "Traditional Zardozi Border",
+    "category": "zardouzi",
+    "image_path": "/static/designs/zardozi-border.svg",
+    "default_color": "#B88B43",
+    "supported_color_editing": false,
+    "supported_products": [
+      "*"
+    ],
+    "layer_type": "decal",
+    "license_source": "Original VAYELLE vector artwork refined using the user-supplied footwear embellishment references.",
+    "render_type": "physical_detail",
+    "physical_style": "zardozi-border",
+    "default_radius": 0.02,
+    "setting_color": "#B88937",
+    "finish": "raised_metallic_zardozi"
+  },
+  {
+    "asset_id": "zardozi-leaf",
+    "asset_name": "Zardozi Leaf Pair",
+    "category": "zardouzi",
+    "image_path": "/static/designs/zardozi-leaf.svg",
+    "default_color": "#B88B43",
+    "supported_color_editing": false,
+    "supported_products": [
+      "*"
+    ],
+    "layer_type": "decal",
+    "license_source": "Original VAYELLE vector artwork refined using the user-supplied footwear embellishment references.",
+    "render_type": "physical_detail",
+    "physical_style": "zardozi-leaf",
+    "default_radius": 0.018,
+    "setting_color": "#B88937",
+    "finish": "raised_metallic_zardozi"
+  },
+  {
+    "asset_id": "crest",
+    "asset_name": "Royal Zardozi Crest",
+    "category": "zardouzi",
+    "image_path": "/static/designs/crest.svg",
+    "default_color": "#B88B43",
+    "supported_color_editing": false,
+    "supported_products": [
+      "*"
+    ],
+    "layer_type": "decal",
+    "license_source": "Original VAYELLE vector artwork refined using the user-supplied footwear embellishment references.",
+    "render_type": "physical_detail",
+    "physical_style": "zardozi-crest",
+    "default_radius": 0.021,
+    "setting_color": "#B88937",
+    "finish": "raised_metallic_zardozi"
+  },
+  {
+    "asset_id": "orbit-mark",
+    "asset_name": "Orbit Mark",
+    "category": "logos",
+    "image_path": "/static/designs/orbit-mark.svg",
+    "default_color": "#B88B43",
+    "supported_color_editing": false,
+    "supported_products": [
+      "*"
+    ],
+    "layer_type": "decal",
+    "license_source": "Original VAYELLE vector artwork; created for this project."
+  },
+  {
+    "asset_id": "summit-compass",
+    "asset_name": "Summit Compass",
+    "category": "logos",
+    "image_path": "/static/designs/summit-compass.svg",
+    "default_color": "#B88B43",
+    "supported_color_editing": false,
+    "supported_products": [
+      "*"
+    ],
+    "layer_type": "decal",
+    "license_source": "Original VAYELLE vector artwork; created for this project."
+  },
+  {
+    "asset_id": "pulse-diamond",
+    "asset_name": "Pulse Diamond",
+    "category": "logos",
+    "image_path": "/static/designs/pulse-diamond.svg",
+    "default_color": "#B88B43",
+    "supported_color_editing": false,
+    "supported_products": [
+      "*"
+    ],
+    "layer_type": "decal",
+    "license_source": "Original VAYELLE vector artwork; created for this project."
+  },
+  {
+    "asset_id": "waypoint-emblem",
+    "asset_name": "Waypoint Emblem",
+    "category": "logos",
+    "image_path": "/static/designs/waypoint-emblem.svg",
+    "default_color": "#B88B43",
+    "supported_color_editing": false,
+    "supported_products": [
+      "*"
+    ],
+    "layer_type": "decal",
+    "license_source": "Original VAYELLE vector artwork; created for this project."
+  },
+  {
+    "asset_id": "black-faux-fur-trim",
+    "asset_name": "Black Faux-Fur Trim",
+    "category": "trims",
+    "image_path": "/static/designs/black-faux-fur-trim.svg",
+    "default_color": "#17191E",
+    "supported_color_editing": false,
+    "supported_products": [
+      "vayelle-heel",
+      "vayelle-atelier",
+      "*"
+    ],
+    "layer_type": "decal",
+    "render_type": "uv_decal",
+    "finish": "faux_fur",
+    "license_source": "Original VAYELLE vector asset created from the supplied visual reference.",
+    "default_width_u": 0.22,
+    "default_height_v": 0.087
+  },
+  {
+    "asset_id": "red-glitter-inlay",
+    "asset_name": "Ruby Red Glitter Inlay",
+    "category": "surface-finishes",
+    "image_path": "/static/designs/red-glitter-inlay.svg",
+    "default_color": "#B80925",
+    "supported_color_editing": false,
+    "supported_products": [
+      "*"
+    ],
+    "layer_type": "decal",
+    "render_type": "uv_decal",
+    "finish": "glitter",
+    "license_source": "Original VAYELLE vector asset created from the supplied visual reference.",
+    "default_width_u": 0.2,
+    "default_height_v": 0.124
+  },
+  {
+    "asset_id": "silver-glitter-inlay",
+    "asset_name": "Silver Crystal Glitter Inlay",
+    "category": "surface-finishes",
+    "image_path": "/static/designs/silver-glitter-inlay.svg",
+    "default_color": "#C8CED7",
+    "supported_color_editing": false,
+    "supported_products": [
+      "*"
+    ],
+    "layer_type": "decal",
+    "render_type": "uv_decal",
+    "finish": "glitter",
+    "license_source": "Original VAYELLE vector asset created from the supplied visual reference.",
+    "default_width_u": 0.2,
+    "default_height_v": 0.124
+  },
+  {
+    "asset_id": "gold-strap-ornament",
+    "asset_name": "Gold Crystal Strap Ornament",
+    "category": "metalwork",
+    "image_path": "/static/designs/gold-strap-ornament.svg",
+    "default_color": "#C58A22",
+    "supported_color_editing": false,
+    "supported_products": [
+      "vayelle-heel",
+      "vayelle-atelier",
+      "*"
+    ],
+    "layer_type": "decal",
+    "render_type": "physical_detail",
+    "finish": "gold_embellishment",
+    "license_source": "Original VAYELLE vector asset created from the supplied visual reference.",
+    "default_width_u": 0.22,
+    "default_height_v": 0.091,
+    "default_radius": 0.013,
+    "setting_color": "#C58A22"
+  },
+  {
+    "asset_id": "blue-satin-panel",
+    "asset_name": "Blue Satin Surface Detail",
+    "category": "surface-finishes",
+    "image_path": "/static/designs/blue-satin-panel.svg",
+    "default_color": "#174A91",
+    "supported_color_editing": false,
+    "supported_products": [
+      "*"
+    ],
+    "layer_type": "decal",
+    "render_type": "uv_decal",
+    "finish": "satin",
+    "license_source": "Original VAYELLE vector asset created from the supplied material reference.",
+    "default_width_u": 0.2,
+    "default_height_v": 0.124
+  },
+  {
+    "asset_id": "ref-ivory-gold-zardozi-strap",
+    "asset_name": "Ivory Gold Zardozi Strap",
+    "category": "zardouzi",
+    "image_path": "/static/designs/imported/ref-ivory-gold-zardozi-strap.png",
+    "default_width_u": 0.2,
+    "default_height_v": 0.13333333333333333,
+    "render_type": "uv_decal",
+    "finish": "zardozi_applique",
+    "compatible_families": [
+      "heel",
+      "sandal",
+      "flat"
+    ],
+    "supported_products": [
+      "*"
+    ],
+    "layer_type": "decal",
+    "supported_color_editing": false,
+    "description": "Ivory strap surface with raised gold-thread floral zardozi, beads and reflective accents.",
+    "reference_source": "images (1).jpg",
+    "license_source": "Derived from a user-supplied footwear reference image; confirm usage rights before public/commercial redistribution.",
+    "default_canvas_width": 150
+  },
+  {
+    "asset_id": "ref-silver-crystal-slide-cuff",
+    "asset_name": "Silver Crystal Slide Cuff",
+    "category": "stones",
+    "image_path": "/static/designs/imported/ref-silver-crystal-slide-cuff.png",
+    "default_width_u": 0.18,
+    "default_height_v": 0.13573770491803278,
+    "render_type": "uv_decal",
+    "finish": "rhinestone_applique",
+    "compatible_families": [
+      "sandal",
+      "flat"
+    ],
+    "supported_products": [
+      "*"
+    ],
+    "layer_type": "decal",
+    "supported_color_editing": false,
+    "description": "Dense silver crystal cuff cut from the slide vamp reference.",
+    "reference_source": "images (3).jpg",
+    "license_source": "Derived from a user-supplied footwear reference image; confirm usage rights before public/commercial redistribution.",
+    "default_canvas_width": 150
+  },
+  {
+    "asset_id": "ref-champagne-mirrorwork-vamp",
+    "asset_name": "Champagne Mirror-Work Vamp",
+    "category": "zardouzi",
+    "image_path": "/static/designs/imported/ref-champagne-mirrorwork-vamp.png",
+    "default_width_u": 0.23,
+    "default_height_v": 0.22841379310344828,
+    "render_type": "uv_decal",
+    "finish": "mirrorwork_applique",
+    "compatible_families": [
+      "heel",
+      "sandal",
+      "flat"
+    ],
+    "supported_products": [
+      "*"
+    ],
+    "layer_type": "decal",
+    "supported_color_editing": false,
+    "description": "Dense champagne gold mirror-work and metallic thread vamp panel from the supplied close-up.",
+    "reference_source": "DSC0304.jpg",
+    "license_source": "Derived from a user-supplied footwear reference image; confirm usage rights before public/commercial redistribution.",
+    "default_canvas_width": 150
+  },
+  {
+    "asset_id": "ref-maroon-kolhapuri-zari-panel",
+    "asset_name": "Maroon Kolhapuri Zari Panel",
+    "category": "zardouzi",
+    "image_path": "/static/designs/imported/ref-maroon-kolhapuri-zari-panel.png",
+    "default_width_u": 0.2,
+    "default_height_v": 0.21621621621621623,
+    "render_type": "uv_decal",
+    "finish": "zardozi_applique",
+    "compatible_families": [
+      "sandal",
+      "flat"
+    ],
+    "supported_products": [
+      "*"
+    ],
+    "layer_type": "decal",
+    "supported_color_editing": false,
+    "description": "Maroon velvet strap with diagonal antique-gold zari lattice and seed-bead detailing.",
+    "reference_source": "Advika_Kolhapuri_3.jpg",
+    "license_source": "Derived from a user-supplied footwear reference image; confirm usage rights before public/commercial redistribution.",
+    "default_canvas_width": 150
+  },
+  {
+    "asset_id": "ref-antique-gold-heel-band",
+    "asset_name": "Antique Gold Floral Heel Band",
+    "category": "zardouzi",
+    "image_path": "/static/designs/imported/ref-antique-gold-heel-band.png",
+    "default_width_u": 0.18,
+    "default_height_v": 0.1376470588235294,
+    "render_type": "uv_decal",
+    "finish": "zardozi_applique",
+    "compatible_families": [
+      "heel",
+      "sandal"
+    ],
+    "supported_products": [
+      "*"
+    ],
+    "layer_type": "decal",
+    "supported_color_editing": false,
+    "description": "Warm champagne-gold embroidered band with small raised floral ornaments.",
+    "reference_source": "images.jpg",
+    "license_source": "Derived from a user-supplied footwear reference image; confirm usage rights before public/commercial redistribution.",
+    "default_canvas_width": 150
+  },
+  {
+    "asset_id": "ref-ivory-pearl-mosaic-band",
+    "asset_name": "Ivory Pearl Mosaic Band",
+    "category": "pearls",
+    "image_path": "/static/designs/imported/ref-ivory-pearl-mosaic-band.png",
+    "default_width_u": 0.19,
+    "default_height_v": 0.2957837837837838,
+    "render_type": "uv_decal",
+    "finish": "pearl_applique",
+    "compatible_families": [
+      "sandal",
+      "flat"
+    ],
+    "supported_products": [
+      "*"
+    ],
+    "layer_type": "decal",
+    "supported_color_editing": false,
+    "description": "Pearl and shell mosaic surface for a women’s slide or vamp band.",
+    "reference_source": "images (4).jpg",
+    "license_source": "Derived from a user-supplied footwear reference image; confirm usage rights before public/commercial redistribution.",
+    "default_canvas_width": 150
+  },
+  {
+    "asset_id": "ref-midnight-floral-sandal-band",
+    "asset_name": "Midnight Floral Print Band",
+    "category": "textile-patterns",
+    "image_path": "/static/designs/imported/ref-midnight-floral-sandal-band.png",
+    "default_width_u": 0.2,
+    "default_height_v": 0.15172413793103448,
+    "render_type": "uv_decal",
+    "finish": "fabric_band",
+    "compatible_families": [
+      "sandal",
+      "flat"
+    ],
+    "supported_products": [
+      "*"
+    ],
+    "layer_type": "decal",
+    "supported_color_editing": false,
+    "description": "Black floral textile sandal band with small flower print and buckle detail.",
+    "reference_source": "images (11).jpg",
+    "license_source": "Derived from a user-supplied footwear reference image; confirm usage rights before public/commercial redistribution.",
+    "default_canvas_width": 150
+  },
+  {
+    "asset_id": "ref-printed-satin-bow",
+    "asset_name": "VAYELLE Printed Satin Bow",
+    "category": "trims",
+    "image_path": "/static/designs/imported/ref-printed-satin-bow.png",
+    "default_width_u": 0.16,
+    "default_height_v": 0.12,
+    "render_type": "uv_decal",
+    "finish": "satin_bow",
+    "compatible_families": [
+      "sandal",
+      "flat",
+      "heel"
+    ],
+    "supported_products": [
+      "*"
+    ],
+    "layer_type": "decal",
+    "supported_color_editing": false,
+    "description": "Original VAYELLE satin bow appliqué with smooth folded loops, woven floral print, stitch-edge details and soft fabric highlights.",
+    "reference_source": "images (10).jpg (style reference only; original VAYELLE artwork)",
+    "license_source": "Original VAYELLE artwork inspired by user-supplied reference; confirm rights for public/commercial redistribution.",
+    "default_canvas_width": 150
+  },
+  {
+    "asset_id": "ref-pastel-floral-slide-embroidery",
+    "asset_name": "Pastel Floral Embroidered Patch",
+    "category": "embroidery",
+    "image_path": "/static/designs/imported/ref-pastel-floral-slide-embroidery.png",
+    "default_width_u": 0.15,
+    "default_height_v": 0.0857142857142857,
+    "render_type": "uv_decal",
+    "finish": "embroidered_thread",
+    "compatible_families": [
+      "sandal",
+      "flat"
+    ],
+    "supported_products": [
+      "*"
+    ],
+    "layer_type": "decal",
+    "supported_color_editing": false,
+    "description": "Original VAYELLE pastel fabric patch with embroidered flower motifs inspired by the supplied slide band.",
+    "reference_source": "images (8).jpg",
+    "license_source": "Original VAYELLE artwork inspired by a user-supplied reference; confirm rights for public/commercial redistribution.",
+    "default_canvas_width": 150
+  },
+  {
+    "asset_id": "ref-sneaker-side-bloom-thread",
+    "asset_name": "Sneaker Side Bloom Embroidery",
+    "category": "embroidery",
+    "image_path": "/static/designs/imported/ref-sneaker-side-bloom-thread.png",
+    "default_width_u": 0.23,
+    "default_height_v": 0.1,
+    "render_type": "uv_decal",
+    "finish": "embroidered_thread",
+    "compatible_families": [
+      "sneaker"
+    ],
+    "supported_products": [
+      "*"
+    ],
+    "layer_type": "decal",
+    "supported_color_editing": false,
+    "description": "Photo-derived multicolour sneaker-side thread embroidery, cleaned to remove laces and brand patch.",
+    "reference_source": "images (12).jpg",
+    "license_source": "Derived from a user-supplied footwear reference image; confirm usage rights before public/commercial redistribution.",
+    "default_canvas_width": 180
+  },
+  {
+    "asset_id": "ref-sneaker-toe-bouquet",
+    "asset_name": "Sneaker Toe Bouquet Embroidery",
+    "category": "embroidery",
+    "image_path": "/static/designs/imported/ref-sneaker-toe-bouquet.png",
+    "default_width_u": 0.17,
+    "default_height_v": 0.14113207547169812,
+    "render_type": "uv_decal",
+    "finish": "embroidered_thread",
+    "compatible_families": [
+      "sneaker"
+    ],
+    "supported_products": [
+      "*"
+    ],
+    "layer_type": "decal",
+    "supported_color_editing": false,
+    "description": "Photo-derived embroidered toe-cap motif with floral and paisley stitching; isolated from the supplied sneaker reference.",
+    "reference_source": "images (15).jpg",
+    "license_source": "Derived from a user-supplied footwear reference image; confirm usage rights before public/commercial redistribution.",
+    "default_canvas_width": 150
+  },
+  {
+    "asset_id": "ref-sneaker-mini-floral-sprig",
+    "asset_name": "Sneaker Mini Floral Sprig",
+    "category": "embroidery",
+    "image_path": "/static/designs/imported/ref-sneaker-mini-floral-sprig.png",
+    "default_width_u": 0.12,
+    "default_height_v": 0.1,
+    "render_type": "uv_decal",
+    "finish": "embroidered_thread",
+    "compatible_families": [
+      "sneaker"
+    ],
+    "supported_products": [
+      "*"
+    ],
+    "layer_type": "decal",
+    "supported_color_editing": false,
+    "description": "Original VAYELLE mini embroidered floral sprig with raised petals and stitched leaves; no brand mark or shoe background.",
+    "reference_source": "images (13).jpg",
+    "license_source": "Original VAYELLE artwork inspired by user-supplied reference; confirm rights for public/commercial redistribution.",
+    "default_canvas_width": 130
+  },
+  {
+    "asset_id": "ref-double-row-bridal-pearls",
+    "asset_name": "Double-Row Bridal Pearls",
+    "category": "pearls",
+    "compatible_families": [
+      "sandal",
+      "flat"
+    ],
+    "description": "Two offset rows of luminous pearls on delicate gold-thread rails, recreated as an original VAYELLE trim inspired by the supplied sandals.",
+    "reference_source": "images (5).jpg",
+    "image_path": "/static/designs/imported/ref-double-row-bridal-pearls.png",
+    "default_width_u": 0.18,
+    "default_height_v": 0.12,
+    "render_type": "uv_decal",
+    "finish": "photo_applique",
+    "supported_products": [
+      "*"
+    ],
+    "layer_type": "decal",
+    "supported_color_editing": false,
+    "license_source": "Original VAYELLE artwork or inspired by user-supplied reference; confirm rights for public/commercial redistribution.",
+    "default_canvas_width": 150
+  },
+  {
+    "asset_id": "ref-pearl-flower-vine",
+    "asset_name": "Pearl Flower-Vine Strap",
+    "category": "pearls",
+    "compatible_families": [
+      "sandal",
+      "flat",
+      "heel"
+    ],
+    "description": "Pearl cabochon vine with small gold seed beads and rosette accents, based on the supplied embellished strap reference.",
+    "reference_source": "images (6).jpg",
+    "image_path": "/static/designs/imported/ref-pearl-flower-vine.png",
+    "default_width_u": 0.18,
+    "default_height_v": 0.12,
+    "render_type": "uv_decal",
+    "finish": "photo_applique",
+    "supported_products": [
+      "*"
+    ],
+    "layer_type": "decal",
+    "supported_color_editing": false,
+    "license_source": "Original VAYELLE artwork or inspired by user-supplied reference; confirm rights for public/commercial redistribution.",
+    "default_canvas_width": 150
+  },
+  {
+    "asset_id": "ref-gold-seedbead-flower",
+    "asset_name": "Gold Seed-Bead Flower",
+    "category": "zardouzi",
+    "compatible_families": [
+      "sandal",
+      "flat",
+      "heel"
+    ],
+    "description": "Original raised gold seed-bead flower and cordwork motif inspired by the embellished sandal reference.",
+    "reference_source": "images (7).jpg",
+    "image_path": "/static/designs/imported/ref-gold-seedbead-flower.png",
+    "default_width_u": 0.18,
+    "default_height_v": 0.12,
+    "render_type": "uv_decal",
+    "finish": "photo_applique",
+    "supported_products": [
+      "*"
+    ],
+    "layer_type": "decal",
+    "supported_color_editing": false,
+    "license_source": "Original VAYELLE artwork or inspired by user-supplied reference; confirm rights for public/commercial redistribution.",
+    "default_canvas_width": 150
+  },
+  {
+    "asset_id": "ref-gemstone-thong-arrangement",
+    "asset_name": "Gemstone Thong Arrangement",
+    "category": "metalwork",
+    "compatible_families": [
+      "sandal",
+      "flat"
+    ],
+    "description": "Original metallic thong detail with mixed-colour faceted cabochons inspired by the supplied sandal.",
+    "reference_source": "images (16).jpg",
+    "image_path": "/static/designs/imported/ref-gemstone-thong-arrangement.png",
+    "default_width_u": 0.18,
+    "default_height_v": 0.12,
+    "render_type": "uv_decal",
+    "finish": "photo_applique",
+    "supported_products": [
+      "*"
+    ],
+    "layer_type": "decal",
+    "supported_color_editing": false,
+    "license_source": "Original VAYELLE artwork or inspired by user-supplied reference; confirm rights for public/commercial redistribution.",
+    "default_canvas_width": 150
+  },
+  {
+    "asset_id": "ref-vayelle-crystal-wing",
+    "asset_name": "VAYELLE Crystal Wing",
+    "category": "stones",
+    "compatible_families": [
+      "heel",
+      "sandal"
+    ],
+    "description": "Original wing-shaped crystal appliqué; created in-house rather than reusing the watermarked reference artwork.",
+    "reference_source": "images (19).jpg (silhouette reference only)",
+    "image_path": "/static/designs/imported/ref-vayelle-crystal-wing.png",
+    "default_width_u": 0.18,
+    "default_height_v": 0.12,
+    "render_type": "uv_decal",
+    "finish": "photo_applique",
+    "supported_products": [
+      "*"
+    ],
+    "layer_type": "decal",
+    "supported_color_editing": false,
+    "license_source": "Original VAYELLE artwork or inspired by user-supplied reference; confirm rights for public/commercial redistribution.",
+    "default_canvas_width": 150
+  },
+  {
+    "asset_id": "ref-black-fur-trim",
+    "asset_name": "Black Faux-Fur Trim",
+    "category": "trims",
+    "compatible_families": [
+      "heel",
+      "sandal"
+    ],
+    "description": "Original soft black fur trim with individual fiber strokes, useful on compatible shoe edges.",
+    "reference_source": "reference style; original VAYELLE asset",
+    "image_path": "/static/designs/imported/ref-black-fur-trim.png",
+    "default_width_u": 0.18,
+    "default_height_v": 0.12,
+    "render_type": "uv_decal",
+    "finish": "photo_applique",
+    "supported_products": [
+      "*"
+    ],
+    "layer_type": "decal",
+    "supported_color_editing": false,
+    "license_source": "Original VAYELLE artwork or inspired by user-supplied reference; confirm rights for public/commercial redistribution.",
+    "default_canvas_width": 150
+  },
+  {
+    "asset_id": "ref-sneaker-muted-garden-stitch",
+    "asset_name": "Muted Garden Sneaker Stitch",
+    "category": "embroidery",
+    "image_path": "/static/designs/imported/ref-sneaker-muted-garden-stitch.png",
+    "default_width_u": 0.18,
+    "default_height_v": 0.12,
+    "default_canvas_width": 180,
+    "render_type": "uv_decal",
+    "finish": "embroidered_thread",
+    "compatible_families": [
+      "sneaker"
+    ],
+    "supported_products": [
+      "*"
+    ],
+    "layer_type": "decal",
+    "supported_color_editing": false,
+    "description": "Original VAYELLE muted sage-and-blush botanical embroidery strip inspired by the sneaker reference; no shoe or background pixels.",
+    "reference_source": "images (14).jpg",
+    "license_source": "Original VAYELLE artwork inspired by user-supplied reference; confirm rights for public/commercial redistribution."
+  },
+  {
+    "asset_id": "ref-pearl-pave-vamp",
+    "asset_name": "Pearl Pavé Vamp Panel",
+    "category": "pearls",
+    "image_path": "/static/designs/imported/ref-pearl-pave-vamp.png",
+    "default_width_u": 0.22,
+    "default_height_v": 0.16,
+    "default_canvas_width": 160,
+    "render_type": "uv_decal",
+    "finish": "pearl_applique",
+    "compatible_families": [
+      "flat",
+      "heel"
+    ],
+    "supported_products": [
+      "*"
+    ],
+    "layer_type": "decal",
+    "supported_color_editing": false,
+    "description": "Dense pearl and micro-bead vamp arrangement inspired by the embellished pointed flats.",
+    "reference_source": "images (17).jpg",
+    "license_source": "Original VAYELLE artwork inspired by user-supplied reference; confirm rights for public/commercial redistribution."
+  },
+  {
+    "asset_id": "ref-silver-bridal-crystal-band",
+    "asset_name": "Silver Bridal Crystal Band",
+    "category": "stones",
+    "image_path": "/static/designs/imported/ref-silver-bridal-crystal-band.png",
+    "default_width_u": 0.2,
+    "default_height_v": 0.058,
+    "default_canvas_width": 160,
+    "render_type": "uv_decal",
+    "finish": "rhinestone_applique",
+    "compatible_families": [
+      "sandal",
+      "heel"
+    ],
+    "supported_products": [
+      "*"
+    ],
+    "layer_type": "decal",
+    "supported_color_editing": false,
+    "description": "Raised silver crystal and micro-bead strap based on the bridal sandal reference.",
+    "reference_source": "images (18).jpg",
+    "license_source": "Original VAYELLE artwork inspired by user-supplied reference; confirm rights for public/commercial redistribution."
+  },
+  {
+    "asset_id": "ref-blue-floral-textile-panel",
+    "asset_name": "Blue Floral Textile Panel",
+    "category": "textile-patterns",
+    "image_path": "/static/designs/imported/ref-blue-floral-textile-panel.png",
+    "default_width_u": 0.23,
+    "default_height_v": 0.108,
+    "default_canvas_width": 160,
+    "render_type": "uv_decal",
+    "finish": "fabric_print",
+    "compatible_families": [
+      "heel",
+      "sandal",
+      "flat"
+    ],
+    "supported_products": [
+      "*"
+    ],
+    "layer_type": "decal",
+    "supported_color_editing": false,
+    "description": "Original VAYELLE blue-grey floral woven panel inspired by the fabric-covered heels.",
+    "reference_source": "images (9).jpg",
+    "license_source": "Original VAYELLE artwork inspired by user-supplied reference; confirm rights for public/commercial redistribution."
+  },
+  {
+    "asset_id": "ref-champagne-evening-crystal-cuff",
+    "asset_name": "Champagne Evening Crystal Cuff",
+    "category": "stones",
+    "image_path": "/static/designs/imported/ref-champagne-evening-crystal-cuff.png",
+    "default_width_u": 0.21,
+    "default_height_v": 0.064,
+    "default_canvas_width": 160,
+    "render_type": "uv_decal",
+    "finish": "gemstone_applique",
+    "compatible_families": [
+      "heel",
+      "sandal"
+    ],
+    "supported_products": [
+      "*"
+    ],
+    "layer_type": "decal",
+    "supported_color_editing": false,
+    "description": "Champagne-gold stone and bead cuff inspired by evening heel embellishments.",
+    "reference_source": "images (20).jpg",
+    "license_source": "Original VAYELLE artwork inspired by user-supplied reference; confirm rights for public/commercial redistribution."
+  },
+  {
+    "asset_id": "ref-champagne-beaded-heel-cuff",
+    "asset_name": "Champagne Beaded Heel Cuff",
+    "category": "zardouzi",
+    "image_path": "/static/designs/imported/ref-champagne-beaded-heel-cuff.png",
+    "default_width_u": 0.18,
+    "default_height_v": 0.19,
+    "default_canvas_width": 160,
+    "render_type": "uv_decal",
+    "finish": "zardozi_applique",
+    "compatible_families": [
+      "heel"
+    ],
+    "supported_products": [
+      "*"
+    ],
+    "layer_type": "decal",
+    "supported_color_editing": false,
+    "description": "Champagne-gold floral beaded and embroidered heel cuff extracted from the supplied women’s heel reference.",
+    "reference_source": "images (2).jfif",
+    "license_source": "Derived from a user-supplied footwear reference image; confirm usage rights before public/commercial redistribution."
+  }
+]

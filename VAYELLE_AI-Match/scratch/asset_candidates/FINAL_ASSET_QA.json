@@ -1,0 +1,137 @@
+{
+  "qa_version": "final-1.0",
+  "generated": "2026-11-27",
+  "workspace": "D:/Cse 471 project test/VAYELLE_INTEGRATION_TEST",
+  "verdict": {
+    "ready_for_integration": true,
+    "summary": "Selected assets are sufficient to begin real VAYELLE prototype integration. Primary sneaker (ctar0403_shoe.glb) and backup sneaker (natali_pp_model.glb) support full independent customization of upper, sole, laces, and secondary zones. High heel (clover_heel.glb) supports independent body, sole, inner_base, and inner_side customization, with the documented limitation that the stiletto heel stem is fused into 'body'.",
+    "confidence": {
+      "ctar0403_shoe": "HIGH",
+      "natali_pp_model": "HIGH",
+      "clover_heel": "HIGH"
+    }
+  },
+  "selected_assets": {
+    "primary_sneaker": {
+      "id": "ctar0403_shoe",
+      "path": "scratch/asset_candidates/sneaker/ctar0403_shoe.glb",
+      "file_size_bytes": 13544676,
+      "grade": "A",
+      "gltf_version": "2.0",
+      "draco_required": true,
+      "extensions_used": ["KHR_draco_mesh_compression", "KHR_materials_specular", "KHR_materials_ior"],
+      "extensions_required": ["KHR_draco_mesh_compression"],
+      "counts": {"nodes": 4, "meshes": 4, "primitives": 7, "materials": 7, "textures": 18, "images": 18},
+      "uv_support": {"TEXCOORD_0": true, "TEXCOORD_1": false},
+      "separation_type": "HYBRID (4 separate mesh nodes + 4 named material primitives on main body node)",
+      "node_hierarchy": {
+        "Nike Air Force Right": {
+          "mesh": "Plane.040",
+          "primitives": [
+            {"index": 0, "material": "Sole", "verts": 5195, "indices": 19683, "tris": 6561},
+            {"index": 1, "material": "Insole", "verts": 1173, "indices": 6600, "tris": 2200},
+            {"index": 2, "material": "Main_Body", "verts": 12509, "indices": 31014, "tris": 10338},
+            {"index": 3, "material": "Main_Shoe_Inside", "verts": 1655, "indices": 7293, "tris": 2431}
+          ]
+        },
+        "Laces.005": {"mesh": "Plane.041", "material": "Laces", "verts": 31490, "indices": 188928, "tris": 62976},
+        "Shoe Flap.008": {"mesh": "Plane.038", "material": "Tag", "verts": 159, "indices": 720, "tris": 240},
+        "Shoe Flap.009": {"mesh": "Plane.039", "material": "Flap", "verts": 2904, "indices": 16386, "tris": 5462}
+      },
+      "total_triangles": 90208,
+      "load_time_local_s": 1.05,
+      "isolated_customization_verified": ["Main_Body", "Sole", "Laces", "Flap", "Tag", "Insole", "Main_Shoe_Inside"],
+      "unsupported_features": ["Separate heel counter node", "Separate midsole node"],
+      "branding_and_license": {
+        "license": "Unknown",
+        "branding_concern": "Node named 'Nike Air Force Right' — acceptable for private local evaluation; clear or replace before commercial launch"
+      },
+      "screenshots": [
+        "scratch/asset_candidates/qa_final/final_ctar_upper.png",
+        "scratch/asset_candidates/qa_final/final_ctar_sole.png",
+        "scratch/asset_candidates/qa_final/final_ctar_laces.png"
+      ]
+    },
+    "backup_sneaker": {
+      "id": "natali_pp_model",
+      "path": "scratch/asset_candidates/sneaker/natali_pp_model.glb",
+      "file_size_bytes": 248280,
+      "grade": "B",
+      "gltf_version": "2.0",
+      "draco_required": true,
+      "extensions_used": ["KHR_draco_mesh_compression"],
+      "extensions_required": ["KHR_draco_mesh_compression"],
+      "counts": {"nodes": 1, "meshes": 1, "primitives": 8, "materials": 8, "textures": 14, "images": 2},
+      "uv_support": {"TEXCOORD_0": true, "TEXCOORD_1": false},
+      "separation_type": "MATERIAL_PRIMITIVES (1 mesh node split into 8 material primitives; Three.js splits into 8 Mesh objects shoe..shoe_7)",
+      "primitives": [
+        {"index": 0, "material": "laces", "verts": 1571, "indices": 7227, "tris": 2409},
+        {"index": 1, "material": "mesh", "verts": 5229, "indices": 21165, "tris": 7055},
+        {"index": 2, "material": "caps", "verts": 1381, "indices": 6210, "tris": 2070},
+        {"index": 3, "material": "inner", "verts": 2174, "indices": 11025, "tris": 3675},
+        {"index": 4, "material": "sole", "verts": 1321, "indices": 6315, "tris": 2105},
+        {"index": 5, "material": "stripes", "verts": 1571, "indices": 7350, "tris": 2450},
+        {"index": 6, "material": "band", "verts": 1711, "indices": 7860, "tris": 2620},
+        {"index": 7, "material": "patch", "verts": 219, "indices": 948, "tris": 316}
+      ],
+      "total_triangles": 22700,
+      "load_time_local_s": 0.22,
+      "isolated_customization_verified": ["mesh", "sole", "laces", "caps", "inner", "stripes", "band", "patch"],
+      "unsupported_features": ["Separate geometry nodes per part (all primitives share Node 'Shoe')"],
+      "branding_and_license": {
+        "license": "Unknown (no LICENSE in source repos)",
+        "branding_concern": "None"
+      },
+      "screenshots": [
+        "scratch/asset_candidates/qa_final/final_natali_upper.png",
+        "scratch/asset_candidates/qa_final/final_natali_sole.png",
+        "scratch/asset_candidates/qa_final/final_natali_laces.png"
+      ]
+    },
+    "high_heel": {
+      "id": "clover_heel",
+      "path": "scratch/asset_candidates/heel/clover_heel.glb",
+      "file_size_bytes": 256524,
+      "grade": "B",
+      "gltf_version": "2.0",
+      "draco_required": true,
+      "extensions_used": ["EXT_texture_webp", "KHR_draco_mesh_compression"],
+      "extensions_required": ["EXT_texture_webp", "KHR_draco_mesh_compression"],
+      "counts": {"nodes": 5, "meshes": 5, "primitives": 5, "materials": 5, "textures": 1, "images": 1},
+      "uv_support": {"TEXCOORD_0": true, "TEXCOORD_1": false},
+      "separation_type": "GEOMETRY_NODES (5 separate mesh nodes; 4 usable shoe nodes + 1 shadow_plane artifact)",
+      "node_hierarchy": {
+        "body": {"verts": 13032, "indices": 74208, "tris": 24736, "role": "Upper + merged stiletto heel stem"},
+        "sole": {"verts": 8079, "indices": 36096, "tris": 12032, "role": "Outsole + tiny bottom heel tip"},
+        "inner_base": {"verts": 2186, "indices": 12288, "tris": 4096, "role": "Insole/footbed"},
+        "inner_side": {"verts": 8379, "indices": 47400, "tris": 15800, "role": "Interior side lining"},
+        "shadow_plane": {"verts": 4, "indices": 6, "tris": 2, "role": "Artifact — hide via visible=false"}
+      },
+      "total_triangles_usable": 56664,
+      "isolated_customization_verified": ["body", "sole", "inner_base", "inner_side"],
+      "unsupported_features": [
+        "Independent heel-stem customization without editing GLB (fused into 'body')",
+        "Ankle/toe straps",
+        "Diffuse texture maps on shoe parts (color/PBR only)"
+      ],
+      "stem_splitting_feasibility": {
+        "runtime_threejs_split": "Not recommended — spatial cut would leave jagged seam at heel-cup transition",
+        "offline_blender_split": "Feasible — select stiletto stem faces below arch/heel-cup edge loop in 'body', separate into 'heel_stem' mesh, re-export GLB"
+      },
+      "branding_and_license": {
+        "license": "Unknown (no LICENSE in source repo)",
+        "branding_concern": "None"
+      },
+      "screenshots": [
+        "scratch/asset_candidates/qa_final/final_clover_body.png",
+        "scratch/asset_candidates/qa_final/final_clover_sole.png"
+      ]
+    }
+  },
+  "rejected_reference": {
+    "id": "steve_madden_heels",
+    "path": "scratch/asset_candidates/heel/steve_madden_heels.glb",
+    "file_size_bytes": 7807924,
+    "reason": "Single unified material (ASSET_MAT_MR) photogrammetry scan; no component separation."
+  }
+}

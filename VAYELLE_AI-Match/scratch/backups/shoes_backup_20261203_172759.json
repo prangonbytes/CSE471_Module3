@@ -1,0 +1,1386 @@
+[
+  {
+    "_id": {
+      "$oid": "6af34e8d8b606f2441dea532"
+    },
+    "shoe_name": "Urban Runner",
+    "availability": "In Stock",
+    "base_price": 2500.0,
+    "category": "Sneakers",
+    "created_at": {
+      "$date": "2026-11-10T17:04:13.779Z"
+    },
+    "created_by": "system",
+    "description": "High-performance street runner with breathable mesh and reinforced heel.",
+    "gender": "Unisex",
+    "image_url": "https://res.cloudinary.com/jrhwnxlz/image/upload/q_auto/f_auto/c_limit,h_800,w_800/v1/vayelle/shoes/presets/shoe-black-runner.jpg",
+    "cloudinary_model": {
+      "provider": "cloudinary",
+      "resource_type": "image",
+      "format": "glb",
+      "public_id": "vayelle/models/shoes/vayelle-runner_71dad2573a6e",
+      "asset_id": "ff0b74dc13cc1d7095a50a9caba4fde6",
+      "secure_url": "https://res.cloudinary.com/jrhwnxlz/image/upload/v1796318839/vayelle/models/shoes/vayelle-runner_71dad2573a6e.glb",
+      "version": 1796318839,
+      "bytes": 3515372,
+      "sha256": "71dad2573a6eec729251687bff9f92fa3e6234a701ecb5139258b7025d81313b",
+      "original_filename": "ctar0403_shoe.glb",
+      "source_path": "app/static/models/sneaker/ctar0403_shoe.glb"
+    },
+    "has_3d_model": true,
+    "is_customizable": true,
+    "model_config_id": "vayelle-runner",
+    "model_url": "https://res.cloudinary.com/jrhwnxlz/image/upload/v1796318839/vayelle/models/shoes/vayelle-runner_71dad2573a6e.glb",
+    "shoe_type": "customizable"
+  },
+  {
+    "_id": {
+      "$oid": "6af34e8d8b606f2441dea533"
+    },
+    "shoe_name": "Cloud Street",
+    "availability": "In Stock",
+    "base_price": 3200.0,
+    "category": "Sneakers",
+    "created_at": {
+      "$date": "2026-11-10T17:04:13.779Z"
+    },
+    "created_by": "system",
+    "description": "Cloud-like cushioning with clean minimal aesthetics for everyday wear.",
+    "gender": "Unisex",
+    "image_url": "https://res.cloudinary.com/jrhwnxlz/image/upload/q_auto/f_auto/c_limit,h_800,w_800/v1/vayelle/shoes/presets/shoe-white.jpg",
+    "cloudinary_model": {
+      "provider": "cloudinary",
+      "resource_type": "image",
+      "format": "glb",
+      "public_id": "vayelle/models/shoes/cloud-street_4c9fffdbe51a",
+      "asset_id": "37795df03e218bdfbfc9c1a0893a8012",
+      "secure_url": "https://res.cloudinary.com/jrhwnxlz/image/upload/v1796317143/vayelle/models/shoes/cloud-street_4c9fffdbe51a.glb",
+      "version": 1796317143,
+      "bytes": 248280,
+      "sha256": "4c9fffdbe51a788a40356ff0757fa100b5471625d804562155a6822246293051",
+      "original_filename": "natali_pp_model.glb",
+      "source_path": "app/static/models/sneaker/natali_pp_model.glb"
+    },
+    "has_3d_model": true,
+    "is_customizable": true,
+    "model_config_id": "cloud-street",
+    "model_url": "https://res.cloudinary.com/jrhwnxlz/image/upload/v1796317143/vayelle/models/shoes/cloud-street_4c9fffdbe51a.glb",
+    "shoe_type": "customizable"
+  },
+  {
+    "_id": {
+      "$oid": "6af34e8d8b606f2441dea534"
+    },
+    "shoe_name": "Mono Classic",
+    "availability": "In Stock",
+    "base_price": 2800.0,
+    "category": "Casual",
+    "created_at": {
+      "$date": "2026-11-10T17:04:13.779Z"
+    },
+    "created_by": "system",
+    "description": "Timeless two-tone design blending refined and urban street aesthetics.",
+    "gender": "Men",
+    "image_url": "https://res.cloudinary.com/jrhwnxlz/image/upload/q_auto/f_auto/c_limit,h_800,w_800/v1/vayelle/shoes/presets/shoe-black-beige.jpg",
+    "cloudinary_model": {
+      "provider": "cloudinary",
+      "resource_type": "image",
+      "format": "glb",
+      "public_id": "vayelle/models/shoes/cloud-street_4c9fffdbe51a",
+      "asset_id": "37795df03e218bdfbfc9c1a0893a8012",
+      "secure_url": "https://res.cloudinary.com/jrhwnxlz/image/upload/v1796317143/vayelle/models/shoes/cloud-street_4c9fffdbe51a.glb",
+      "version": 1796317143,
+      "bytes": 248280,
+      "sha256": "4c9fffdbe51a788a40356ff0757fa100b5471625d804562155a6822246293051",
+      "original_filename": "natali_pp_model.glb",
+      "source_path": "app/static/models/sneaker/natali_pp_model.glb"
+    },
+    "has_3d_model": true,
+    "is_customizable": true,
+    "model_config_id": "cloud-street",
+    "model_url": "https://res.cloudinary.com/jrhwnxlz/image/upload/v1796317143/vayelle/models/shoes/cloud-street_4c9fffdbe51a.glb",
+    "shoe_type": "customizable"
+  },
+  {
+    "_id": {
+      "$oid": "6af34e8d8b606f2441dea535"
+    },
+    "shoe_name": "Retro Flex",
+    "availability": "In Stock",
+    "base_price": 3500.0,
+    "category": "Sneakers",
+    "created_at": {
+      "$date": "2026-11-10T17:04:13.779Z"
+    },
+    "created_by": "system",
+    "description": "Vintage-inspired flex sole meets modern durable materials.",
+    "gender": "Women",
+    "image_url": "https://res.cloudinary.com/jrhwnxlz/image/upload/q_auto/f_auto/c_limit,h_800,w_800/v1/vayelle/shoes/presets/shoe-retro.jpg",
+    "cloudinary_model": {
+      "provider": "cloudinary",
+      "resource_type": "image",
+      "format": "glb",
+      "public_id": "vayelle/models/shoes/vayelle-runner_71dad2573a6e",
+      "asset_id": "ff0b74dc13cc1d7095a50a9caba4fde6",
+      "secure_url": "https://res.cloudinary.com/jrhwnxlz/image/upload/v1796318839/vayelle/models/shoes/vayelle-runner_71dad2573a6e.glb",
+      "version": 1796318839,
+      "bytes": 3515372,
+      "sha256": "71dad2573a6eec729251687bff9f92fa3e6234a701ecb5139258b7025d81313b",
+      "original_filename": "ctar0403_shoe.glb",
+      "source_path": "app/static/models/sneaker/ctar0403_shoe.glb"
+    },
+    "has_3d_model": true,
+    "is_customizable": true,
+    "model_config_id": "vayelle-runner",
+    "model_url": "https://res.cloudinary.com/jrhwnxlz/image/upload/v1796318839/vayelle/models/shoes/vayelle-runner_71dad2573a6e.glb",
+    "shoe_type": "customizable"
+  },
+  {
+    "_id": {
+      "$oid": "6af34e8d8b606f2441dea536"
+    },
+    "shoe_name": "Urban Formal",
+    "availability": "In Stock",
+    "base_price": 4200.0,
+    "category": "Formal",
+    "created_at": {
+      "$date": "2026-11-10T17:04:13.779Z"
+    },
+    "created_by": "system",
+    "description": "Refined formal shoe with premium leather finish and all-day comfort.",
+    "gender": "Men",
+    "image_url": "https://res.cloudinary.com/jrhwnxlz/image/upload/q_auto/f_auto/c_limit,h_800,w_800/v1/vayelle/shoes/presets/shoe-formal.jpg"
+  },
+  {
+    "_id": {
+      "$oid": "6af34e8d8b606f2441dea537"
+    },
+    "shoe_name": "Daily Canvas",
+    "availability": "In Stock",
+    "base_price": 1900.0,
+    "category": "Casual",
+    "created_at": {
+      "$date": "2026-11-10T17:04:13.779Z"
+    },
+    "created_by": "system",
+    "description": "Lightweight canvas slip-on for effortless everyday summer styling.",
+    "gender": "Women",
+    "image_url": "https://res.cloudinary.com/jrhwnxlz/image/upload/q_auto/f_auto/c_limit,h_800,w_800/v1/vayelle/shoes/presets/shoe-canvas.jpg"
+  },
+  {
+    "_id": {
+      "$oid": "6af491c52167d30406f3c549"
+    },
+    "shoe_name": "Aero Flow Runner",
+    "availability": "In Stock",
+    "base_price": 4500.0,
+    "category": "Sneakers",
+    "created_at": {
+      "$date": "2026-11-11T16:03:17.267Z"
+    },
+    "created_by": "audit_manager@vayelle.com",
+    "description": "Engineered lightweight mesh with dynamic street cushioning.",
+    "gender": "Unisex",
+    "image_url": "https://res.cloudinary.com/jrhwnxlz/image/upload/q_auto/f_auto/c_limit,h_800,w_800/v1/vayelle/shoes/presets/shoe-black-runner.jpg"
+  },
+  {
+    "_id": {
+      "$oid": "6af8372f4378c78b8fe80553"
+    },
+    "shoe_name": "Apex Stride Pro",
+    "availability": "In Stock",
+    "base_price": 4200.0,
+    "category": "Sneakers",
+    "created_at": {
+      "$date": "2026-11-14T10:25:51.462Z"
+    },
+    "created_by": "manager@gmail.com",
+    "description": "Engineered athletic running sneaker featuring breathable black mesh, sculpted white cushioning midsole, and reinforced heel counter.",
+    "gender": "Men",
+    "image_url": "https://res.cloudinary.com/jrhwnxlz/image/upload/c_limit,f_auto,h_800,q_auto,w_800/v1794651950/vayelle/shoes/shoe_image_wy1v2v.jpg"
+  },
+  {
+    "_id": {
+      "$oid": "6af837314378c78b8fe80554"
+    },
+    "shoe_name": "Luna Minimal Casual",
+    "availability": "In Stock",
+    "base_price": 3600.0,
+    "category": "Casual",
+    "created_at": {
+      "$date": "2026-11-14T10:25:53.475Z"
+    },
+    "created_by": "manager@gmail.com",
+    "description": "Understated beige and off-white casual sneaker with subtle suede overlays and ultra-soft ergonomic insole for daily comfort.",
+    "gender": "Women",
+    "image_url": "https://res.cloudinary.com/jrhwnxlz/image/upload/c_limit,f_auto,h_800,q_auto,w_800/v1794651952/vayelle/shoes/shoe_image_dgnujs.jpg"
+  },
+  {
+    "_id": {
+      "$oid": "6af837334378c78b8fe80555"
+    },
+    "shoe_name": "Heritage Cognac Oxford",
+    "availability": "In Stock",
+    "base_price": 5800.0,
+    "category": "Formal",
+    "created_at": {
+      "$date": "2026-11-14T10:25:55.643Z"
+    },
+    "created_by": "manager@gmail.com",
+    "description": "Handcrafted classic brown leather formal dress shoe with refined cap-toe stitching, premium polished leather finish, and Goodyear welt.",
+    "gender": "Men",
+    "image_url": "https://res.cloudinary.com/jrhwnxlz/image/upload/c_limit,f_auto,h_800,q_auto,w_800/v1794651955/vayelle/shoes/shoe_image_vyyfuk.jpg"
+  },
+  {
+    "_id": {
+      "$oid": "6af837354378c78b8fe80556"
+    },
+    "shoe_name": "Vibe Classic White",
+    "availability": "In Stock",
+    "base_price": 3900.0,
+    "category": "Sneakers",
+    "created_at": {
+      "$date": "2026-11-14T10:25:57.749Z"
+    },
+    "created_by": "manager@gmail.com",
+    "description": "Clean minimalist all-white urban sneaker crafted with smooth leather, low-profile silhouette, and durable rubber cupsole.",
+    "gender": "Unisex",
+    "image_url": "https://res.cloudinary.com/jrhwnxlz/image/upload/c_limit,f_auto,h_800,q_auto,w_800/v1794651957/vayelle/shoes/shoe_image_mkpaln.jpg"
+  },
+  {
+    "_id": {
+      "$oid": "6afb0d0107eb060f2d211afe"
+    },
+    "shoe_name": "Rafaella \u2014 Everyday Casual Flat",
+    "category": "Casual",
+    "gender": "Women",
+    "description": "Rafaella is the everyday flat with a design that does a little more. The loopy upper construction creates an interesting texture on the surface \u2014 tactile, distinctive, and entirely handcrafted. PU leather throughout and memory foam underfoot make this a flat that is as durable as it is comfortable.",
+    "base_price": 1000.0,
+    "image_url": "https://res.cloudinary.com/jrhwnxlz/image/upload/c_limit,f_auto,h_800,q_auto,w_800/v1794837761/vayelle/shoes/stream_rpnnzs.jpg",
+    "availability": "Low Stock",
+    "created_at": {
+      "$date": "2026-11-16T14:02:41.647Z"
+    },
+    "created_by": "manager@gmail.com"
+  },
+  {
+    "_id": {
+      "$oid": "6afb0e3607eb060f2d211aff"
+    },
+    "shoe_name": "WOMEN'S COURT SHOES",
+    "category": "Formal",
+    "gender": "Women",
+    "description": "DESCRIPTION\r\nA stylish and elegant Ladies' slip-on mule designed for both comfort and sophistication. The shoe is made with a smooth finish and comes with a low round block heel for stability and ease of wear.",
+    "base_price": 4000.0,
+    "image_url": "https://res.cloudinary.com/jrhwnxlz/image/upload/c_limit,f_auto,h_800,q_auto,w_800/v1794838071/vayelle/shoes/shoe_image_z2zmak.jpg",
+    "availability": "In Stock",
+    "created_at": {
+      "$date": "2026-11-16T14:07:50.707Z"
+    },
+    "created_by": "manager@gmail.com"
+  },
+  {
+    "_id": {
+      "$oid": "6b0dcfdf8b0cee30cb94060f"
+    },
+    "shoe_name": "Tony Mens Dress",
+    "category": "Sneakers",
+    "gender": "Men",
+    "description": "",
+    "base_price": 1850.0,
+    "image_url": "https://res.cloudinary.com/jrhwnxlz/image/upload/c_limit,f_auto,h_800,q_auto,w_800/v1796067294/vayelle/shoes/shoe_image_rc0gk9.jpg",
+    "availability": "In Stock",
+    "created_at": {
+      "$date": "2026-11-30T19:34:55.634Z"
+    },
+    "created_by": "manager@gmail.com"
+  },
+  {
+    "_id": "vayelle-heel",
+    "shoe_name": "VAYELLE Heel",
+    "category": "Heels",
+    "gender": "Women",
+    "base_price": 3800.0,
+    "style": "heels",
+    "image_url": "/static/images/model_previews/clover_heel_three_quarter.png",
+    "description": "Women's high heel with editable upper/heel, sole, insole and lining. Sole-profile swaps are intentionally unsupported for this geometry.",
+    "editable_components": [
+      "Upper + Heel",
+      "Sole",
+      "Insole",
+      "Lining"
+    ],
+    "customization_mode": "multi-part-3d",
+    "has_3d_model": true,
+    "model_config_id": "vayelle-heel",
+    "is_customizable": true,
+    "shoe_type": "customizable",
+    "category_slug": "heels",
+    "product_image_source": "glb_preview",
+    "preview_images": {
+      "three_quarter": "/static/images/model_previews/clover_heel_three_quarter.png",
+      "side": "/static/images/model_previews/clover_heel_side.png",
+      "front": "/static/images/model_previews/clover_heel_front.png",
+      "rear": "/static/images/model_previews/clover_heel_rear.png",
+      "top": "/static/images/model_previews/clover_heel_top.png",
+      "bottom": "/static/images/model_previews/clover_heel_bottom.png"
+    },
+    "model_url": "https://res.cloudinary.com/jrhwnxlz/image/upload/v1796317145/vayelle/models/shoes/vayelle-heel_2fdae02086f7.glb",
+    "cloudinary_model": {
+      "provider": "cloudinary",
+      "resource_type": "image",
+      "format": "glb",
+      "public_id": "vayelle/models/shoes/vayelle-heel_2fdae02086f7",
+      "asset_id": "78a043c6d6a1084f950f73b4060f73bf",
+      "secure_url": "https://res.cloudinary.com/jrhwnxlz/image/upload/v1796317145/vayelle/models/shoes/vayelle-heel_2fdae02086f7.glb",
+      "version": 1796317145,
+      "bytes": 256524,
+      "sha256": "2fdae02086f7c5d3c8f62bca073bab9f10ea808eaa50af3abd10cbdb4b205800",
+      "original_filename": "clover_heel.glb",
+      "source_path": "app/static/models/heel/clover_heel.glb"
+    },
+    "availability": "In Stock",
+    "created_at": {
+      "$date": "2026-12-03T17:02:14.288Z"
+    },
+    "created_by": "system"
+  },
+  {
+    "_id": "vayelle-court",
+    "shoe_name": "VAYELLE Court",
+    "category": "Sneakers",
+    "gender": "Unisex",
+    "base_price": 2950.0,
+    "style": "minimal",
+    "image_url": "/static/images/model_previews/sneaker_three_quarter.png",
+    "description": "A minimal court sneaker with a color-editable whole-shoe 3D finish. This model does not expose separate sole or panel meshes.",
+    "editable_components": [
+      "Whole Shoe Surface"
+    ],
+    "is_customizable": true,
+    "model_config_id": "vayelle-court",
+    "has_3d_model": true,
+    "customization_mode": "whole-shoe",
+    "shoe_type": "customizable",
+    "category_slug": "sneakers",
+    "product_image_source": "glb_preview",
+    "preview_images": {
+      "three_quarter": "/static/images/model_previews/sneaker_three_quarter.png",
+      "side": "/static/images/model_previews/sneaker_side.png",
+      "front": "/static/images/model_previews/sneaker_front.png",
+      "rear": "/static/images/model_previews/sneaker_rear.png",
+      "top": "/static/images/model_previews/sneaker_top.png",
+      "bottom": "/static/images/model_previews/sneaker_bottom.png"
+    },
+    "model_url": "https://res.cloudinary.com/jrhwnxlz/image/upload/v1796317166/vayelle/models/shoes/vayelle-court_e1d7cb190382.glb",
+    "cloudinary_model": {
+      "provider": "cloudinary",
+      "resource_type": "image",
+      "format": "glb",
+      "public_id": "vayelle/models/shoes/vayelle-court_e1d7cb190382",
+      "asset_id": "a4ab53f29d7b31ff4e5d12b7696ee13d",
+      "secure_url": "https://res.cloudinary.com/jrhwnxlz/image/upload/v1796317166/vayelle/models/shoes/vayelle-court_e1d7cb190382.glb",
+      "version": 1796317166,
+      "bytes": 7833592,
+      "sha256": "e1d7cb190382111e5a5b37b51e9a7f007f7eb2ab1b6185e0188e8d0a0d1265a7",
+      "original_filename": "sneaker.glb",
+      "source_path": "app/static/models/sneaker.glb"
+    },
+    "availability": "In Stock",
+    "created_at": {
+      "$date": "2026-12-03T17:02:14.345Z"
+    },
+    "created_by": "system"
+  },
+  {
+    "_id": "imported-air_jordan_1",
+    "shoe_id": "imported-air_jordan_1",
+    "shoe_name": "Air Jordan 1",
+    "name": "Air Jordan 1",
+    "category": "Sneakers",
+    "gender": "Men",
+    "base_price": 3500,
+    "style": "sneakers",
+    "image_url": "/static/images/model_previews/air_jordan_1_three_quarter.png",
+    "preview_images": {
+      "three_quarter": "/static/images/model_previews/air_jordan_1_three_quarter.png",
+      "side": "/static/images/model_previews/air_jordan_1_side.png",
+      "front": "/static/images/model_previews/air_jordan_1_front.png",
+      "rear": "/static/images/model_previews/air_jordan_1_rear.png",
+      "top": "/static/images/model_previews/air_jordan_1_top.png",
+      "bottom": "/static/images/model_previews/air_jordan_1_bottom.png"
+    },
+    "description": "Imported VAYELLE 3D shoe model with model-matched product views.",
+    "editable_components": [
+      "Shoe",
+      "Shoelace"
+    ],
+    "customization_mode": "multi-part-3d",
+    "has_3d_model": true,
+    "is_customizable": true,
+    "shoe_type": "customizable",
+    "model_config_id": "imported-air_jordan_1",
+    "model_source": "imported_glb",
+    "category_slug": "sneakers",
+    "product_image_source": "glb_preview",
+    "model_url": "https://res.cloudinary.com/jrhwnxlz/image/upload/v1796317189/vayelle/models/shoes/imported-air_jordan_1_eaccb9175b08.glb",
+    "cloudinary_model": {
+      "provider": "cloudinary",
+      "resource_type": "image",
+      "format": "glb",
+      "public_id": "vayelle/models/shoes/imported-air_jordan_1_eaccb9175b08",
+      "asset_id": "9c8e90c73f3deeffd89c7ef956418578",
+      "secure_url": "https://res.cloudinary.com/jrhwnxlz/image/upload/v1796317189/vayelle/models/shoes/imported-air_jordan_1_eaccb9175b08.glb",
+      "version": 1796317189,
+      "bytes": 8094868,
+      "sha256": "eaccb9175b0850a250daa080adc48f41b3ce8f1edccfdd576f775aa926dffef5",
+      "original_filename": "air_jordan_1.glb",
+      "source_path": "app/static/models/imported/air_jordan_1.glb"
+    },
+    "availability": "In Stock",
+    "created_at": {
+      "$date": "2026-12-03T17:02:14.400Z"
+    },
+    "created_by": "system"
+  },
+  {
+    "_id": "imported-ankle_strap_sandal_high_heels",
+    "shoe_id": "imported-ankle_strap_sandal_high_heels",
+    "shoe_name": "Ankle Strap Sandal High Heels",
+    "name": "Ankle Strap Sandal High Heels",
+    "category": "Heels",
+    "gender": "Women",
+    "base_price": 4200,
+    "style": "heels",
+    "image_url": "/static/images/model_previews/ankle_strap_sandal_high_heels_three_quarter.png",
+    "preview_images": {
+      "three_quarter": "/static/images/model_previews/ankle_strap_sandal_high_heels_three_quarter.png",
+      "side": "/static/images/model_previews/ankle_strap_sandal_high_heels_side.png",
+      "front": "/static/images/model_previews/ankle_strap_sandal_high_heels_front.png",
+      "rear": "/static/images/model_previews/ankle_strap_sandal_high_heels_rear.png",
+      "top": "/static/images/model_previews/ankle_strap_sandal_high_heels_top.png",
+      "bottom": "/static/images/model_previews/ankle_strap_sandal_high_heels_bottom.png"
+    },
+    "description": "Imported VAYELLE 3D shoe model with model-matched product views.",
+    "editable_components": [
+      "Velvet Black",
+      "Toppiece 001",
+      "Outsole Black",
+      "Black Cushion",
+      "Gold Text"
+    ],
+    "customization_mode": "multi-part-3d",
+    "has_3d_model": true,
+    "is_customizable": true,
+    "shoe_type": "customizable",
+    "model_config_id": "imported-ankle_strap_sandal_high_heels",
+    "model_source": "imported_glb",
+    "category_slug": "heels",
+    "product_image_source": "glb_preview",
+    "model_url": "https://res.cloudinary.com/jrhwnxlz/image/upload/v1796317194/vayelle/models/shoes/imported-ankle_strap_sandal_high_heels_fc55f2e3b62a.glb",
+    "cloudinary_model": {
+      "provider": "cloudinary",
+      "resource_type": "image",
+      "format": "glb",
+      "public_id": "vayelle/models/shoes/imported-ankle_strap_sandal_high_heels_fc55f2e3b62a",
+      "asset_id": "aa8078c074324befe0bd341113f5fe34",
+      "secure_url": "https://res.cloudinary.com/jrhwnxlz/image/upload/v1796317194/vayelle/models/shoes/imported-ankle_strap_sandal_high_heels_fc55f2e3b62a.glb",
+      "version": 1796317194,
+      "bytes": 2654612,
+      "sha256": "fc55f2e3b62a6a48ef9466d14e7c3c52ec2760970fcd9a2212324a9d0c2d4afb",
+      "original_filename": "ankle_strap_sandal_high_heels.glb",
+      "source_path": "app/static/models/imported/ankle_strap_sandal_high_heels.glb"
+    },
+    "availability": "In Stock",
+    "created_at": {
+      "$date": "2026-12-03T17:02:14.455Z"
+    },
+    "created_by": "system"
+  },
+  {
+    "_id": "imported-caged_heels_v1",
+    "shoe_id": "imported-caged_heels_v1",
+    "shoe_name": "Caged Heels V1",
+    "name": "Caged Heels V1",
+    "category": "Heels",
+    "gender": "Women",
+    "base_price": 4200,
+    "style": "heels",
+    "image_url": "/static/images/model_previews/caged_heels_v1_three_quarter.png",
+    "preview_images": {
+      "three_quarter": "/static/images/model_previews/caged_heels_v1_three_quarter.png",
+      "side": "/static/images/model_previews/caged_heels_v1_side.png",
+      "front": "/static/images/model_previews/caged_heels_v1_front.png",
+      "rear": "/static/images/model_previews/caged_heels_v1_rear.png",
+      "top": "/static/images/model_previews/caged_heels_v1_top.png",
+      "bottom": "/static/images/model_previews/caged_heels_v1_bottom.png"
+    },
+    "description": "Imported VAYELLE 3D shoe model with model-matched product views.",
+    "editable_components": [
+      "Heels V1"
+    ],
+    "customization_mode": "whole-shoe",
+    "has_3d_model": true,
+    "is_customizable": true,
+    "shoe_type": "customizable",
+    "model_config_id": "imported-caged_heels_v1",
+    "model_source": "imported_glb",
+    "category_slug": "heels",
+    "product_image_source": "glb_preview",
+    "model_url": "https://res.cloudinary.com/jrhwnxlz/image/upload/v1796317199/vayelle/models/shoes/imported-caged_heels_v1_cf82b5716971.glb",
+    "cloudinary_model": {
+      "provider": "cloudinary",
+      "resource_type": "image",
+      "format": "glb",
+      "public_id": "vayelle/models/shoes/imported-caged_heels_v1_cf82b5716971",
+      "asset_id": "5578fb9dc3c9c32ec7dff49a834fd5cc",
+      "secure_url": "https://res.cloudinary.com/jrhwnxlz/image/upload/v1796317199/vayelle/models/shoes/imported-caged_heels_v1_cf82b5716971.glb",
+      "version": 1796317199,
+      "bytes": 3066552,
+      "sha256": "cf82b5716971a692af16881613ca95f7283713b1faab4c6c5cd0fd5b41d44596",
+      "original_filename": "caged_heels_v1.glb",
+      "source_path": "app/static/models/imported/caged_heels_v1.glb"
+    },
+    "availability": "In Stock",
+    "created_at": {
+      "$date": "2026-12-03T17:02:14.510Z"
+    },
+    "created_by": "system"
+  },
+  {
+    "_id": "imported-cat_shoe_-_left",
+    "shoe_id": "imported-cat_shoe_-_left",
+    "shoe_name": "Cat Shoe   Left",
+    "name": "Cat Shoe   Left",
+    "category": "Sneakers",
+    "gender": "Unisex",
+    "base_price": 3500,
+    "style": "sneakers",
+    "image_url": "/static/images/model_previews/cat_shoe_-_left_three_quarter.png",
+    "preview_images": {
+      "three_quarter": "/static/images/model_previews/cat_shoe_-_left_three_quarter.png",
+      "side": "/static/images/model_previews/cat_shoe_-_left_side.png",
+      "front": "/static/images/model_previews/cat_shoe_-_left_front.png",
+      "rear": "/static/images/model_previews/cat_shoe_-_left_rear.png",
+      "top": "/static/images/model_previews/cat_shoe_-_left_top.png",
+      "bottom": "/static/images/model_previews/cat_shoe_-_left_bottom.png"
+    },
+    "description": "Imported VAYELLE 3D shoe model with model-matched product views.",
+    "editable_components": [
+      "Material 0"
+    ],
+    "customization_mode": "whole-shoe",
+    "has_3d_model": true,
+    "is_customizable": true,
+    "shoe_type": "customizable",
+    "model_config_id": "imported-cat_shoe_-_left",
+    "model_source": "imported_glb",
+    "category_slug": "sneakers",
+    "product_image_source": "glb_preview",
+    "model_url": "https://res.cloudinary.com/jrhwnxlz/image/upload/v1796317208/vayelle/models/shoes/imported-cat_shoe_-_left_5ec99110e5ce.glb",
+    "cloudinary_model": {
+      "provider": "cloudinary",
+      "resource_type": "image",
+      "format": "glb",
+      "public_id": "vayelle/models/shoes/imported-cat_shoe_-_left_5ec99110e5ce",
+      "asset_id": "31f930da231e1149e645c1bc07bce8ef",
+      "secure_url": "https://res.cloudinary.com/jrhwnxlz/image/upload/v1796317208/vayelle/models/shoes/imported-cat_shoe_-_left_5ec99110e5ce.glb",
+      "version": 1796317208,
+      "bytes": 5415156,
+      "sha256": "5ec99110e5ce3fde6d89f72fa09701d944ab62e2f30bbbb1f2cdcfd4a22b73f4",
+      "original_filename": "cat_shoe_-_left.glb",
+      "source_path": "app/static/models/imported/cat_shoe_-_left.glb"
+    },
+    "availability": "In Stock",
+    "created_at": {
+      "$date": "2026-12-03T17:02:14.563Z"
+    },
+    "created_by": "system"
+  },
+  {
+    "_id": "imported-chain_strap_high_heels",
+    "shoe_id": "imported-chain_strap_high_heels",
+    "shoe_name": "Chain Strap High Heels",
+    "name": "Chain Strap High Heels",
+    "category": "Heels",
+    "gender": "Women",
+    "base_price": 4200,
+    "style": "heels",
+    "image_url": "/static/images/model_previews/chain_strap_high_heels_three_quarter.png",
+    "preview_images": {
+      "three_quarter": "/static/images/model_previews/chain_strap_high_heels_three_quarter.png",
+      "side": "/static/images/model_previews/chain_strap_high_heels_side.png",
+      "front": "/static/images/model_previews/chain_strap_high_heels_front.png",
+      "rear": "/static/images/model_previews/chain_strap_high_heels_rear.png",
+      "top": "/static/images/model_previews/chain_strap_high_heels_top.png",
+      "bottom": "/static/images/model_previews/chain_strap_high_heels_bottom.png"
+    },
+    "description": "Imported VAYELLE 3D shoe model with model-matched product views.",
+    "editable_components": [
+      "Sole",
+      "Silver"
+    ],
+    "customization_mode": "multi-part-3d",
+    "has_3d_model": true,
+    "is_customizable": true,
+    "shoe_type": "customizable",
+    "model_config_id": "imported-chain_strap_high_heels",
+    "model_source": "imported_glb",
+    "category_slug": "heels",
+    "product_image_source": "glb_preview",
+    "model_url": "https://res.cloudinary.com/jrhwnxlz/image/upload/v1796317220/vayelle/models/shoes/imported-chain_strap_high_heels_e44bd3263c42.glb",
+    "cloudinary_model": {
+      "provider": "cloudinary",
+      "resource_type": "image",
+      "format": "glb",
+      "public_id": "vayelle/models/shoes/imported-chain_strap_high_heels_e44bd3263c42",
+      "asset_id": "2da254895fe1227baf76b7048718ec3f",
+      "secure_url": "https://res.cloudinary.com/jrhwnxlz/image/upload/v1796317220/vayelle/models/shoes/imported-chain_strap_high_heels_e44bd3263c42.glb",
+      "version": 1796317220,
+      "bytes": 7124208,
+      "sha256": "e44bd3263c4276efc92e47009a44e6b32fb007ba69a045057721e75bdd0d9351",
+      "original_filename": "chain_strap_high_heels.glb",
+      "source_path": "app/static/models/imported/chain_strap_high_heels.glb"
+    },
+    "availability": "In Stock",
+    "created_at": {
+      "$date": "2026-12-03T17:02:14.619Z"
+    },
+    "created_by": "system"
+  },
+  {
+    "_id": "imported-curvy_sandal_high_heels",
+    "shoe_id": "imported-curvy_sandal_high_heels",
+    "shoe_name": "Curvy Sandal High Heels",
+    "name": "Curvy Sandal High Heels",
+    "category": "Heels",
+    "gender": "Women",
+    "base_price": 4200,
+    "style": "heels",
+    "image_url": "/static/images/model_previews/curvy_sandal_high_heels_three_quarter.png",
+    "preview_images": {
+      "three_quarter": "/static/images/model_previews/curvy_sandal_high_heels_three_quarter.png",
+      "side": "/static/images/model_previews/curvy_sandal_high_heels_side.png",
+      "front": "/static/images/model_previews/curvy_sandal_high_heels_front.png",
+      "rear": "/static/images/model_previews/curvy_sandal_high_heels_rear.png",
+      "top": "/static/images/model_previews/curvy_sandal_high_heels_top.png",
+      "bottom": "/static/images/model_previews/curvy_sandal_high_heels_bottom.png"
+    },
+    "description": "Imported VAYELLE 3D shoe model with model-matched product views.",
+    "editable_components": [
+      "Black",
+      "Outsole",
+      "Top Piece",
+      "Insole"
+    ],
+    "customization_mode": "multi-part-3d",
+    "has_3d_model": true,
+    "is_customizable": true,
+    "shoe_type": "customizable",
+    "model_config_id": "imported-curvy_sandal_high_heels",
+    "model_source": "imported_glb",
+    "category_slug": "heels",
+    "product_image_source": "glb_preview",
+    "model_url": "https://res.cloudinary.com/jrhwnxlz/image/upload/v1796317226/vayelle/models/shoes/imported-curvy_sandal_high_heels_1d8a8d6df2f7.glb",
+    "cloudinary_model": {
+      "provider": "cloudinary",
+      "resource_type": "image",
+      "format": "glb",
+      "public_id": "vayelle/models/shoes/imported-curvy_sandal_high_heels_1d8a8d6df2f7",
+      "asset_id": "40c7bd1860ee3935307a82c4fb4de703",
+      "secure_url": "https://res.cloudinary.com/jrhwnxlz/image/upload/v1796317226/vayelle/models/shoes/imported-curvy_sandal_high_heels_1d8a8d6df2f7.glb",
+      "version": 1796317226,
+      "bytes": 4057600,
+      "sha256": "1d8a8d6df2f7f091426240faa7fd7a3a770908e41e7c87a9ec753a39d8e76a36",
+      "original_filename": "curvy_sandal_high_heels.glb",
+      "source_path": "app/static/models/imported/curvy_sandal_high_heels.glb"
+    },
+    "availability": "In Stock",
+    "created_at": {
+      "$date": "2026-12-03T17:02:14.674Z"
+    },
+    "created_by": "system"
+  },
+  {
+    "_id": "imported-duinn_shoes_womens_hiking_sandal_sport",
+    "shoe_id": "imported-duinn_shoes_womens_hiking_sandal_sport",
+    "shoe_name": "Duinn Shoes Womens Hiking Sandal Sport",
+    "name": "Duinn Shoes Womens Hiking Sandal Sport",
+    "category": "Sandals",
+    "gender": "Women",
+    "base_price": 4200,
+    "style": "sandals",
+    "image_url": "/static/images/model_previews/duinn_shoes_womens_hiking_sandal_sport_three_quarter.png",
+    "preview_images": {
+      "three_quarter": "/static/images/model_previews/duinn_shoes_womens_hiking_sandal_sport_three_quarter.png",
+      "side": "/static/images/model_previews/duinn_shoes_womens_hiking_sandal_sport_side.png",
+      "front": "/static/images/model_previews/duinn_shoes_womens_hiking_sandal_sport_front.png",
+      "rear": "/static/images/model_previews/duinn_shoes_womens_hiking_sandal_sport_rear.png",
+      "top": "/static/images/model_previews/duinn_shoes_womens_hiking_sandal_sport_top.png",
+      "bottom": "/static/images/model_previews/duinn_shoes_womens_hiking_sandal_sport_bottom.png"
+    },
+    "description": "Imported VAYELLE 3D shoe model with model-matched product views.",
+    "editable_components": [
+      "Asset Mat Mr"
+    ],
+    "customization_mode": "whole-shoe",
+    "has_3d_model": true,
+    "is_customizable": true,
+    "shoe_type": "customizable",
+    "model_config_id": "imported-duinn_shoes_womens_hiking_sandal_sport",
+    "model_source": "imported_glb",
+    "category_slug": "sandals",
+    "product_image_source": "glb_preview",
+    "model_url": "https://res.cloudinary.com/jrhwnxlz/image/upload/v1796317240/vayelle/models/shoes/imported-duinn_shoes_womens_hiking_sandal_sport_a4a5de959e3e.glb",
+    "cloudinary_model": {
+      "provider": "cloudinary",
+      "resource_type": "image",
+      "format": "glb",
+      "public_id": "vayelle/models/shoes/imported-duinn_shoes_womens_hiking_sandal_sport_a4a5de959e3e",
+      "asset_id": "d471e96addb6314de248e99dae302b21",
+      "secure_url": "https://res.cloudinary.com/jrhwnxlz/image/upload/v1796317240/vayelle/models/shoes/imported-duinn_shoes_womens_hiking_sandal_sport_a4a5de959e3e.glb",
+      "version": 1796317240,
+      "bytes": 9793908,
+      "sha256": "a4a5de959e3e02a0de69bf4dc9fe5d7fc416fc50872f761fe0e8e641e18e4302",
+      "original_filename": "duinn_shoes_womens_hiking_sandal_sport.glb",
+      "source_path": "app/static/models/imported/duinn_shoes_womens_hiking_sandal_sport.glb"
+    },
+    "availability": "In Stock",
+    "created_at": {
+      "$date": "2026-12-03T17:02:14.731Z"
+    },
+    "created_by": "system"
+  },
+  {
+    "_id": "imported-leather_jewel",
+    "shoe_id": "imported-leather_jewel",
+    "shoe_name": "Leather Jewel",
+    "name": "Leather Jewel",
+    "category": "Formal",
+    "gender": "Women",
+    "base_price": 4200,
+    "style": "formal",
+    "image_url": "/static/images/model_previews/leather_jewel_three_quarter.png",
+    "preview_images": {
+      "three_quarter": "/static/images/model_previews/leather_jewel_three_quarter.png",
+      "side": "/static/images/model_previews/leather_jewel_side.png",
+      "front": "/static/images/model_previews/leather_jewel_front.png",
+      "rear": "/static/images/model_previews/leather_jewel_rear.png",
+      "top": "/static/images/model_previews/leather_jewel_top.png",
+      "bottom": "/static/images/model_previews/leather_jewel_bottom.png"
+    },
+    "description": "Imported VAYELLE 3D shoe model with model-matched product views.",
+    "editable_components": [
+      "Material 001",
+      "Grill"
+    ],
+    "customization_mode": "multi-part-3d",
+    "has_3d_model": true,
+    "is_customizable": true,
+    "shoe_type": "customizable",
+    "model_config_id": "imported-leather_jewel",
+    "model_source": "imported_glb",
+    "category_slug": "formal",
+    "product_image_source": "glb_preview",
+    "model_url": "https://res.cloudinary.com/jrhwnxlz/image/upload/v1796317261/vayelle/models/shoes/imported-leather_jewel_097375156329.glb",
+    "cloudinary_model": {
+      "provider": "cloudinary",
+      "resource_type": "image",
+      "format": "glb",
+      "public_id": "vayelle/models/shoes/imported-leather_jewel_097375156329",
+      "asset_id": "4937e34ef5bcb3e59e5f6cc15c2dfeec",
+      "secure_url": "https://res.cloudinary.com/jrhwnxlz/image/upload/v1796317261/vayelle/models/shoes/imported-leather_jewel_097375156329.glb",
+      "version": 1796317261,
+      "bytes": 4801596,
+      "sha256": "097375156329f26e3af4dd721823e0c9803007e81191b5aadb5e46b23da03f72",
+      "original_filename": "leather_jewel.glb",
+      "source_path": "app/static/models/imported/leather_jewel.glb"
+    },
+    "availability": "In Stock",
+    "created_at": {
+      "$date": "2026-12-03T17:02:14.787Z"
+    },
+    "created_by": "system"
+  },
+  {
+    "_id": "imported-leather_shoes",
+    "shoe_id": "imported-leather_shoes",
+    "shoe_name": "Leather Shoes",
+    "name": "Leather Shoes",
+    "category": "Formal",
+    "gender": "Men",
+    "base_price": 4200,
+    "style": "formal",
+    "image_url": "/static/images/model_previews/leather_shoes_three_quarter.png",
+    "preview_images": {
+      "three_quarter": "/static/images/model_previews/leather_shoes_three_quarter.png",
+      "side": "/static/images/model_previews/leather_shoes_side.png",
+      "front": "/static/images/model_previews/leather_shoes_front.png",
+      "rear": "/static/images/model_previews/leather_shoes_rear.png",
+      "top": "/static/images/model_previews/leather_shoes_top.png",
+      "bottom": "/static/images/model_previews/leather_shoes_bottom.png"
+    },
+    "description": "Imported VAYELLE 3D shoe model with model-matched product views.",
+    "editable_components": [
+      "Rootnode"
+    ],
+    "customization_mode": "whole-shoe",
+    "has_3d_model": true,
+    "is_customizable": true,
+    "shoe_type": "customizable",
+    "model_config_id": "imported-leather_shoes",
+    "model_source": "imported_glb",
+    "category_slug": "formal",
+    "product_image_source": "glb_preview",
+    "model_url": "https://res.cloudinary.com/jrhwnxlz/image/upload/v1796317269/vayelle/models/shoes/imported-leather_shoes_23a4d2edc9c1.glb",
+    "cloudinary_model": {
+      "provider": "cloudinary",
+      "resource_type": "image",
+      "format": "glb",
+      "public_id": "vayelle/models/shoes/imported-leather_shoes_23a4d2edc9c1",
+      "asset_id": "2fa3cc4d4aad7ad2f34dc56f7ce20bcf",
+      "secure_url": "https://res.cloudinary.com/jrhwnxlz/image/upload/v1796317269/vayelle/models/shoes/imported-leather_shoes_23a4d2edc9c1.glb",
+      "version": 1796317269,
+      "bytes": 4453432,
+      "sha256": "23a4d2edc9c1252c68327e0e1d524b17543c3a2b9c29285bfdf0ea42e2cbeb3a",
+      "original_filename": "leather_shoes.glb",
+      "source_path": "app/static/models/imported/leather_shoes.glb"
+    },
+    "availability": "In Stock",
+    "created_at": {
+      "$date": "2026-12-03T17:02:14.843Z"
+    },
+    "created_by": "system"
+  },
+  {
+    "_id": "imported-nike_east_k_75_low_poly_freebie",
+    "shoe_id": "imported-nike_east_k_75_low_poly_freebie",
+    "shoe_name": "Nike East K 75 Low Poly Freebie",
+    "name": "Nike East K 75 Low Poly Freebie",
+    "category": "Sneakers",
+    "gender": "Unisex",
+    "base_price": 3500,
+    "style": "sneakers",
+    "image_url": "/static/images/model_previews/nike_east_k_75_low_poly_freebie_three_quarter.png",
+    "preview_images": {
+      "three_quarter": "/static/images/model_previews/nike_east_k_75_low_poly_freebie_three_quarter.png",
+      "side": "/static/images/model_previews/nike_east_k_75_low_poly_freebie_side.png",
+      "front": "/static/images/model_previews/nike_east_k_75_low_poly_freebie_front.png",
+      "rear": "/static/images/model_previews/nike_east_k_75_low_poly_freebie_rear.png",
+      "top": "/static/images/model_previews/nike_east_k_75_low_poly_freebie_top.png",
+      "bottom": "/static/images/model_previews/nike_east_k_75_low_poly_freebie_bottom.png"
+    },
+    "description": "Imported VAYELLE 3D shoe model with model-matched product views.",
+    "editable_components": [
+      "Lace",
+      "Plastic",
+      "Left",
+      "Right"
+    ],
+    "customization_mode": "multi-part-3d",
+    "has_3d_model": true,
+    "is_customizable": true,
+    "shoe_type": "customizable",
+    "model_config_id": "imported-nike_east_k_75_low_poly_freebie",
+    "model_source": "imported_glb",
+    "category_slug": "sneakers",
+    "product_image_source": "glb_preview",
+    "model_url": "https://res.cloudinary.com/jrhwnxlz/image/upload/v1796317280/vayelle/models/shoes/imported-nike_east_k_75_low_poly_freebie_b4d3914910cd.glb",
+    "cloudinary_model": {
+      "provider": "cloudinary",
+      "resource_type": "image",
+      "format": "glb",
+      "public_id": "vayelle/models/shoes/imported-nike_east_k_75_low_poly_freebie_b4d3914910cd",
+      "asset_id": "37002b57eccf881de0c3d3c078da558c",
+      "secure_url": "https://res.cloudinary.com/jrhwnxlz/image/upload/v1796317280/vayelle/models/shoes/imported-nike_east_k_75_low_poly_freebie_b4d3914910cd.glb",
+      "version": 1796317280,
+      "bytes": 6435912,
+      "sha256": "b4d3914910cd9fb80e2199236fec5d45e75b52ca60cbc8b8cf07c7840ca4484a",
+      "original_filename": "nike_east_k_75_low_poly_freebie.glb",
+      "source_path": "app/static/models/imported/nike_east_k_75_low_poly_freebie.glb"
+    },
+    "availability": "In Stock",
+    "created_at": {
+      "$date": "2026-12-03T17:02:14.899Z"
+    },
+    "created_by": "system"
+  },
+  {
+    "_id": "imported-skechers_shoe",
+    "shoe_id": "imported-skechers_shoe",
+    "shoe_name": "Skechers Shoe",
+    "name": "Skechers Shoe",
+    "category": "Sneakers",
+    "gender": "Unisex",
+    "base_price": 3500,
+    "style": "sneakers",
+    "image_url": "/static/images/model_previews/skechers_shoe_three_quarter.png",
+    "preview_images": {
+      "three_quarter": "/static/images/model_previews/skechers_shoe_three_quarter.png",
+      "side": "/static/images/model_previews/skechers_shoe_side.png",
+      "front": "/static/images/model_previews/skechers_shoe_front.png",
+      "rear": "/static/images/model_previews/skechers_shoe_rear.png",
+      "top": "/static/images/model_previews/skechers_shoe_top.png",
+      "bottom": "/static/images/model_previews/skechers_shoe_bottom.png"
+    },
+    "description": "Imported VAYELLE 3D shoe model with model-matched product views.",
+    "editable_components": [
+      "Lambert3Sg",
+      "Lambert4Sg",
+      "Lambert2Sg"
+    ],
+    "customization_mode": "multi-part-3d",
+    "has_3d_model": true,
+    "is_customizable": true,
+    "shoe_type": "customizable",
+    "model_config_id": "imported-skechers_shoe",
+    "model_source": "imported_glb",
+    "category_slug": "sneakers",
+    "product_image_source": "glb_preview",
+    "model_url": "https://res.cloudinary.com/jrhwnxlz/image/upload/v1796317288/vayelle/models/shoes/imported-skechers_shoe_b228520c96da.glb",
+    "cloudinary_model": {
+      "provider": "cloudinary",
+      "resource_type": "image",
+      "format": "glb",
+      "public_id": "vayelle/models/shoes/imported-skechers_shoe_b228520c96da",
+      "asset_id": "76d8813f5e9150451395b7a4001c1de2",
+      "secure_url": "https://res.cloudinary.com/jrhwnxlz/image/upload/v1796317288/vayelle/models/shoes/imported-skechers_shoe_b228520c96da.glb",
+      "version": 1796317288,
+      "bytes": 4680500,
+      "sha256": "b228520c96da26d9c67e56d8a61fd7f6cd7cd524799a493ab684f4bff19aa0c8",
+      "original_filename": "skechers_shoe.glb",
+      "source_path": "app/static/models/imported/skechers_shoe.glb"
+    },
+    "availability": "In Stock",
+    "created_at": {
+      "$date": "2026-12-03T17:02:14.955Z"
+    },
+    "created_by": "system"
+  },
+  {
+    "_id": "imported-used_canguro_shoes_____free",
+    "shoe_id": "imported-used_canguro_shoes_____free",
+    "shoe_name": "Used Canguro Shoes     Free",
+    "name": "Used Canguro Shoes     Free",
+    "category": "Casual",
+    "gender": "Men",
+    "base_price": 4200,
+    "style": "casual",
+    "image_url": "/static/images/model_previews/used_canguro_shoes_____free_three_quarter.png",
+    "preview_images": {
+      "three_quarter": "/static/images/model_previews/used_canguro_shoes_____free_three_quarter.png",
+      "side": "/static/images/model_previews/used_canguro_shoes_____free_side.png",
+      "front": "/static/images/model_previews/used_canguro_shoes_____free_front.png",
+      "rear": "/static/images/model_previews/used_canguro_shoes_____free_rear.png",
+      "top": "/static/images/model_previews/used_canguro_shoes_____free_top.png",
+      "bottom": "/static/images/model_previews/used_canguro_shoes_____free_bottom.png"
+    },
+    "description": "Imported VAYELLE 3D shoe model with model-matched product views.",
+    "editable_components": [
+      "Canguro"
+    ],
+    "customization_mode": "whole-shoe",
+    "has_3d_model": true,
+    "is_customizable": true,
+    "shoe_type": "customizable",
+    "model_config_id": "imported-used_canguro_shoes_____free",
+    "model_source": "imported_glb",
+    "category_slug": "casual",
+    "product_image_source": "glb_preview",
+    "model_url": "https://res.cloudinary.com/jrhwnxlz/image/upload/v1796317311/vayelle/models/shoes/imported-used_canguro_shoes_____free_8f56a2cdda91.glb",
+    "cloudinary_model": {
+      "provider": "cloudinary",
+      "resource_type": "image",
+      "format": "glb",
+      "public_id": "vayelle/models/shoes/imported-used_canguro_shoes_____free_8f56a2cdda91",
+      "asset_id": "8fb498f695ef0045876ac6bcdd1dbbe6",
+      "secure_url": "https://res.cloudinary.com/jrhwnxlz/image/upload/v1796317311/vayelle/models/shoes/imported-used_canguro_shoes_____free_8f56a2cdda91.glb",
+      "version": 1796317311,
+      "bytes": 3876548,
+      "sha256": "8f56a2cdda919b5149921d4981c1bbc1fe0d4a5eff80b59c038edb09e9e17d65",
+      "original_filename": "used_canguro_shoes_____free.glb",
+      "source_path": "app/static/models/imported/used_canguro_shoes_____free.glb"
+    },
+    "availability": "In Stock",
+    "created_at": {
+      "$date": "2026-12-03T17:02:15.008Z"
+    },
+    "created_by": "system"
+  },
+  {
+    "_id": "imported-ysl_high_heels",
+    "shoe_id": "imported-ysl_high_heels",
+    "shoe_name": "Ysl High Heels",
+    "name": "Ysl High Heels",
+    "category": "Heels",
+    "gender": "Women",
+    "base_price": 4200,
+    "style": "heels",
+    "image_url": "/static/images/model_previews/ysl_high_heels_three_quarter.png",
+    "preview_images": {
+      "three_quarter": "/static/images/model_previews/ysl_high_heels_three_quarter.png",
+      "side": "/static/images/model_previews/ysl_high_heels_side.png",
+      "front": "/static/images/model_previews/ysl_high_heels_front.png",
+      "rear": "/static/images/model_previews/ysl_high_heels_rear.png",
+      "top": "/static/images/model_previews/ysl_high_heels_top.png",
+      "bottom": "/static/images/model_previews/ysl_high_heels_bottom.png"
+    },
+    "description": "Imported VAYELLE 3D shoe model with model-matched product views.",
+    "editable_components": [
+      "Base",
+      "Black Metal",
+      "Sole",
+      "Material 001",
+      "Toppiece"
+    ],
+    "customization_mode": "multi-part-3d",
+    "has_3d_model": true,
+    "is_customizable": true,
+    "shoe_type": "customizable",
+    "model_config_id": "imported-ysl_high_heels",
+    "model_source": "imported_glb",
+    "category_slug": "heels",
+    "product_image_source": "glb_preview",
+    "model_url": "https://res.cloudinary.com/jrhwnxlz/image/upload/v1796317323/vayelle/models/shoes/imported-ysl_high_heels_c56c7fd2f82b.glb",
+    "cloudinary_model": {
+      "provider": "cloudinary",
+      "resource_type": "image",
+      "format": "glb",
+      "public_id": "vayelle/models/shoes/imported-ysl_high_heels_c56c7fd2f82b",
+      "asset_id": "7d4315e67fde4bf724590f1d1a253398",
+      "secure_url": "https://res.cloudinary.com/jrhwnxlz/image/upload/v1796317323/vayelle/models/shoes/imported-ysl_high_heels_c56c7fd2f82b.glb",
+      "version": 1796317323,
+      "bytes": 9116712,
+      "sha256": "c56c7fd2f82bd72b3070d09ca6d404e62f6711f35e5653ef45ab88f347897a82",
+      "original_filename": "ysl_high_heels.glb",
+      "source_path": "app/static/models/imported/ysl_high_heels.glb"
+    },
+    "availability": "In Stock",
+    "created_at": {
+      "$date": "2026-12-03T17:02:15.060Z"
+    },
+    "created_by": "system"
+  },
+  {
+    "_id": "imported-zapato_de_salon_slingback",
+    "shoe_id": "imported-zapato_de_salon_slingback",
+    "shoe_name": "Zapato De Salon Slingback",
+    "name": "Zapato De Salon Slingback",
+    "category": "Sandals",
+    "style": "sandals",
+    "gender": "Women",
+    "base_price": 4200,
+    "image_url": "/static/images/model_previews/zapato_de_salon_slingback_three_quarter.png",
+    "preview_images": {
+      "three_quarter": "/static/images/model_previews/zapato_de_salon_slingback_three_quarter.png",
+      "side": "/static/images/model_previews/zapato_de_salon_slingback_side.png",
+      "front": "/static/images/model_previews/zapato_de_salon_slingback_front.png",
+      "rear": "/static/images/model_previews/zapato_de_salon_slingback_rear.png",
+      "top": "/static/images/model_previews/zapato_de_salon_slingback_top.png",
+      "bottom": "/static/images/model_previews/zapato_de_salon_slingback_bottom.png"
+    },
+    "description": "Imported VAYELLE 3D shoe model with model-matched product views.",
+    "editable_components": [
+      "Base Mat 006",
+      "Leather Mat 001",
+      "Line Mat 002",
+      "Metal Mat 001",
+      "Stitches Mat 006",
+      "Stitches1 Mat 001"
+    ],
+    "customization_mode": "multi-part-3d",
+    "has_3d_model": true,
+    "is_customizable": true,
+    "shoe_type": "customizable",
+    "model_config_id": "imported-zapato_de_salon_slingback",
+    "model_source": "imported_glb",
+    "category_slug": "sandals",
+    "product_image_source": "glb_preview",
+    "model_url": "https://res.cloudinary.com/jrhwnxlz/image/upload/v1796317333/vayelle/models/shoes/imported-zapato_de_salon_slingback_02cf542f5cac.glb",
+    "cloudinary_model": {
+      "provider": "cloudinary",
+      "resource_type": "image",
+      "format": "glb",
+      "public_id": "vayelle/models/shoes/imported-zapato_de_salon_slingback_02cf542f5cac",
+      "asset_id": "286d2a60358770ddaeccdee545d672a4",
+      "secure_url": "https://res.cloudinary.com/jrhwnxlz/image/upload/v1796317333/vayelle/models/shoes/imported-zapato_de_salon_slingback_02cf542f5cac.glb",
+      "version": 1796317333,
+      "bytes": 6608632,
+      "sha256": "02cf542f5cac57a157cfa9521a1db3eaefb8ba6f3dc418a0d741aa89c0e04252",
+      "original_filename": "zapato_de_salon_slingback.glb",
+      "source_path": "app/static/models/imported/zapato_de_salon_slingback.glb"
+    },
+    "availability": "In Stock",
+    "created_at": {
+      "$date": "2026-12-03T17:02:15.115Z"
+    },
+    "created_by": "system"
+  },
+  {
+    "_id": "vayelle-runner",
+    "shoe_name": "VAYELLE Runner",
+    "category": "Sneakers",
+    "gender": "Unisex",
+    "base_price": 3500.0,
+    "style": "streetwear",
+    "image_url": "/static/images/model_previews/ctar0403_shoe_three_quarter.png",
+    "description": "Performance-inspired sneaker with editable upper, sole, laces, tongue, tag, insole and lining components.",
+    "editable_components": [
+      "Upper",
+      "Sole",
+      "Laces",
+      "Tongue",
+      "Tag",
+      "Insole",
+      "Lining"
+    ],
+    "customization_mode": "multi-part-3d",
+    "is_customizable": true,
+    "model_config_id": "vayelle-runner",
+    "has_3d_model": true,
+    "shoe_type": "customizable",
+    "category_slug": "sneakers",
+    "product_image_source": "glb_preview",
+    "preview_images": {
+      "three_quarter": "/static/images/model_previews/ctar0403_shoe_three_quarter.png",
+      "side": "/static/images/model_previews/ctar0403_shoe_side.png",
+      "front": "/static/images/model_previews/ctar0403_shoe_front.png",
+      "rear": "/static/images/model_previews/ctar0403_shoe_rear.png",
+      "top": "/static/images/model_previews/ctar0403_shoe_top.png",
+      "bottom": "/static/images/model_previews/ctar0403_shoe_bottom.png"
+    },
+    "model_url": "https://res.cloudinary.com/jrhwnxlz/image/upload/v1796318839/vayelle/models/shoes/vayelle-runner_71dad2573a6e.glb",
+    "cloudinary_model": {
+      "provider": "cloudinary",
+      "resource_type": "image",
+      "format": "glb",
+      "public_id": "vayelle/models/shoes/vayelle-runner_71dad2573a6e",
+      "asset_id": "ff0b74dc13cc1d7095a50a9caba4fde6",
+      "secure_url": "https://res.cloudinary.com/jrhwnxlz/image/upload/v1796318839/vayelle/models/shoes/vayelle-runner_71dad2573a6e.glb",
+      "version": 1796318839,
+      "bytes": 3515372,
+      "sha256": "71dad2573a6eec729251687bff9f92fa3e6234a701ecb5139258b7025d81313b",
+      "original_filename": "ctar0403_shoe.glb",
+      "source_path": "app/static/models/sneaker/ctar0403_shoe.glb"
+    },
+    "availability": "In Stock",
+    "created_at": {
+      "$date": "2026-12-03T17:27:47.748Z"
+    },
+    "created_by": "system"
+  },
+  {
+    "_id": "vayelle-atelier",
+    "shoe_name": "VAYELLE Atelier",
+    "category": "Sneakers",
+    "gender": "Unisex",
+    "base_price": 3850.0,
+    "style": "streetwear",
+    "image_url": "/static/images/model_previews/customizer_shoe_three_quarter.png",
+    "description": "A multi-part sneaker base with editable upper, toe overlay, heel counter, outsole, laces, metal eyelets, lace hardware, side detail and stitching.",
+    "is_customizable": true,
+    "model_config_id": "vayelle-atelier",
+    "has_3d_model": true,
+    "customization_mode": "multi-part-3d",
+    "editable_components": [
+      "Main Upper",
+      "Outsole",
+      "Toe Overlay",
+      "Heel Counter",
+      "Laces",
+      "Side Detail",
+      "Metal Eyelets",
+      "Lace Hardware",
+      "Stitching"
+    ],
+    "shoe_type": "customizable",
+    "category_slug": "sneakers",
+    "product_image_source": "glb_preview",
+    "preview_images": {
+      "three_quarter": "/static/images/model_previews/customizer_shoe_three_quarter.png",
+      "side": "/static/images/model_previews/customizer_shoe_side.png",
+      "front": "/static/images/model_previews/customizer_shoe_front.png",
+      "rear": "/static/images/model_previews/customizer_shoe_rear.png",
+      "top": "/static/images/model_previews/customizer_shoe_top.png",
+      "bottom": "/static/images/model_previews/customizer_shoe_bottom.png"
+    },
+    "model_url": "https://res.cloudinary.com/jrhwnxlz/image/upload/v1796318847/vayelle/models/shoes/vayelle-atelier_f0e10c4de675.glb",
+    "cloudinary_model": {
+      "provider": "cloudinary",
+      "resource_type": "image",
+      "format": "glb",
+      "public_id": "vayelle/models/shoes/vayelle-atelier_f0e10c4de675",
+      "asset_id": "05ad516258a38b869f770b1912a46201",
+      "secure_url": "https://res.cloudinary.com/jrhwnxlz/image/upload/v1796318847/vayelle/models/shoes/vayelle-atelier_f0e10c4de675.glb",
+      "version": 1796318847,
+      "bytes": 4107032,
+      "sha256": "f0e10c4de67572cdb4c032e024835a9bb7698528591f1e4f60108a36b63c0a10",
+      "original_filename": "customizer_shoe.glb",
+      "source_path": "app/static/models/customizer_shoe.glb"
+    },
+    "availability": "In Stock",
+    "created_at": {
+      "$date": "2026-12-03T17:27:47.803Z"
+    },
+    "created_by": "system"
+  },
+  {
+    "_id": "imported-adidas_etrusco_libero",
+    "shoe_id": "imported-adidas_etrusco_libero",
+    "shoe_name": "Adidas Etrusco Libero",
+    "name": "Adidas Etrusco Libero",
+    "category": "Formal",
+    "gender": "Men",
+    "base_price": 4200,
+    "style": "formal",
+    "image_url": "/static/images/model_previews/adidas_etrusco_libero_three_quarter.png",
+    "preview_images": {
+      "three_quarter": "/static/images/model_previews/adidas_etrusco_libero_three_quarter.png",
+      "side": "/static/images/model_previews/adidas_etrusco_libero_side.png",
+      "front": "/static/images/model_previews/adidas_etrusco_libero_front.png",
+      "rear": "/static/images/model_previews/adidas_etrusco_libero_rear.png",
+      "top": "/static/images/model_previews/adidas_etrusco_libero_top.png",
+      "bottom": "/static/images/model_previews/adidas_etrusco_libero_bottom.png"
+    },
+    "description": "Imported VAYELLE 3D shoe model with model-matched product views.",
+    "editable_components": [
+      "Material 0"
+    ],
+    "customization_mode": "whole-shoe",
+    "has_3d_model": true,
+    "is_customizable": true,
+    "shoe_type": "customizable",
+    "model_config_id": "imported-adidas_etrusco_libero",
+    "model_source": "imported_glb",
+    "category_slug": "formal",
+    "product_image_source": "glb_preview",
+    "model_url": "https://res.cloudinary.com/jrhwnxlz/image/upload/v1796318854/vayelle/models/shoes/imported-adidas_etrusco_libero_099e43754b25.glb",
+    "cloudinary_model": {
+      "provider": "cloudinary",
+      "resource_type": "image",
+      "format": "glb",
+      "public_id": "vayelle/models/shoes/imported-adidas_etrusco_libero_099e43754b25",
+      "asset_id": "3149b8b28cff162e5d5853e05efdacdf",
+      "secure_url": "https://res.cloudinary.com/jrhwnxlz/image/upload/v1796318854/vayelle/models/shoes/imported-adidas_etrusco_libero_099e43754b25.glb",
+      "version": 1796318854,
+      "bytes": 3990532,
+      "sha256": "099e43754b25660ed934040d64c0874c021fdac5abc14adfec83a3f01fb9edfa",
+      "original_filename": "adidas_etrusco_libero.glb",
+      "source_path": "app/static/models/imported/adidas_etrusco_libero.glb"
+    },
+    "availability": "In Stock",
+    "created_at": {
+      "$date": "2026-12-03T17:27:47.857Z"
+    },
+    "created_by": "system"
+  },
+  {
+    "_id": "imported-free_shoe_model",
+    "shoe_id": "imported-free_shoe_model",
+    "shoe_name": "Free Shoe Model",
+    "name": "Free Shoe Model",
+    "category": "Sneakers",
+    "gender": "Unisex",
+    "base_price": 3500,
+    "style": "sneakers",
+    "image_url": "/static/images/model_previews/free_shoe_model_three_quarter.png",
+    "preview_images": {
+      "three_quarter": "/static/images/model_previews/free_shoe_model_three_quarter.png",
+      "side": "/static/images/model_previews/free_shoe_model_side.png",
+      "front": "/static/images/model_previews/free_shoe_model_front.png",
+      "rear": "/static/images/model_previews/free_shoe_model_rear.png",
+      "top": "/static/images/model_previews/free_shoe_model_top.png",
+      "bottom": "/static/images/model_previews/free_shoe_model_bottom.png"
+    },
+    "description": "Imported VAYELLE 3D shoe model with model-matched product views.",
+    "editable_components": [
+      "Model"
+    ],
+    "customization_mode": "whole-shoe",
+    "has_3d_model": true,
+    "is_customizable": true,
+    "shoe_type": "customizable",
+    "model_config_id": "imported-free_shoe_model",
+    "model_source": "imported_glb",
+    "category_slug": "sneakers",
+    "product_image_source": "glb_preview",
+    "model_url": "https://res.cloudinary.com/jrhwnxlz/image/upload/v1796318859/vayelle/models/shoes/imported-free_shoe_model_dc82cc114af1.glb",
+    "cloudinary_model": {
+      "provider": "cloudinary",
+      "resource_type": "image",
+      "format": "glb",
+      "public_id": "vayelle/models/shoes/imported-free_shoe_model_dc82cc114af1",
+      "asset_id": "fdc54fd704774feb1d9b67e73289906d",
+      "secure_url": "https://res.cloudinary.com/jrhwnxlz/image/upload/v1796318859/vayelle/models/shoes/imported-free_shoe_model_dc82cc114af1.glb",
+      "version": 1796318859,
+      "bytes": 1782864,
+      "sha256": "dc82cc114af1d9ef475e55d91a35752070c5314814377f3b21db7e41b25187f3",
+      "original_filename": "free_shoe_model.glb",
+      "source_path": "app/static/models/imported/free_shoe_model.glb"
+    },
+    "availability": "In Stock",
+    "created_at": {
+      "$date": "2026-12-03T17:27:47.912Z"
+    },
+    "created_by": "system"
+  },
+  {
+    "_id": "imported-sneaker_b33",
+    "shoe_id": "imported-sneaker_b33",
+    "shoe_name": "Sneaker B33",
+    "name": "Sneaker B33",
+    "category": "Sneakers",
+    "gender": "Unisex",
+    "base_price": 3500,
+    "style": "sneakers",
+    "image_url": "/static/images/model_previews/sneaker_b33_three_quarter.png",
+    "preview_images": {
+      "three_quarter": "/static/images/model_previews/sneaker_b33_three_quarter.png",
+      "side": "/static/images/model_previews/sneaker_b33_side.png",
+      "front": "/static/images/model_previews/sneaker_b33_front.png",
+      "rear": "/static/images/model_previews/sneaker_b33_rear.png",
+      "top": "/static/images/model_previews/sneaker_b33_top.png",
+      "bottom": "/static/images/model_previews/sneaker_b33_bottom.png"
+    },
+    "description": "Imported VAYELLE 3D shoe model with model-matched product views.",
+    "editable_components": [
+      "Decal 001",
+      "Decal Pattern",
+      "Fabric 001",
+      "Fabric Pattern",
+      "Leather 001",
+      "Rubber",
+      "Stitches Grey",
+      "Stitches Trio",
+      "Stitches V 002",
+      "Stitches White"
+    ],
+    "customization_mode": "multi-part-3d",
+    "has_3d_model": true,
+    "is_customizable": true,
+    "shoe_type": "customizable",
+    "model_config_id": "imported-sneaker_b33",
+    "model_source": "imported_glb",
+    "category_slug": "sneakers",
+    "product_image_source": "glb_preview",
+    "model_url": "https://res.cloudinary.com/jrhwnxlz/image/upload/v1796318866/vayelle/models/shoes/imported-sneaker_b33_e6d9a6e16283.glb",
+    "cloudinary_model": {
+      "provider": "cloudinary",
+      "resource_type": "image",
+      "format": "glb",
+      "public_id": "vayelle/models/shoes/imported-sneaker_b33_e6d9a6e16283",
+      "asset_id": "e69b77256bff4a10e24b178cdd2fdb76",
+      "secure_url": "https://res.cloudinary.com/jrhwnxlz/image/upload/v1796318866/vayelle/models/shoes/imported-sneaker_b33_e6d9a6e16283.glb",
+      "version": 1796318866,
+      "bytes": 4480768,
+      "sha256": "e6d9a6e16283b6a00d9c3c2f57389e418ce054eb7e35ff10e7feefba0883f3ad",
+      "original_filename": "sneaker_b33.glb",
+      "source_path": "app/static/models/imported/sneaker_b33.glb"
+    },
+    "availability": "In Stock",
+    "created_at": {
+      "$date": "2026-12-03T17:27:48.227Z"
+    },
+    "created_by": "system"
+  }
+]

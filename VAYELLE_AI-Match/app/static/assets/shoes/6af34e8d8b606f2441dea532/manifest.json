@@ -1,0 +1,51 @@
+{
+  "shoe_id": "6af34e8d8b606f2441dea532",
+  "shoe_name": "Urban Runner",
+  "category": "Sneakers",
+  "gender": "Unisex",
+  "base_price": 2500,
+  "image_path": "/static/assets/shoes/6af34e8d8b606f2441dea532/base.jpg",
+  "model_path": "/static/assets/shoes/6af34e8d8b606f2441dea532/model.glb",
+  "editable_components": [
+    "upper",
+    "toe",
+    "heel",
+    "sole",
+    "laces",
+    "stripe"
+  ],
+  "mesh_mapping": {
+    "upper": ["Sides", "Mesh_33"],
+    "toe": ["Front", "Mesh_35"],
+    "heel": ["Back", "Middle_back", "Mesh_28"],
+    "sole": ["Very_bottum", "Cube002", "Cube002_1", "Mesh_31", "Mesh_32", "Mesh_39"],
+    "laces": ["Laces", "Mesh_37", "Rings"],
+    "stripe": ["Stitches", "Mesh_30"]
+  },
+  "material_mapping": {
+    "upper": "Upper",
+    "toe": "SIDEDESIGN",
+    "heel": "BottumBack",
+    "sole": "Middle Sole",
+    "laces": "Upper.002",
+    "stripe": "Back(Brick)"
+  },
+  "supported_materials": [
+    {"id": "leather", "name": "Leather", "roughness": 0.35, "metalness": 0.08, "cost": 0},
+    {"id": "suede", "name": "Suede", "roughness": 0.88, "metalness": 0.0, "cost": 200},
+    {"id": "mesh", "name": "Mesh", "roughness": 0.65, "metalness": 0.0, "cost": 100},
+    {"id": "canvas", "name": "Canvas", "roughness": 0.82, "metalness": 0.0, "cost": 0},
+    {"id": "synthetic", "name": "Synthetic", "roughness": 0.22, "metalness": 0.25, "cost": 150}
+  ],
+  "supported_soles": [
+    {"id": "flat", "name": "Flat Classic", "scale_y": 1.0, "pos_y": -0.30, "cost": 0},
+    {"id": "platform", "name": "Platform", "scale_y": 1.5, "pos_y": -0.36, "cost": 300},
+    {"id": "chunky", "name": "Chunky", "scale_y": 1.9, "pos_y": -0.40, "cost": 400},
+    {"id": "runner", "name": "Runner", "scale_y": 1.25, "pos_y": -0.33, "cost": 250},
+    {"id": "wedge", "name": "Wedge", "scale_y": 1.65, "pos_y": -0.37, "cost": 350}
+  ],
+  "asset_source": "Kyle Wetton / Codrops 3D Product Customizer (Three.js)",
+  "asset_license": "MIT License with Codrops attribution",
+  "attribution": "3D footwear model geometry by Kyle Wetton, adapted for VAYELLE multi-component customization.",
+  "match_type": "customized_model"
+}

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="384" viewBox="0 0 512 384" role="img" aria-label="VAYELLE Court Emblem">
+  <circle cx="256" cy="192" r="137" fill="#f3eee1" stroke="#17211f" stroke-width="16"/>
+  <circle cx="256" cy="192" r="105" fill="none" stroke="#d7a84b" stroke-width="8"/>
+  <path d="M256 104 281 166 344 192 281 218 256 280 231 218 168 192 231 166Z" fill="#b84e31"/>
+  <path d="m256 154 38 38-38 38-38-38Z" fill="#f3eee1" stroke="#17211f" stroke-width="8" stroke-linejoin="round"/>
+  <circle cx="256" cy="192" r="10" fill="#d7a84b"/>
+  <path d="M205 315h102" stroke="#17211f" stroke-width="8" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,342 @@
+{
+  "report_version": "2.1-QA",
+  "phase": "Phase 2 — Final QA Audit Complete",
+  "generated": "2026-11-27",
+  "workspace": "D:/Cse 471 project test/VAYELLE_INTEGRATION_TEST",
+  "project": "VAYELLE Custom Shoe Design Platform",
+  "grading_criteria": {
+    "A": "Meaningful separate geometry with demonstrated independent customization meeting category requirements",
+    "B": "Meaningful primitive/material-region or partial-node customization demonstrated, with documented component limitations",
+    "C": "No meaningful independent customization or invalid/non-shoe asset — REJECT"
+  },
+  "qa_highlights": {
+    "clover_heel_stem_finding": "Visual node-isolation tests (qa_clover_sole_only.png and qa_clover_body_only.png) proved that the stiletto heel stem is MERGED into the 'body' mesh. 'sole' contains only the outsole and tiny bottom heel tip (Y-min=0.0022). Heel stem cannot be customized independently of the upper without modifying the GLB.",
+    "draco_cdp_rendering": "Resolved headless Draco timing issue using Edge CDP (qa_cdp_verify.py) waiting on window.__MODEL_LOADED__. Captured full default, targeted-customization, and rainbow renders for natali_pp_model.glb, ctar0403_shoe.glb, and clover_heel.glb.",
+    "ctar0403_reassessment": "Reassessed objectively for private local evaluation. Demonstrated independent customization of Main_Body, Sole, and Laces while Tag, Flap, Insole, and Main_Shoe_Inside remained unchanged. Awarded Grade A; Nike Air Force Right naming recorded separately as a commercial/public branding concern.",
+    "polypizza_visual_rejection": "Visual inspection of qa_polypizza_default.png revealed polypizza_platform_heel.glb is an industrial scaffolding/platform structure, not a women's high-heel shoe. Corrected to Grade C (REJECTED)."
+  },
+  "candidates": [
+    {
+      "id": "ctar0403_shoe",
+      "category": "sneaker",
+      "filename": "sneaker/ctar0403_shoe.glb",
+      "source_url": "Unknown — downloaded as ctar0403 candidate",
+      "file_size_bytes": 13544676,
+      "license": "Unknown",
+      "license_verified": false,
+      "branding_concern": {
+        "has_concern": true,
+        "detail": "Node named 'Nike Air Force Right' — Nike trademarked silhouette/naming",
+        "impact": "Acceptable for private local technical evaluation; requires legal clearance or replacement before public/commercial release"
+      },
+      "gltf_version": "2.0",
+      "draco_compressed": true,
+      "extensions": ["KHR_draco_mesh_compression", "KHR_materials_specular", "KHR_materials_ior"],
+      "node_count": 4,
+      "mesh_count": 4,
+      "primitive_count": 7,
+      "material_count": 7,
+      "texture_count": 18,
+      "image_count": 18,
+      "node_hierarchy": [
+        {
+          "node": "Nike Air Force Right",
+          "mesh": "Plane.040",
+          "primitives": 4,
+          "children": [
+            {"node": "Laces.005", "mesh": "Plane.041", "primitives": 1},
+            {"node": "Shoe Flap.008", "mesh": "Plane.038", "primitives": 1},
+            {"node": "Shoe Flap.009", "mesh": "Plane.039", "primitives": 1}
+          ]
+        }
+      ],
+      "components": [
+        {"node": "Laces.005", "mesh": "Plane.041", "material": "Laces", "vertices": 31490, "indices": 188928, "role": "Laces (separate node)"},
+        {"node": "Shoe Flap.008", "mesh": "Plane.038", "material": "Tag", "vertices": 159, "indices": 720, "role": "Tongue tag (separate node)"},
+        {"node": "Shoe Flap.009", "mesh": "Plane.039", "material": "Flap", "vertices": 2904, "indices": 16386, "role": "Tongue/flap (separate node)"},
+        {"node": "Nike Air Force Right", "prim": 0, "material": "Sole", "vertices": 5195, "indices": 19683, "role": "Outsole"},
+        {"node": "Nike Air Force Right", "prim": 1, "material": "Insole", "vertices": 1173, "indices": 6600, "role": "Insole"},
+        {"node": "Nike Air Force Right", "prim": 2, "material": "Main_Body", "vertices": 12509, "indices": 31014, "role": "Main upper"},
+        {"node": "Nike Air Force Right", "prim": 3, "material": "Main_Shoe_Inside", "vertices": 1655, "indices": 7293, "role": "Interior lining"}
+      ],
+      "customization_test": {
+        "tested": true,
+        "method": "Three.js material cloning per component + separate node traversal",
+        "test_actions": "Set Main_Body=#cc2222, Sole=#111111, Laces=#2266dd",
+        "verified_unchanged": ["Insole (#cccccc)", "Main_Shoe_Inside (#ffffff)", "Tag (#cccccc)", "Flap (#ffffff)"],
+        "outcome": "PASS — Upper, sole, and laces changed independently while unrelated parts remained unchanged"
+      },
+      "customizable_components": ["Main_Body", "Sole", "Laces", "Flap", "Tag", "Insole", "Main_Shoe_Inside"],
+      "non_customizable_components": [],
+      "visual_quality": "High — realistic low-top sneaker with 18 PBR textures (67,570 B default render; 94,426 B customized render)",
+      "screenshots": {
+        "default": "sneaker/qa_ctar0403_default.png",
+        "customized": "sneaker/qa_ctar0403_customized.png",
+        "rainbow": "sneaker/qa_ctar0403_rainbow.png"
+      },
+      "grade": "A",
+      "grade_justification": "4 separate mesh nodes (Laces.005, Shoe Flap.008, Shoe Flap.009, Nike Air Force Right) and 7 named material regions. Independent customization of upper, sole, and laces verified in headless Edge CDP with unrelated components confirmed unchanged. Best technical sneaker candidate for private local evaluation.",
+      "recommendation": "RECOMMENDED (Private Local Evaluation) — Grade A technical candidate; replace or clear branding before public/commercial launch",
+      "limitations": [
+        "Branding concern (recorded separately): node named 'Nike Air Force Right'",
+        "License unknown",
+        "13.5 MB file size (heavier than natali_pp_model.glb)",
+        "Requires DRACOLoader"
+      ]
+    },
+    {
+      "id": "natali_pp_model",
+      "category": "sneaker",
+      "filename": "sneaker/natali_pp_model.glb",
+      "source_url": "https://github.com/pmndrs/drei/blob/master/public/shoe-draco.glb",
+      "alternate_source": "https://github.com/drcmda/floating-shoe/blob/master/public/shoe-draco.glb",
+      "file_size_bytes": 248280,
+      "license": "Unknown — no LICENSE file in source repos",
+      "license_verified": false,
+      "branding_concern": {
+        "has_concern": false,
+        "detail": "Generic athletic sneaker silhouette, no brand names in nodes/materials"
+      },
+      "gltf_version": "2.0",
+      "draco_compressed": true,
+      "extensions": ["KHR_draco_mesh_compression"],
+      "node_count": 1,
+      "mesh_count": 1,
+      "primitive_count": 8,
+      "material_count": 8,
+      "texture_count": 14,
+      "image_count": 2,
+      "node_hierarchy": [
+        {"node": "Shoe", "mesh": "shoe", "primitives": 8}
+      ],
+      "components": [
+        {"primitive": 0, "material": "laces", "vertices": 1571, "indices": 7227, "has_uv": true, "draco": true, "role": "Laces"},
+        {"primitive": 1, "material": "mesh", "vertices": 5229, "indices": 21165, "has_uv": true, "draco": true, "role": "Main upper mesh"},
+        {"primitive": 2, "material": "caps", "vertices": 1381, "indices": 6210, "has_uv": true, "draco": true, "role": "Toe/eyelet caps"},
+        {"primitive": 3, "material": "inner", "vertices": 2174, "indices": 11025, "has_uv": true, "draco": true, "role": "Inner lining"},
+        {"primitive": 4, "material": "sole", "vertices": 1321, "indices": 6315, "has_uv": true, "draco": true, "role": "Sole/outsole"},
+        {"primitive": 5, "material": "stripes", "vertices": 1571, "indices": 7350, "has_uv": true, "draco": true, "role": "Side stripes"},
+        {"primitive": 6, "material": "band", "vertices": 1711, "indices": 7860, "has_uv": true, "draco": true, "role": "Heel band/collar"},
+        {"primitive": 7, "material": "patch", "vertices": 219, "indices": 948, "has_uv": true, "draco": true, "role": "Heel patch"}
+      ],
+      "customization_test": {
+        "tested": true,
+        "method": "Three.js material cloning per primitive by material.name",
+        "test_actions": "Set mesh=#cc2222, sole=#111111, laces=#2266dd",
+        "verified_unchanged": ["caps (#ffffff)", "inner (#ffffff)", "stripes (#ffffff)", "band (#ffffff)", "patch (#ffffff)"],
+        "outcome": "PASS — Upper (mesh), sole, and laces changed independently while stripes, band, patch, caps, and inner remained white"
+      },
+      "customizable_components": ["laces", "mesh", "caps", "inner", "sole", "stripes", "band", "patch"],
+      "non_customizable_components": [],
+      "visual_quality": "High — realistic white knit athletic sneaker with PBR normal & occlusion maps, compact 248 KB size",
+      "screenshots": {
+        "default": "sneaker/qa_natali_default.png",
+        "customized": "sneaker/qa_natali_customized.png",
+        "rainbow": "sneaker/qa_natali_rainbow.png",
+        "prior_default": "sneaker/natali_default.png"
+      },
+      "grade": "B",
+      "grade_justification": "Single mesh node with 8 distinctly named material primitives. Independent customization of upper, sole, and laces verified in headless Edge CDP with unrelated primitives confirmed unchanged. Cleanest non-branded lightweight sneaker.",
+      "recommendation": "RECOMMENDED (Clean Non-Branded / Lightweight Alternative) — Grade B; best choice if avoiding trademarked silhouettes or large file sizes",
+      "limitations": [
+        "License unknown",
+        "Single mesh node (material-region separation rather than separate geometry nodes)",
+        "Requires DRACOLoader"
+      ]
+    },
+    {
+      "id": "akmahim_main_sneaker",
+      "category": "sneaker",
+      "filename": "sneaker/akmahim_main_sneaker.glb",
+      "source_url": "Unknown — akmahim candidate",
+      "file_size_bytes": 177144,
+      "license": "Unknown",
+      "license_verified": false,
+      "branding_concern": {"has_concern": false},
+      "gltf_version": "2.0",
+      "draco_compressed": false,
+      "extensions": [],
+      "node_count": 1,
+      "mesh_count": 1,
+      "primitive_count": 1,
+      "material_count": 1,
+      "texture_count": 1,
+      "image_count": 1,
+      "node_hierarchy": [
+        {"node": "Cube", "mesh": "Cube", "primitives": 1}
+      ],
+      "components": [
+        {"primitive": 0, "material": "Material", "vertices": 24, "indices": 36, "role": "Cube placeholder"}
+      ],
+      "customization_test": {
+        "tested": false,
+        "outcome": "REJECTED — 24-vertex cube placeholder, not a shoe"
+      },
+      "customizable_components": [],
+      "non_customizable_components": ["Entire mesh"],
+      "visual_quality": "Invalid — cube placeholder geometry",
+      "screenshots": {},
+      "grade": "C",
+      "grade_justification": "Single 24-vertex cube placeholder, not a shoe model.",
+      "recommendation": "REJECTED",
+      "limitations": ["Not a shoe model"]
+    },
+    {
+      "id": "clover_heel",
+      "category": "heel",
+      "filename": "heel/clover_heel.glb",
+      "source_url": "https://github.com/sudhir9297/clover",
+      "file_size_bytes": 256524,
+      "license": "Unknown — no LICENSE file in source repo",
+      "license_verified": false,
+      "branding_concern": {"has_concern": false},
+      "gltf_version": "2.0",
+      "draco_compressed": true,
+      "extensions": ["EXT_texture_webp", "KHR_draco_mesh_compression"],
+      "node_count": 5,
+      "mesh_count": 5,
+      "primitive_count": 5,
+      "material_count": 5,
+      "texture_count": 1,
+      "image_count": 1,
+      "node_hierarchy": [
+        {"node": "sole", "mesh": "sole", "primitives": 1, "role": "Outsole + tiny bottom heel tip (Y-min=0.0022)"},
+        {"node": "inner_base", "mesh": "inner_base", "primitives": 1, "role": "Insole/footbed"},
+        {"node": "inner_side", "mesh": "inner_side", "primitives": 1, "role": "Interior side lining"},
+        {"node": "body", "mesh": "body", "primitives": 1, "role": "Upper + stiletto heel stem (MERGED)"},
+        {"node": "shadow_plane", "mesh": "Plane", "primitives": 1, "role": "Rendering shadow artifact — EXCLUDE"}
+      ],
+      "components": [
+        {"node": "sole", "material": "sole", "vertices": 8079, "indices": 36096, "role": "Outsole + heel tip", "base_color": [0.01,0.01,0.01,1]},
+        {"node": "inner_base", "material": "inner_base", "vertices": 2186, "indices": 12288, "role": "Insole", "base_color": [0.80,0.45,0.33,1]},
+        {"node": "inner_side", "material": "inner_side", "vertices": 8379, "indices": 47400, "role": "Inner lining", "base_color": [0.80,0.80,0.80,1]},
+        {"node": "body", "material": "body", "vertices": 13032, "indices": 74208, "role": "Upper + merged stiletto heel stem", "base_color": [0.58,0.00,0.02,1]}
+      ],
+      "heel_stem_qa_finding": {
+        "heel_stem_independent": false,
+        "heel_stem_location": "Merged into 'body' mesh (verified visually in qa_clover_body_only.png and qa_clover_sole_only.png)",
+        "sole_contents": "Outsole plus only the small bottom heel tip/cap (explaining Y-min=0.0022)",
+        "can_separate_without_editing_glb": false
+      },
+      "customization_test": {
+        "tested": true,
+        "method": "Three.js node visibility & material cloning per node.name",
+        "test_actions": "Set body=#1a3a99, sole=#e0a020, inner_base=#22aa66; also isolated sole-only and body-only views",
+        "verified_unchanged": ["inner_side (#cccccc)"],
+        "outcome": "PARTIAL PASS — body, sole, inner_base, and inner_side are independently customizable, but the stiletto heel stem is merged into body and cannot be edited independently from the upper"
+      },
+      "customizable_components": ["body (upper + heel stem together)", "sole (outsole + heel tip)", "inner_base (insole)", "inner_side (lining)"],
+      "non_customizable_components": ["heel stem independently from upper", "shadow_plane (artifact — hide)"],
+      "visual_quality": "High — realistic pair of glossy red stiletto pumps",
+      "screenshots": {
+        "default": "heel/qa_clover_default.png",
+        "customized": "heel/qa_clover_customized.png",
+        "isolated_sole_only": "heel/qa_clover_sole_only.png",
+        "isolated_body_only": "heel/qa_clover_body_only.png"
+      },
+      "grade": "B",
+      "grade_justification": "Downgraded from A to B after QA geometry/visual isolation testing. Although it has 4 usable separate mesh nodes (body, sole, inner_base, inner_side) with demonstrated independent customization, the stiletto heel stem is merged into 'body' and cannot be customized independently of the upper without editing the GLB.",
+      "recommendation": "RECOMMENDED (Best Available Heel, with Limitation) — Grade B; supports body, sole, insole, and lining customization, but heel stem must be split from 'body' in 3D software if independent heel-stem coloring is required",
+      "limitations": [
+        "Stiletto heel stem is merged into 'body' (cannot customize heel independently of upper without re-modeling)",
+        "Model is a pair of shoes rather than a single shoe",
+        "No ankle strap component",
+        "Color-only materials (no diffuse textures)",
+        "shadow_plane must be hidden",
+        "License unknown"
+      ]
+    },
+    {
+      "id": "polypizza_platform_heel",
+      "category": "heel",
+      "filename": "heel/polypizza_platform_heel.glb",
+      "source_url": "https://poly.pizza (CC-BY 3.0 by Marisha)",
+      "file_size_bytes": 300324,
+      "license": "CC-BY 3.0",
+      "license_verified": true,
+      "branding_concern": {"has_concern": false},
+      "gltf_version": "2.0",
+      "draco_compressed": false,
+      "extensions": [],
+      "node_count": 10,
+      "mesh_count": 10,
+      "primitive_count": 13,
+      "material_count": 2,
+      "texture_count": 0,
+      "image_count": 0,
+      "customization_test": {
+        "tested": true,
+        "outcome": "REJECTED — Visual render (qa_polypizza_default.png) shows an industrial scaffolding/platform structure, NOT a high-heel shoe"
+      },
+      "customizable_components": [],
+      "non_customizable_components": ["Not a shoe"],
+      "visual_quality": "Invalid for VAYELLE — scaffolding/platform object, not footwear",
+      "screenshots": {
+        "default": "heel/qa_polypizza_default.png"
+      },
+      "grade": "C",
+      "grade_justification": "Visual verification proved this asset is an industrial scaffolding/platform structure, not a women's high-heel shoe.",
+      "recommendation": "REJECTED — Not a shoe",
+      "limitations": ["Not footwear"]
+    }
+  ],
+  "previously_rejected": [
+    {
+      "id": "MaterialsVariantsShoe",
+      "filename": "app/static/models/sneaker_realistic/MaterialsVariantsShoe.glb",
+      "reason": "1 mesh, 1 primitive, 3 color-only KHR_materials_variants — no separate components",
+      "grade": "C"
+    },
+    {
+      "id": "black-high-heel-shoe",
+      "filename": "app/static/models/heel_realistic/black-high-heel-shoe.glb",
+      "reason": "1 mesh, 1 primitive, 1 material — single unified mesh",
+      "grade": "C"
+    },
+    {
+      "id": "mint_white_leather_sneaker",
+      "filename": "sneaker/mint_white_leather_sneaker.glb",
+      "reason": "1 mesh, 1 primitive — single unified mesh",
+      "grade": "C"
+    }
+  ],
+  "final_recommendations": {
+    "sneaker": {
+      "primary_technical": "ctar0403_shoe.glb",
+      "primary_technical_grade": "A",
+      "primary_clean_alternative": "natali_pp_model.glb",
+      "primary_clean_alternative_grade": "B",
+      "summary": "ctar0403_shoe.glb is Grade A technically (4 separate nodes, 7 materials, 18 PBR textures, verified independent upper/sole/lace customization) and is recommended for private local evaluation. natali_pp_model.glb is Grade B (8 named material primitives, 248 KB, no brand names) and is the cleanest lightweight non-branded alternative."
+    },
+    "heel": {
+      "primary": "clover_heel.glb",
+      "primary_grade": "B",
+      "summary": "clover_heel.glb is the only valid women's high-heel candidate (polypizza_platform_heel.glb was rejected after visual inspection showed a scaffolding platform). clover_heel.glb supports independent customization of body, sole, inner_base, and inner_side, but is graded B because the stiletto heel stem is merged into 'body' and cannot be customized independently from the upper without editing the GLB."
+    }
+  },
+  "files_verified": {
+    "sneaker/natali_pp_model.glb": 248280,
+    "sneaker/ctar0403_shoe.glb": 13544676,
+    "sneaker/akmahim_main_sneaker.glb": 177144,
+    "sneaker/mint_white_leather_sneaker.glb": 1641524,
+    "heel/clover_heel.glb": 256524,
+    "heel/polypizza_platform_heel.glb": 300324,
+    "sneaker/qa_natali_default.png": 65069,
+    "sneaker/qa_natali_customized.png": 103582,
+    "sneaker/qa_natali_rainbow.png": 101644,
+    "sneaker/qa_ctar0403_default.png": 67570,
+    "sneaker/qa_ctar0403_customized.png": 94426,
+    "sneaker/qa_ctar0403_rainbow.png": 96722,
+    "heel/qa_clover_default.png": 57950,
+    "heel/qa_clover_customized.png": 57641,
+    "heel/qa_clover_sole_only.png": 33233,
+    "heel/qa_clover_body_only.png": 57677,
+    "heel/qa_polypizza_default.png": 49728,
+    "qa_cdp_verify.py": "written",
+    "qa_cdp_results.json": "written",
+    "qa_clover_geometry.py": "written",
+    "qa_ctar0403_detail.py": "written",
+    "verify_components.html": "updated",
+    "deep_inspect_glb.py": "written"
+  }
+}

@@ -1,0 +1,296 @@
+/* VAYELLE — Gemini AI-Powered On-Foot Preview Modal */
+
+.vy-ai-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 1250;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(15, 16, 20, 0.76);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.vy-ai-modal.is-open {
+  display: flex;
+}
+
+.vy-ai-dialog {
+  width: 100%;
+  max-width: 1080px;
+  max-height: 92vh;
+  overflow-y: auto;
+  background: #ffffff;
+  color: #151517;
+  border-radius: 20px;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  box-shadow: 0 28px 80px rgba(0, 0, 0, 0.34);
+  display: flex;
+  flex-direction: column;
+}
+
+.vy-ai-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px 24px;
+  border-bottom: 1px solid #eceae3;
+  flex-wrap: wrap;
+}
+
+.vy-ai-kicker {
+  display: block;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent, #c75a3a);
+  margin-bottom: 2px;
+}
+
+.vy-ai-title-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.vy-ai-title-row h2 {
+  margin: 0;
+  font-size: 1.3rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.vy-ai-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 11px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  background: #f4f2ec;
+  color: #3a3732;
+  border: 1px solid #e4e0d6;
+}
+
+.vy-ai-pill.is-dark {
+  background: #17181c;
+  color: #ffffff;
+  border-color: #17181c;
+}
+
+.vy-ai-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 290px;
+  gap: 24px;
+  padding: 22px 24px 26px;
+  align-items: start;
+}
+
+.vy-ai-stage-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 16px;
+  overflow: hidden;
+  background: #f3f1ec;
+  border: 1px solid #e4e0d6;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.vy-ai-result-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.vy-ai-loading {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 24px;
+  text-align: center;
+  background: rgba(248, 247, 243, 0.94);
+  color: #1f1e1c;
+  z-index: 3;
+}
+
+.vy-ai-loading[hidden] {
+  display: none;
+}
+
+.vy-ai-spinner {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 3px solid rgba(0, 0, 0, 0.12);
+  border-top-color: var(--accent, #c75a3a);
+  animation: vyAiSpin 0.85s linear infinite;
+}
+
+@keyframes vyAiSpin {
+  to { transform: rotate(360deg); }
+}
+
+.vy-ai-error-state {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 28px;
+  text-align: center;
+  background: #faf8f4;
+  color: #272522;
+  z-index: 4;
+}
+
+.vy-ai-error-state[hidden] {
+  display: none;
+}
+
+.vy-ai-error-title {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #17181c;
+}
+
+.vy-ai-error-msg {
+  max-width: 460px;
+  font-size: 0.84rem;
+  line-height: 1.5;
+  color: #5b574f;
+}
+
+.vy-ai-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 12px;
+  flex-wrap: wrap;
+}
+
+.vy-ai-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.vy-ai-label {
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #5e5950;
+  margin-bottom: 8px;
+}
+
+.vy-ai-gender-switch {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  padding: 4px;
+  border-radius: 12px;
+  background: #f3f1eb;
+  border: 1px solid #e5e1d7;
+}
+
+.vy-ai-gender-btn {
+  padding: 8px 10px;
+  border: none;
+  border-radius: 9px;
+  background: transparent;
+  color: #57534e;
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.vy-ai-gender-btn.is-active {
+  background: #17181c;
+  color: #ffffff;
+}
+
+.vy-ai-variations {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.vy-ai-var-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1.5px solid #e6e2d9;
+  background: #ffffff;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s;
+}
+
+.vy-ai-var-btn:hover {
+  border-color: #c2bcb0;
+}
+
+.vy-ai-var-btn.is-selected {
+  border-color: #17181c;
+  background: #faf9f6;
+}
+
+.vy-ai-var-title {
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: #141414;
+}
+
+.vy-ai-var-sub {
+  font-size: 0.72rem;
+  color: #6b675f;
+}
+
+.vy-ai-ref-card {
+  padding: 10px;
+  border-radius: 12px;
+  background: #f8f6f1;
+  border: 1px solid #e6e2d9;
+}
+
+.vy-ai-ref-img {
+  width: 100%;
+  height: 110px;
+  object-fit: contain;
+  border-radius: 8px;
+  background: #ffffff;
+  display: block;
+}
+
+.vy-ai-note {
+  font-size: 0.74rem;
+  line-height: 1.45;
+  color: #666159;
+  margin-top: 6px;
+}
+
+@media (max-width: 880px) {
+  .vy-ai-body {
+    grid-template-columns: 1fr;
+    padding: 16px;
+  }
+}

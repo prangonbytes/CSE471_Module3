@@ -1,0 +1,2468 @@
+{% extends "base.html" %}
+{% block title %}3D Viewer — VAYELLE{% endblock %}
+
+{% block extra_head %}
+<!-- Scoped Full 3D Studio Stylesheet -->
+<link rel="stylesheet" href="{{ url_for('static', filename='css/full_3d_studio.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/on_foot_preview.css') }}">
+<!-- Three.js r128 + loaders -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" crossorigin="anonymous"></script>
+<script src="{{ url_for('static', filename='js/OrbitControls.js') }}"></script>
+<script src="{{ url_for('static', filename='js/GLTFLoader.js') }}"></script>
+<script src="{{ url_for('static', filename='js/DRACOLoader.js') }}"></script>
+<script src="{{ url_for('static', filename='js/meshopt_decoder.js') }}"></script>
+<script src="{{ url_for('static', filename='js/vayelle_gltf_loader.js') }}"></script>
+<!-- VAYELLE config + state + modular Full 3D Studio controllers -->
+<script src="{{ url_for('static', filename='js/shoe_configs.js') }}"></script>
+<script src="{{ url_for('static', filename='js/vayelle_customizer_state.js') }}"></script>
+<script src="{{ url_for('static', filename='js/vayelle_3d_viewer.js') }}"></script>
+<script src="{{ url_for('static', filename='js/vayelle_assembly.js') }}"></script>
+<script src="{{ url_for('static', filename='js/vayelle_deco_sync.js') }}"></script>
+<script src="{{ url_for('static', filename='js/vayelle_3d_decos.js') }}?v=20261210c"></script>
+<script src="{{ url_for('static', filename='js/vayelle_3d_environments.js') }}"></script>
+<script src="{{ url_for('static', filename='js/vayelle_3d_materials.js') }}"></script>
+<script src="{{ url_for('static', filename='js/vayelle_3d_soles.js') }}"></script>
+<script src="{{ url_for('static', filename='js/vayelle_3d_history.js') }}"></script>
+<script src="{{ url_for('static', filename='js/vayelle_peel_paint.js') }}"></script>
+<script src="{{ url_for('static', filename='js/vayelle_on_foot.js') }}"></script>
+{% endblock %}
+
+{% block content %}
+<div class="vy-studio3d-shell">
+  <!-- Top Studio Navigation Bar -->
+  <header class="vy-studio3d-topbar">
+    <div class="vy-studio3d-brandblock">
+      <div>
+        <span class="vy-studio3d-kicker">VAYELLE Atelier 3D</span>
+        <h2>
+          3D Shoe Viewer
+          <span class="vy-studio3d-subtitle-badge" id="topbar-shoe-name">
+            {{ ai_concept.title if ai_concept and ai_concept.title else ((shoe.shoe_name or shoe.name) if shoe else 'VAYELLE Runner') }}
+          </span>
+        </h2>
+      </div>
+    </div>
+
+    <nav class="vy-mode-switcher" aria-label="Studio Mode Switcher">
+      <a id="mode2dStudioBtn" href="{{ url_for('main.studio') }}" class="vy-mode-pill">2D Studio</a>
+      <a id="modeNormal3dBtn" href="{{ url_for('main.studio') }}#live3d" class="vy-mode-pill">3D Studio</a>
+      <span class="vy-mode-pill is-active" aria-current="page">Full 3D Studio</span>
+    </nav>
+
+    <div class="vy-studio3d-actions">
+      <button type="button" id="undoBtn" class="vy-icon-btn" onclick="performUndo()" disabled title="Undo (Ctrl+Z)">&#8630; Undo</button>
+      <button type="button" id="redoBtn" class="vy-icon-btn" onclick="performRedo()" disabled title="Redo (Ctrl+Y)">&#8631; Redo</button>
+      <span class="vy-addon-price-pill" id="addonCostPill" title="MongoDB material and sole additional cost">
+        Add-ons: <strong id="addonCostValue">+&#2547;0</strong>
+      </span>
+      <span id="viewerSaveStatus" class="viewer-save-status" role="status" aria-live="polite" style="display:none;"></span>
+      {% if user %}
+      <button type="button" id="viewerSaveDesignBtn" class="btn btn-dark btn-sm" onclick="saveViewerDesign()">Save Design</button>
+      {% else %}
+      <button type="button" id="viewerSaveDesignBtn" class="btn btn-outline btn-sm" onclick="saveViewerDesign()" title="Sign in to save your 3D design">Save Design</button>
+      {% endif %}
+      <button type="button" id="viewerOnFootBtn" class="btn btn-outline btn-sm" onclick="openViewerOnFootPreview()">👟 Preview on Foot</button>
+      <a id="backToStudioBtn" href="{{ url_for('main.studio') }}" class="btn btn-outline btn-sm">Back to Studio</a>
+      <a id="viewerColorStudioBtn" href="{{ url_for('colors.color_studio') }}" class="btn btn-outline btn-sm">Color Studio</a>
+    </div>
+  </header>
+
+  <!-- Main Workspace: Left Rail + Left Drawer + Central 3D Stage + Right Soles Drawer -->
+  <div id="viewer-wrap" class="vy-studio3d-workspace">
+    <!-- Left Vertical Navigation Rail -->
+    <aside class="vy-left-rail" aria-label="Customization Categories">
+      <button type="button" class="vy-rail-btn active" data-tab="materials" onclick="switchStudioTab('materials')">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16"/></svg>
+        <span>Materials</span>
+      </button>
+      <button type="button" class="vy-rail-btn" data-tab="colors" onclick="switchStudioTab('colors')">
+        <svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18h1.5a2.5 2.5 0 0 0 0-5H12a2 2 0 0 1 0-4h4.5A4.5 4.5 0 0 0 12 3z"/></svg>
+        <span>Colors</span>
+      </button>
+      <button type="button" class="vy-rail-btn" data-tab="textures" onclick="switchStudioTab('textures')">
+        <svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 12h16M12 4v16"/></svg>
+        <span>Textures</span>
+      </button>
+      <button type="button" class="vy-rail-btn" data-tab="decos" onclick="switchStudioTab('decos')">
+        <svg viewBox="0 0 24 24"><path d="M12 3l2.6 5.4L20.5 9.2l-4.2 4.1 1 5.9L12 16.4 6.7 19.2l1-5.9-4.2-4.1 5.9-.8z"/></svg>
+        <span>3D Decos</span>
+      </button>
+      <button type="button" class="vy-rail-btn" data-tab="assembly" onclick="switchStudioTab('assembly')">
+        <svg viewBox="0 0 24 24"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg>
+        <span>Assembly</span>
+      </button>
+      <button type="button" class="vy-rail-btn" data-tab="environment" onclick="switchStudioTab('environment')">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3"/></svg>
+        <span>Studio</span>
+      </button>
+      <button type="button" class="vy-rail-btn" id="viewerPeelPaintRailBtn" data-tab="peel_paint" onclick="switchStudioTab('peel_paint')" {% if not peel_off_workspace %}style="display:none;"{% endif %}>
+        <svg viewBox="0 0 24 24"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/><path d="M8 10.5c2-1.5 6-1.5 8 0M8 14.5c2 1.5 6 1.5 8 0"/></svg>
+        <span>Peel-off</span>
+      </button>
+      <div class="vy-rail-spacer"></div>
+      <button type="button" class="vy-rail-btn" onclick="toggleRightSolesDrawer()" title="Toggle 3D Soles Drawer">
+        <svg viewBox="0 0 24 24"><path d="M3 16c4 0 6-2 10-2s5 2 8 2v3H3v-3z"/></svg>
+        <span>Soles</span>
+      </button>
+    </aside>
+
+    <!-- Left Contextual Options Drawer -->
+    <aside id="comp-panel" class="vy-left-drawer" aria-label="Customization Options">
+      <div class="vy-drawer-head">
+        <h3 id="left-drawer-title">Materials &amp; Parts</h3>
+        <button type="button" class="vy-drawer-collapse-btn" onclick="toggleLeftDrawer()">Hide</button>
+      </div>
+
+      <!-- TAB 1: Materials + Modular Shoe Parts -->
+      <div id="tab-materials" class="vy-drawer-body active">
+        <div class="vy-target-strip">
+          <span>Target: <strong id="mat-target-label">Upper &amp; Body</strong></span>
+          <button type="button" class="mini-icon-btn" id="mat-clear-part-btn" onclick="selectActivePart(null)" style="display:none;">All Parts</button>
+        </div>
+        {% if options_status and options_status.materials_error %}
+        <div class="vy-sole-compat-note is-incompatible">{{ options_status.materials_error }}</div>
+        {% endif %}
+        <div>
+          <h4 class="vy-sec-title">Surface Materials</h4>
+          <div id="mat-catalog-grid" class="vy-mat-grid"></div>
+        </div>
+        <div>
+          <h4 class="vy-sec-title">Shoe Parts</h4>
+          <div id="parts-quick-grid" class="vy-parts-pill-grid">
+            <div style="font-size:.73rem;color:#64748B;grid-column:1/-1;">Indexing shoe geometry...</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 2: Component Colors -->
+      <div id="tab-colors" class="vy-drawer-body">
+        {% if ai_concept %}
+        <div id="viewerAiConceptCard" style="border:1px solid #E5E7EB;background:#FAFAF8;border-radius:10px;padding:10px;margin-bottom:12px;">
+          <div style="font-size:.66rem;font-weight:800;text-transform:uppercase;letter-spacing:.07em;color:#747966;margin-bottom:6px;">✨ Selected AI Concept</div>
+          <div style="display:flex;gap:9px;align-items:center;">
+            <img src="{{ ai_concept.image_url }}" alt="{{ ai_concept.title }}" style="width:52px;height:52px;border-radius:8px;object-fit:cover;background:#fff;border:1px solid #E5E7EB;flex-shrink:0;">
+            <div style="min-width:0;">
+              <div style="font-size:.76rem;font-weight:800;color:#0F172A;line-height:1.25;">{{ ai_concept.title }}</div>
+              <div style="display:flex;gap:5px;margin-top:5px;">
+                <span style="width:12px;height:12px;border-radius:50%;background:{{ ai_concept.primary_color }};border:1px solid rgba(15,23,42,.2);" title="{{ ai_concept.primary_color }}"></span>
+                <span style="width:12px;height:12px;border-radius:50%;background:{{ ai_concept.secondary_color }};border:1px solid rgba(15,23,42,.2);" title="{{ ai_concept.secondary_color }}"></span>
+                <span style="width:12px;height:12px;border-radius:50%;background:{{ ai_concept.accent_color }};border:1px solid rgba(15,23,42,.2);" title="{{ ai_concept.accent_color }}"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+        {% endif %}
+        <div>
+          <h4 class="vy-sec-title">Component Colors</h4>
+          <div id="comp-controls">
+            <div style="color:#64748B;font-size:0.78rem;">Loading components...</div>
+          </div>
+        </div>
+        <div>
+          <button type="button" class="btn btn-outline btn-sm" id="comp-reset-btn" onclick="resetColors()">Reset Colors</button>
+        </div>
+        <div id="comp-panel-note" style="font-size:0.7rem;color:#64748B;line-height:1.4;display:none;"></div>
+      </div>
+
+      <!-- TAB 3: Textures & Surface Finishes -->
+      <div id="tab-textures" class="vy-drawer-body">
+        <div class="vy-target-strip">
+          <span>Finish for: <strong id="tex-target-label">Select a part or apply globally</strong></span>
+        </div>
+        <div>
+          <h4 class="vy-sec-title">Tactile Finishes &amp; Grains</h4>
+          <div id="tex-catalog-grid" class="vy-tex-grid"></div>
+        </div>
+      </div>
+
+      <!-- TAB 4: 3D Physical Decorations -->
+      <div id="tab-decos" class="vy-drawer-body">
+        <div>
+          <h4 class="vy-sec-title">Placement Method</h4>
+          <div class="mode-toggle-group">
+            <button type="button" class="mode-toggle-btn active" id="deco-mode-click" onclick="setDecoPlacementMode('click')">Click on Shoe</button>
+            <button type="button" class="mode-toggle-btn" id="deco-mode-zone" onclick="setDecoPlacementMode('zone')">Quick Zone</button>
+          </div>
+          <div id="deco-zone-wrap" style="display:none;margin-top:8px;">
+            <div class="zone-select-row" id="deco-zone-chips"></div>
+          </div>
+        </div>
+        <div>
+          <h4 class="vy-sec-title">Craft Library</h4>
+          <div class="deco-compat-bar">
+            <span id="deco-compat-badge" class="deco-compat-badge">Curated for: Shoe</span>
+            <label class="deco-show-all-toggle">
+              <input type="checkbox" id="deco-show-all-toggle" onchange="toggleShowAllDecos(this.checked)">
+              <span>Show all styles</span>
+            </label>
+          </div>
+          <div class="cat-chips" id="deco-cat-chips" style="margin-bottom:8px;">
+            <button type="button" class="cat-chip active" data-cat="all" onclick="filterDecoCategory('all', this)">All</button>
+          </div>
+          <div id="deco-status-line" style="font-size:.7rem;color:#64748B;margin-bottom:6px;min-height:14px;"></div>
+          <div id="deco-catalog-grid" class="deco-grid">
+            <div style="font-size:.74rem;color:#64748B;grid-column:1/-1;">Loading 3D craft library...</div>
+          </div>
+        </div>
+        <div id="deco-inspector" class="inspector-card" style="display:none;">
+          <div class="inspector-title">
+            <span id="deco-sel-name">3D Decoration</span>
+            <span id="deco-sel-zone" class="inspector-badge">Placed</span>
+          </div>
+          <div style="display:flex;gap:5px;flex-wrap:wrap;">
+            <button type="button" class="mini-icon-btn" id="deco-reposition-btn" onclick="toggleDecoReposition()">Move on Shoe</button>
+            <button type="button" class="mini-icon-btn" id="deco-vis-btn" onclick="toggleSelectedDecoVis()">Hide</button>
+            <button type="button" class="mini-icon-btn" style="color:#B42318;border-color:#FCA5A5;" onclick="deleteSelectedDeco()">Delete</button>
+          </div>
+          <div>
+            <div style="font-size:.66rem;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:#64748B;margin-bottom:4px;">Surface Nudge</div>
+            <div class="nudge-pad">
+              <button type="button" class="mini-icon-btn" onclick="nudgeSelectedDeco(-1, 0)">&larr;</button>
+              <button type="button" class="mini-icon-btn" onclick="nudgeSelectedDeco(0, 1)">&uarr;</button>
+              <button type="button" class="mini-icon-btn" onclick="nudgeSelectedDeco(0, -1)">&darr;</button>
+              <button type="button" class="mini-icon-btn" onclick="nudgeSelectedDeco(1, 0)">&rarr;</button>
+            </div>
+          </div>
+          <label style="font-size:.72rem;font-weight:700;color:#334155;">
+            Scale (<span id="deco-scale-val">1.00x</span>)
+            <input type="range" id="deco-scale-slider" min="0.4" max="2.4" step="0.05" value="1" oninput="onDecoScaleInput(this.value)">
+          </label>
+          <label style="font-size:.72rem;font-weight:700;color:#334155;">
+            Rotate (<span id="deco-rot-val">0 deg</span>)
+            <input type="range" id="deco-rot-slider" min="-180" max="180" step="5" value="0" oninput="onDecoRotateInput(this.value)">
+          </label>
+          <div>
+            <div style="font-size:.66rem;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:#64748B;margin-bottom:5px;">Finish / Tint</div>
+            <div class="finish-grid" id="deco-finish-grid"></div>
+          </div>
+        </div>
+        <div>
+          <h4 class="vy-sec-title">Applied 3D Embellishments</h4>
+          <div id="deco-applied-list" style="display:flex;flex-direction:column;gap:5px;">
+            <div style="font-size:.73rem;color:#64748B;">No physical 3D embellishments placed yet.</div>
+          </div>
+          <div id="studio-legacy-deco-note" style="font-size:.69rem;color:#64748B;margin-top:6px;display:none;"></div>
+        </div>
+      </div>
+
+      <!-- TAB 5: Assembly Mode -->
+      <div id="tab-assembly" class="vy-drawer-body">
+        <div class="asm-hero-row">
+          <button type="button" id="asm-explode-btn" class="asm-explode-btn" onclick="toggleAssemblyExplode()">Explode Shoe</button>
+          <div class="asm-slider-box">
+            <div class="asm-slider-head">
+              <span>Explode Amount</span>
+              <span id="asm-explode-pct">0%</span>
+            </div>
+            <input type="range" id="asm-explode-slider" min="0" max="100" value="0" oninput="onExplodeSliderInput(this.value)">
+          </div>
+          <div class="asm-quick-row">
+            <button type="button" class="mini-icon-btn" style="padding:6px 8px;" onclick="assemblyShowAll()">Show All</button>
+            <button type="button" class="mini-icon-btn" style="padding:6px 8px;" onclick="assemblyResetAll()">Assemble / Reset</button>
+          </div>
+        </div>
+        <div>
+          <h4 class="vy-sec-title">Shoe Components</h4>
+          <div id="asm-parts-list" class="asm-parts-list">
+            <div style="color:#64748B;font-size:.75rem;">Waiting for 3D parts...</div>
+          </div>
+        </div>
+        <div id="asm-inspector" class="inspector-card" style="display:none;">
+          <div class="inspector-title">
+            <span id="asm-sel-name">Part</span>
+            <span id="asm-sel-badge" class="inspector-badge">Selected</span>
+          </div>
+          <div style="display:flex;gap:5px;flex-wrap:wrap;">
+            <button type="button" class="mini-icon-btn" id="asm-sel-vis-btn" onclick="assemblyToggleSelectedVis()">Hide</button>
+            <button type="button" class="mini-icon-btn" id="asm-sel-iso-btn" onclick="assemblyIsolateSelected()">Isolate</button>
+            <button type="button" class="mini-icon-btn" onclick="assemblyResetSelected()">Reset Part</button>
+          </div>
+          <div>
+            <div style="font-size:.68rem;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:#64748B;margin-bottom:4px;">Safe Move Offset</div>
+            <div class="axis-grid">
+              <label class="axis-row"><span>X</span><input type="range" id="asm-off-x" min="-0.6" max="0.6" step="0.02" value="0" oninput="assemblyMoveSelected('x', this.value)"><span id="asm-off-x-val">0.00</span></label>
+              <label class="axis-row"><span>Y</span><input type="range" id="asm-off-y" min="-0.6" max="0.6" step="0.02" value="0" oninput="assemblyMoveSelected('y', this.value)"><span id="asm-off-y-val">0.00</span></label>
+              <label class="axis-row"><span>Z</span><input type="range" id="asm-off-z" min="-0.6" max="0.6" step="0.02" value="0" oninput="assemblyMoveSelected('z', this.value)"><span id="asm-off-z-val">0.00</span></label>
+            </div>
+          </div>
+          <div>
+            <div style="font-size:.68rem;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:#64748B;margin-bottom:4px;">Safe Rotate (deg)</div>
+            <div class="axis-grid">
+              <label class="axis-row"><span>X</span><input type="range" id="asm-rot-x" min="-180" max="180" step="5" value="0" oninput="assemblyRotateSelected('x', this.value)"><span id="asm-rot-x-val">0&deg;</span></label>
+              <label class="axis-row"><span>Y</span><input type="range" id="asm-rot-y" min="-180" max="180" step="5" value="0" oninput="assemblyRotateSelected('y', this.value)"><span id="asm-rot-y-val">0&deg;</span></label>
+              <label class="axis-row"><span>Z</span><input type="range" id="asm-rot-z" min="-180" max="180" step="5" value="0" oninput="assemblyRotateSelected('z', this.value)"><span id="asm-rot-z-val">0&deg;</span></label>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 6: Studio Environments -->
+      <div id="tab-environment" class="vy-drawer-body">
+        <div>
+          <h4 class="vy-sec-title">Photography Stage Presets</h4>
+          <div id="env-drawer-list" class="vy-tex-grid"></div>
+        </div>
+      </div>
+
+      <!-- TAB 7: Dedicated PEEL-OFF & PAINT ART STUDIO -->
+      <div id="tab-peel_paint" class="vy-drawer-body">
+        <div>
+          <div class="vy-pp-kicker">Dedicated Panel Studio</div>
+          <h4 class="vy-sec-title" style="color:#0F172A;font-size:.82rem;margin-top:2px;">PEEL-OFF &amp; PAINT ART STUDIO</h4>
+          <p style="font-size:.71rem;color:#64748B;line-height:1.4;margin:0;">Apply curved physical Peel-off skins or direct UV Paint Art on 4 compatible sneakers.</p>
+        </div>
+
+        <div>
+          <h4 class="vy-sec-title">Compatible Sneakers (4 Models)</h4>
+          <div id="viewerPeelPaintShoeGrid" class="vy-pp-sneaker-grid"></div>
+        </div>
+
+        <div id="viewerPeelPaintUnsupported" class="vy-pp-unsupported" style="display:none;">
+          <strong>Compatibility Notice:</strong> Peel-off &amp; Paint Art Studio is enabled only for the 4 panel-prepared sneakers above. Choose one of those 4 sneakers to apply panel skins or Paint Art.
+        </div>
+
+        <div id="viewerPeelPaintSupported" style="display:none;flex-direction:column;gap:12px;">
+          <div class="vy-pp-mode-tabs">
+            <button type="button" class="vy-pp-mode-btn active" id="viewerPeelModeBtn" onclick="setViewerPeelPaintMode('peel_off')">A. Peel-off Material</button>
+            <button type="button" class="vy-pp-mode-btn" id="viewerPaintModeBtn" onclick="setViewerPeelPaintMode('paint_art')">B. Paint Art</button>
+          </div>
+          <div id="viewerPeelPaintModeNote" class="vy-pp-mode-note"></div>
+
+          <div>
+            <h4 class="vy-sec-title">1. Click Panel (or click on 3D shoe)</h4>
+            <div id="viewerPeelPaintPanels" class="vy-pp-panel-chips"></div>
+          </div>
+
+          <div>
+            <h4 class="vy-sec-title">2. Choose Design</h4>
+            <div id="viewerPeelPaintDesignGrid" class="vy-pp-design-grid"></div>
+          </div>
+
+          <div class="vy-pp-actions">
+            <button type="button" class="mini-icon-btn" style="color:#B42318;border-color:#FCA5A5;" onclick="removeViewerPeelPaintSelectedPanel()">Remove Panel</button>
+            <button type="button" class="mini-icon-btn" onclick="clearAllViewerPeelPaint()">Clear All</button>
+            <button type="button" class="mini-icon-btn is-active" onclick="openViewerPeelPaintCompare()">Compare Before / After</button>
+          </div>
+
+          <div>
+            <h4 class="vy-sec-title">Applied Layers</h4>
+            <div id="viewerPeelPaintAppliedList" style="display:flex;flex-direction:column;gap:4px;">
+              <span style="font-size:.7rem;color:#64748B;">No Peel-off or Paint Art applied yet.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Central Hero 3D Preview Stage -->
+    <main id="viewer-container" class="vy-center-stage">
+      <canvas id="three-canvas"></canvas>
+
+      <div id="loading-overlay">
+        <div class="spinner"></div>
+        <div class="load-label" id="load-label-text">Loading 3D studio model...</div>
+      </div>
+
+      <div id="error-overlay">
+        <div style="font-size:1.5rem;">!</div>
+        <div id="error-msg">Failed to load model.</div>
+        <div style="font-size:0.75rem;color:#64748B;margin-top:4px;">Check console for details.</div>
+      </div>
+
+      <div id="viewer-place-banner">
+        <span id="viewer-place-banner-text">Click on the 3D shoe to place decoration</span>
+        <button type="button" onclick="cancelDecoPlaceMode()">Cancel</button>
+      </div>
+
+      <div class="vy-stage-top-left">
+        <div class="vy-stage-card-hint">
+          <small id="stage-hud-kicker">Interactive 3D Stage</small>
+          <strong id="stage-hud-status">Click any shoe part to customize · Drag soles from right</strong>
+        </div>
+      </div>
+
+      <div class="vy-stage-top-right">
+        <div id="model-badge">3D Studio Preview</div>
+        <div class="vy-quick-stage-btns">
+          <button type="button" class="btn-viewer" id="btn-compare-before-after" onclick="openViewerPeelPaintCompare()" title="Side-by-side Original vs Customized comparison" {% if not peel_off_workspace %}style="display:none;"{% endif %}>Before / After</button>
+          <button type="button" class="btn-viewer" id="btn-autorotate" onclick="toggleAutoRotate()">Auto Rotate</button>
+          <button type="button" class="btn-viewer" id="btn-wireframe" onclick="toggleWireframe()">Wireframe</button>
+          <button type="button" class="btn-viewer" id="btn-expand-stage" onclick="toggleDrawersFocus()">Focus View</button>
+        </div>
+      </div>
+
+      <!-- Floating Magnetic Sole Alignment & Merge Pill -->
+      <div id="sole-merge-pill" class="vy-sole-merge-pill" role="region" aria-label="Sole Attachment Confirmation">
+        <small id="sole-merge-kicker">Magnetic Snap Alignment</small>
+        <strong id="sole-merge-title">Drop Here to Merge Sole</strong>
+        <span id="sole-merge-sub" style="font-size:.69rem;color:#64748B;">Aligned flush to shoe seam.</span>
+        <div class="vy-sole-merge-actions">
+          <button type="button" class="btn btn-dark btn-sm" style="flex:1;" onclick="confirmSoleAttachment()">Confirm Sole</button>
+          <button type="button" class="btn btn-outline btn-sm" onclick="cancelSolePreview()">Cancel</button>
+        </div>
+      </div>
+
+      <!-- Floating Bottom Camera & Interaction Dock -->
+      <div class="vy-camera-dock" aria-label="Camera and Navigation Controls">
+        <button type="button" class="cam-preset-btn active" id="nav-mode-rotate" onclick="setNavigationMode('rotate')">Rotate</button>
+        <button type="button" class="cam-preset-btn" id="nav-mode-pan" onclick="setNavigationMode('pan')">Pan</button>
+        <button type="button" class="cam-preset-btn" onclick="zoomCamera(0.84)" title="Zoom In">Zoom +</button>
+        <button type="button" class="cam-preset-btn" onclick="zoomCamera(1.18)" title="Zoom Out">Zoom -</button>
+        <button type="button" class="cam-preset-btn" onclick="resetCamera()">Reset</button>
+        <span class="vy-cam-sep" aria-hidden="true"></span>
+        <button type="button" class="cam-preset-btn active" onclick="setCameraPreset('hero', this)">3/4 Hero</button>
+        <button type="button" class="cam-preset-btn" onclick="setCameraPreset('side', this)">Side</button>
+        <button type="button" class="cam-preset-btn" onclick="setCameraPreset('toe', this)">Toe</button>
+        <button type="button" class="cam-preset-btn" onclick="setCameraPreset('heel', this)">Heel</button>
+        <button type="button" class="cam-preset-btn" onclick="setCameraPreset('top', this)">Top</button>
+      </div>
+    </main>
+
+    <!-- Right Drawer: 3D Soles Collection -->
+    <aside id="right-soles-drawer" class="vy-right-soles-drawer" aria-label="3D Soles Collection">
+      <div class="vy-drawer-head">
+        <h3>3D Soles Collection</h3>
+        <button type="button" class="vy-drawer-collapse-btn" onclick="toggleRightSolesDrawer()">Hide</button>
+      </div>
+      <div class="vy-soles-scroll">
+        {% if options_status and options_status.soles_error %}
+        <div class="vy-sole-compat-note is-incompatible">{{ options_status.soles_error }}</div>
+        {% endif %}
+        <div id="sole-compat-note" class="vy-sole-compat-note">Checking shoe sole compatibility...</div>
+        <button type="button" id="sole-detach-btn" class="btn btn-outline btn-sm" style="display:none;width:100%;" onclick="detachAttachedSole()">Detach &amp; Restore Original Sole</button>
+        <div id="sole-catalog-grid" style="display:flex;flex-direction:column;gap:8px;">
+          <div style="font-size:.73rem;color:#64748B;">Loading 3D soles...</div>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Bottom Dock: Design Summary + Shoe Gallery + Environments -->
+  <section class="vy-bottom-dock" aria-label="Shoe Gallery and Studio Environments">
+    <div class="vy-dock-card">
+      <span class="vy-dock-kicker">Your Design</span>
+      <div class="vy-design-summary-name" id="dock-design-name">
+        {{ (shoe.shoe_name or shoe.name) if shoe else 'VAYELLE Runner' }}
+      </div>
+      <div class="vy-design-summary-meta" id="dock-design-meta">
+        Mesh · Flat Classic · Draft
+      </div>
+    </div>
+
+    <div class="vy-dock-card" style="padding:8px 12px;">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:4px;">
+        <span class="vy-dock-kicker">3D Shoe Models</span>
+        <span style="font-size:.65rem;color:#64748B;">Select silhouette</span>
+      </div>
+      <div class="vy-shoe-gallery-strip" id="bottom-shoe-gallery">
+        {% for item in catalog_shoes or [] %}
+        {% set item_id = (item._id|string) %}
+        {% set active_id = ((shoe._id|string) if shoe and shoe._id else shoe_id) %}
+        <a href="{{ url_for('main.viewer', shoe_id=item_id) }}"
+           class="vy-gallery-shoe-item {% if item_id == active_id %}active{% endif %}"
+           data-shoe-id="{{ item_id }}">
+          {% set thumb = (item.angle_images.side if item.angle_images and item.angle_images.side else item.image_url) or item.image or '/static/img/shoes/urban_runner.png' %}
+          <img src="{{ thumb }}" alt="{{ item.shoe_name or item.name or 'Shoe' }}" loading="lazy">
+          <span>{{ item.shoe_name or item.name or 'Shoe' }}</span>
+        </a>
+        {% endfor %}
+      </div>
+    </div>
+
+    <div class="vy-dock-card">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:4px;">
+        <span class="vy-dock-kicker">Environment</span>
+        <span style="font-size:.65rem;color:#64748B;" id="dock-env-label">Clean Atelier</span>
+      </div>
+      <div class="vy-env-strip" id="bottom-env-strip"></div>
+    </div>
+  </section>
+</div>
+
+<script>
+(function(){
+  /* ── Server & URL Bootstrap ── */
+  const params   = new URLSearchParams(window.location.search);
+  let designId   = params.get('design_id') || '{{ design_id or "" }}';
+  const shoeId   = params.get('shoe_id')   || '{{ shoe_id or "vayelle-runner" }}';
+  const IS_LOGGED_IN = {{ 'true' if user else 'false' }};
+  const PEEL_OFF_WORKSPACE = {{ 'true' if peel_off_workspace else 'false' }} || params.get('workspace') === 'peel_off' || params.get('tab') === 'peel_paint' || Boolean(params.get('peel_paint'));
+  function syncViewerPeelPaintChromeVisibility(hasSavedPeelPaint) {
+    const show = PEEL_OFF_WORKSPACE || Boolean(hasSavedPeelPaint);
+    const railBtn = document.getElementById('viewerPeelPaintRailBtn');
+    const cmpBtn = document.getElementById('btn-compare-before-after');
+    if (railBtn) railBtn.style.display = show ? '' : 'none';
+    if (cmpBtn) cmpBtn.style.display = show ? '' : 'none';
+  }
+  syncViewerPeelPaintChromeVisibility(false);
+  const SERVER_SHOE = {{ (shoe | tojson) if shoe else 'null' }};
+  const SERVER_AI_CONCEPT = {{ (ai_concept | tojson) if ai_concept else 'null' }};
+  const SERVER_MATERIALS = {{ (materials | tojson) if materials else '[]' }};
+  const SERVER_SOLES = {{ (soles | tojson) if soles else '[]' }};
+  const VIEWER_DESIGN_ASSETS = new Map(({{ (deco_assets or [])|tojson }}).map(a => [a.asset_id, a.image_path]));
+
+  const modelConfigId = params.get('model_config_id') || (SERVER_SHOE && (SERVER_SHOE.model_config_id || SERVER_SHOE.shoe_id)) || shoeId;
+  const allowedPalette = (params.get('palette') || '').split(',').map(v=>v.trim().toUpperCase()).filter(v=>/^#[0-9A-F]{6}$/.test(v)).slice(0,10);
+
+  let viewerDecos = [];
+  try { const raw = params.get('decos'); if (raw) viewerDecos = JSON.parse(raw); } catch(e) { console.warn('Invalid decos param', e); }
+
+  let viewerPeelPaintState = { peel_off: {}, paint_art: {} };
+  if (typeof VayellePeelPaint !== 'undefined') {
+    let urlPP = { peel_off: {}, paint_art: {} };
+    try {
+      const rawPP = params.get('peel_paint');
+      if (rawPP) urlPP = VayellePeelPaint.decodeURLParam(rawPP);
+    } catch (e) {}
+    const draftPP = (PEEL_OFF_WORKSPACE || designId) ? VayellePeelPaint.loadDraft(shoeId, designId) : { peel_off: {}, paint_art: {} };
+    const hasUrlPP = Object.keys(urlPP.peel_off).length || Object.keys(urlPP.paint_art).length;
+    const hasDraftPP = Object.keys(draftPP.peel_off).length || Object.keys(draftPP.paint_art).length;
+    viewerPeelPaintState = hasUrlPP ? urlPP : (hasDraftPP ? draftPP : { peel_off: {}, paint_art: {} });
+    if (typeof VayelleState !== 'undefined') {
+      if (typeof VayelleState.setPeelOff === 'function') VayelleState.setPeelOff(viewerPeelPaintState.peel_off);
+      if (typeof VayelleState.setPaintArt === 'function') VayelleState.setPaintArt(viewerPeelPaintState.paint_art);
+    }
+  }
+
+  let matParam = (params.get('material') || 'mesh').toLowerCase();
+  let soleParam = (params.get('sole_style') || 'flat').toLowerCase();
+  let activePartKey = null;
+  let attachedSoleSlug = null;
+  let activeEnvId = 'clean_atelier';
+  let navMode = 'rotate';
+  let activeStudioTab = 'materials';
+  let viewerPeelPaintController = null;
+
+  /* ── Config Lookup ── */
+  function buildViewerDynamicConfig(product) {
+    if (!product || !product.component_mapping || !product.component_mapping.categories) return null;
+    const modelUrl = product.model_url || (product.cloudinary_model && product.cloudinary_model.secure_url) || (product.model && product.model.path) || product.model_path || '';
+    if (!modelUrl) return null;
+    const cats = product.component_mapping.categories;
+    const components = {};
+    const legacyMap = {};
+    Object.keys(cats).forEach(catKey => {
+      const def = cats[catKey];
+      if (!def || (!(def.meshes && def.meshes.length) && !(def.materials && def.materials.length))) return;
+      components[catKey] = {
+        label: def.label || catKey,
+        identifyBy: 'dynamic',
+        matchNames: Array.isArray(def.materials) ? def.materials : [],
+        meshNames: Array.isArray(def.meshes) ? def.meshes : [],
+        default: '#FFFFFF'
+      };
+      if (['upper', 'sole', 'laces', 'heel'].includes(catKey)) legacyMap[catKey] = catKey;
+    });
+    if (!Object.keys(components).length) return null;
+    return {
+      displayName: product.shoe_name || product.name || 'Custom 3D Shoe',
+      category: product.category || 'sneakers',
+      modelPath: modelUrl,
+      draco: true,
+      supportsSoleProfile: Boolean(components.sole),
+      components: components,
+      legacyMap: legacyMap,
+      _isDynamicMapped: true
+    };
+  }
+
+  const baseVayelleConfig = (typeof vayelleGetConfig === 'function') ? vayelleGetConfig(modelConfigId) : null;
+  const serverModelUrl = (SERVER_SHOE && (SERVER_SHOE.model_url || (SERVER_SHOE.cloudinary_model && SERVER_SHOE.cloudinary_model.secure_url))) || '';
+  const isPeelPaintLocal = (typeof VayellePeelPaint !== 'undefined' && VayellePeelPaint.isSupported(shoeId, modelConfigId));
+  const vayelleConfig = baseVayelleConfig
+    ? ((serverModelUrl && /^https?:\/\//i.test(serverModelUrl) && !isPeelPaintLocal)
+        ? Object.assign({}, baseVayelleConfig, { _remoteModelPath: serverModelUrl })
+        : baseVayelleConfig)
+    : buildViewerDynamicConfig(SERVER_SHOE);
+
+  const viewerShoeProfile = (typeof VayelleDecoSync !== 'undefined' && typeof VayelleDecoSync.resolveShoeProfile === 'function')
+    ? VayelleDecoSync.resolveShoeProfile(SERVER_SHOE, vayelleConfig)
+    : { profileKey: 'unisex_sneakers', label: 'Unisex Sneakers', gender: 'Unisex', category: 'Sneakers' };
+  let showAllDecos = false;
+
+  function mergeViewerDecos(urlList, savedList, preferDraftOverSaved) {
+    const draftList = (typeof VayelleDecoSync !== 'undefined' && typeof VayelleDecoSync.loadDraft === 'function')
+      ? VayelleDecoSync.loadDraft(shoeId, designId) : [];
+    if (typeof VayelleDecoSync !== 'undefined' && typeof VayelleDecoSync.mergeDecos === 'function') {
+      return VayelleDecoSync.mergeDecos(urlList || [], savedList || [], draftList, shoeId, { preferDraftOverSaved: Boolean(preferDraftOverSaved) });
+    }
+    return Array.isArray(savedList) && savedList.length ? savedList.slice() : (Array.isArray(urlList) ? urlList.slice() : []);
+  }
+  viewerDecos = mergeViewerDecos(viewerDecos, [], false);
+
+  /* ── Colors ── */
+  const legacyColors = {
+    upper : params.get('upper')  || '#E55B3C',
+    sole  : params.get('sole')   || '#1A1A1A',
+    toe   : params.get('toe')    || '#FFFFFF',
+    heel  : params.get('heel')   || '#1A1A1A',
+    laces : params.get('laces')  || '#FFFFFF',
+    stripe: params.get('stripe') || '#E55B3C'
+  };
+
+  let compColors = {};
+  if (vayelleConfig) {
+    Object.keys(vayelleConfig.components).forEach(k => {
+      compColors[k] = allowedPalette.length ? allowedPalette[Object.keys(vayelleConfig.components).indexOf(k)%allowedPalette.length] : (vayelleConfig.components[k].default || '#FFFFFF');
+    });
+    if (vayelleConfig.legacyMap) {
+      Object.keys(vayelleConfig.legacyMap).forEach(lk => {
+        const ck = vayelleConfig.legacyMap[lk];
+        if (legacyColors[lk] && ck) compColors[ck] = legacyColors[lk];
+      });
+    }
+    params.forEach((val, key) => {
+      if (key.startsWith('comp_')) compColors[key.slice(5)] = val;
+    });
+    if (SERVER_AI_CONCEPT) {
+      Object.keys(compColors).forEach(k => {
+        if (params.has('comp_' + k)) return;
+        const low = String(k).toLowerCase();
+        if (low.includes('insole') || low.includes('inner_base') || low.includes('cushion')) {
+          compColors[k] = '#E7B39C';
+        } else if (low.includes('lining') || low.includes('inner_side') || low.includes('inner')) {
+          compColors[k] = '#E7D8C9';
+        }
+      });
+    }
+    if (typeof VayelleState !== 'undefined') {
+      VayelleState.setProductId(shoeId);
+      VayelleState.deserialize({ productId: shoeId, componentColors: compColors, material: matParam, sole: soleParam, decos: viewerDecos });
+    }
+  } else if (typeof VayelleState !== 'undefined') {
+    VayelleState.setProductId(shoeId);
+    VayelleState.setDecos(viewerDecos);
+  }
+
+  /* ── Three.js Core Setup ── */
+  const container = document.getElementById('viewer-container');
+  const canvas    = document.getElementById('three-canvas');
+  let W = container.clientWidth || 720, H = container.clientHeight || 540;
+
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(42, W / H, 0.01, 100);
+  camera.position.set(2.8, 1.55, 3.6);
+
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, preserveDrawingBuffer: true });
+  renderer.setSize(W, H, false);
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  renderer.outputEncoding = THREE.sRGBEncoding;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.08;
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+
+  let controls = null, autoRotate = false, wireframe = false;
+  if (typeof THREE.OrbitControls !== 'undefined') {
+    controls = new THREE.OrbitControls(camera, renderer.domElement);
+    controls.enableDamping   = true;
+    controls.dampingFactor   = 0.08;
+    controls.enablePan       = true;
+    controls.screenSpacePanning = true;
+    controls.autoRotate      = autoRotate;
+    controls.autoRotateSpeed = 1.1;
+    controls.minDistance     = 0.7;
+    controls.maxDistance     = 14;
+    controls.target.set(0, 0.05, 0);
+  }
+
+  /* ── Environments & Stage ── */
+  if (typeof Vayelle3DEnvironments !== 'undefined') {
+    Vayelle3DEnvironments.init({
+      scene, renderer, container,
+      initialPreset: activeEnvId,
+      onChange: (preset) => {
+        activeEnvId = preset.id;
+        renderEnvironmentsUI();
+      }
+    });
+  }
+
+  if (typeof Vayelle3DMaterials !== 'undefined') {
+    Vayelle3DMaterials.init(renderer);
+  }
+
+  /* ── History Manager ── */
+  let isApplyingHistory = false;
+  function captureSnapshot() {
+    return {
+      compColors: Object.assign({}, compColors),
+      legacyColors: Object.assign({}, legacyColors),
+      material: matParam,
+      sole: soleParam,
+      attachedSole: attachedSoleSlug,
+      partMaterials: (typeof Vayelle3DMaterials !== 'undefined') ? Vayelle3DMaterials.getPartOverrides() : {},
+      environment: activeEnvId,
+      peelOff: Object.assign({}, (viewerPeelPaintState && viewerPeelPaintState.peel_off) || {}),
+      paintArt: Object.assign({}, (viewerPeelPaintState && viewerPeelPaintState.paint_art) || {})
+    };
+  }
+  function pushHistory() {
+    if (isApplyingHistory || typeof Vayelle3DHistory === 'undefined') return;
+    Vayelle3DHistory.push(captureSnapshot());
+  }
+  function applyHistorySnapshot(snap) {
+    if (!snap) return;
+    isApplyingHistory = true;
+    try {
+      Object.assign(compColors, snap.compColors || {});
+      Object.assign(legacyColors, snap.legacyColors || {});
+      matParam = snap.material || 'mesh';
+      soleParam = snap.sole || 'flat';
+      applyVayelleColors(compColors);
+      if (typeof Vayelle3DMaterials !== 'undefined') {
+        Vayelle3DMaterials.setPartOverrides(snap.partMaterials || {});
+        Vayelle3DMaterials.applyGlobalMaterial(matParam, matLookup, typeof VayelleAssembly !== 'undefined' ? VayelleAssembly : null, false);
+        Object.keys(snap.partMaterials || {}).forEach(pk => {
+          Vayelle3DMaterials.applyToComponent(pk, matLookup, snap.partMaterials[pk], typeof VayelleAssembly !== 'undefined' ? VayelleAssembly : null);
+        });
+      }
+      if (typeof Vayelle3DEnvironments !== 'undefined' && snap.environment) {
+        Vayelle3DEnvironments.setEnvironment(snap.environment);
+      }
+      if (typeof Vayelle3DSoles !== 'undefined') {
+        attachedSoleSlug = snap.attachedSole || null;
+        if (snap.attachedSole) {
+          Vayelle3DSoles.confirmAttachment(snap.attachedSole, true).then(() => {
+            renderSolesCollectionUI();
+            updateTargetHUD();
+            updateDesignSummaryUI();
+          });
+        } else {
+          Vayelle3DSoles.detachSole(true);
+        }
+      }
+      viewerPeelPaintState = {
+        peel_off: Object.assign({}, snap.peelOff || {}),
+        paint_art: Object.assign({}, snap.paintArt || {})
+      };
+      if (typeof viewerPeelPaintController !== 'undefined' && viewerPeelPaintController) {
+        viewerPeelPaintController.setState(viewerPeelPaintState);
+      }
+      if (typeof VayellePeelPaint !== 'undefined') {
+        VayellePeelPaint.saveDraft(shoeId, designId, viewerPeelPaintState);
+      }
+      if (typeof renderViewerPeelPaintUI === 'function') renderViewerPeelPaintUI();
+      applyViewerSoleProfile();
+      refreshAllControlsUI();
+      syncViewerCustomizationLinks();
+    } finally {
+      isApplyingHistory = false;
+    }
+  }
+  if (typeof Vayelle3DHistory !== 'undefined') {
+    Vayelle3DHistory.init({
+      onChange: (st) => {
+        const u = document.getElementById('undoBtn');
+        const r = document.getElementById('redoBtn');
+        if (u) u.disabled = !st.canUndo;
+        if (r) r.disabled = !st.canRedo;
+      }
+    });
+  }
+  window.performUndo = () => {
+    if (typeof Vayelle3DHistory !== 'undefined') applyHistorySnapshot(Vayelle3DHistory.undo());
+  };
+  window.performRedo = () => {
+    if (typeof Vayelle3DHistory !== 'undefined') applyHistorySnapshot(Vayelle3DHistory.redo());
+  };
+
+  /* ── Add-On Price Summary & Design Dock ── */
+  function getMongoOption(list, slug) {
+    return (list || []).find(item => String(item.slug || '').toLowerCase() === String(slug || '').toLowerCase()) || null;
+  }
+  function updateDesignSummaryUI() {
+    const matDoc = getMongoOption(SERVER_MATERIALS, matParam);
+    const activeSoleSlug = attachedSoleSlug || soleParam;
+    const soleDoc = getMongoOption(SERVER_SOLES, activeSoleSlug);
+    const extra = Number(matDoc ? matDoc.extra_cost : 0) + Number(soleDoc ? soleDoc.extra_cost : 0);
+
+    const costEl = document.getElementById('addonCostValue');
+    if (costEl) costEl.textContent = '+৳' + Math.round(extra);
+
+    const metaEl = document.getElementById('dock-design-meta');
+    if (metaEl) {
+      const mName = (matDoc && matDoc.name) || matParam;
+      const sName = (soleDoc && soleDoc.name) || activeSoleSlug;
+      metaEl.textContent = mName + ' · ' + sName + (attachedSoleSlug ? ' (3D)' : '');
+    }
+  }
+
+  /* ── GLB & Decal State ── */
+  let glbGroup = null, fallbackGroup = null, matLookup = {}, viewerSoleMeshes = [];
+  const viewerDecalOverlays = [], viewerDecalImageCache = {};
+  function threeColor(h){ return new THREE.Color(String(h).startsWith('#') ? h : '#' + h); }
+  function hexInt(h){ return parseInt(String(h).replace('#', ''), 16); }
+
+  function viewerResolveDecalMesh(record) {
+    if(!glbGroup) return null;
+    const path=Array.isArray(record.mesh_path)?record.mesh_path.slice():[];
+    if(path.length && (!path[0].name || path[0].name===glbGroup.name)) path.shift();
+    let node=glbGroup;
+    for(const entry of path){let next=node.children[entry.index];if(!next||(entry.name&&next.name!==entry.name))next=node.children.find(child=>child.name===entry.name);if(!next){node=null;break;}node=next;}
+    if(node&&node.isMesh)return node;
+    let match=null;glbGroup.traverse(obj=>{if(!match&&obj.isMesh&&obj.name===record.mesh_name)match=obj;});return match;
+  }
+  function viewerLoadDesignImage(assetId){
+    if(viewerDecalImageCache[assetId])return Promise.resolve(viewerDecalImageCache[assetId]);
+    return new Promise((resolve,reject)=>{const image=new Image();image.onload=()=>{viewerDecalImageCache[assetId]=image;resolve(image);};image.onerror=reject;image.src=VIEWER_DESIGN_ASSETS.get(assetId)||('/static/designs/'+assetId+'.svg');});
+  }
+  function viewerClearDecalOverlays(){
+    viewerDecalOverlays.splice(0).forEach(overlay=>{if(overlay.parent)overlay.parent.remove(overlay);if(overlay.material){const mats=Array.isArray(overlay.material)?overlay.material:[overlay.material];mats.forEach(m=>{if(m.map)m.map.dispose();m.dispose();});}});
+  }
+  async function viewerApplyUVDecals(){
+    if(!glbGroup||!THREE)return;
+    viewerClearDecalOverlays();
+    const records=(viewerDecos||[]).filter(d=>d&&d.layer_type==='uv_decal'&&d.visible!==false&&(!d.product_id||String(d.product_id)===String(shoeId))&&VIEWER_DESIGN_ASSETS.has(d.asset_id));
+    const byMesh=new Map();
+    records.forEach(record=>{const mesh=viewerResolveDecalMesh(record);if(!mesh||!mesh.geometry||!mesh.geometry.attributes||!mesh.geometry.attributes.uv)return;if(!byMesh.has(mesh))byMesh.set(mesh,[]);byMesh.get(mesh).push(record);});
+    for(const [mesh,meshRecords] of byMesh.entries()){
+      const size=1024,paint=document.createElement('canvas');paint.width=paint.height=size;const ctx=paint.getContext('2d');ctx.clearRect(0,0,size,size);
+      for(const record of meshRecords){
+        try{
+          const image=await viewerLoadDesignImage(record.asset_id);const u=Math.max(0,Math.min(1,Number(record.u)||0)),v=Math.max(0,Math.min(1,Number(record.v)||0));
+          const w=Math.max(.025,Math.min(.45,Number(record.width_u)||.12))*size;const h=Math.max(.025,Math.min(.45,Number(record.height_v)||.12))*size;
+          ctx.save();ctx.translate(u*size,v*size);ctx.rotate(-(Number(record.rotation)||0)*Math.PI/180);
+          if(record.tint){const tmp=document.createElement('canvas');tmp.width=image.naturalWidth||128;tmp.height=image.naturalHeight||128;const t=tmp.getContext('2d');t.drawImage(image,0,0,tmp.width,tmp.height);t.globalCompositeOperation='source-in';t.fillStyle=record.tint;t.fillRect(0,0,tmp.width,tmp.height);ctx.drawImage(tmp,-w/2,-h/2,w,h);}
+          else ctx.drawImage(image,-w/2,-h/2,w,h);
+          ctx.restore();
+        }catch(error){console.warn('[VAYELLE Viewer] Could not load decal',record.asset_id,error);}
+      }
+      const texture=new THREE.CanvasTexture(paint);texture.flipY=false;texture.encoding=THREE.sRGBEncoding;texture.generateMipmaps=true;texture.minFilter=THREE.LinearMipmapLinearFilter;texture.needsUpdate=true;
+      const original=Array.isArray(mesh.material)?mesh.material:[mesh.material];const overlayMat=new THREE.MeshBasicMaterial({map:texture,transparent:true,alphaTest:.002,depthWrite:false,depthTest:true,side:THREE.DoubleSide,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2,toneMapped:false});
+      const mats=Array.isArray(mesh.material)?original.map(()=>overlayMat):overlayMat;const overlay=new THREE.Mesh(mesh.geometry,mats);overlay.name='VAYELLE_VIEWER_UV_DECAL_'+(mesh.name||'mesh');overlay.position.copy(mesh.position);overlay.quaternion.copy(mesh.quaternion);overlay.scale.copy(mesh.scale);overlay.visible=mesh.visible;overlay.renderOrder=(mesh.renderOrder||0)+2;overlay.frustumCulled=false;overlay.userData.vayelleDecalOverlay=true;mesh.parent.add(overlay);viewerDecalOverlays.push(overlay);
+    }
+    updateLegacyDecoNote();
+  }
+
+  function viewerClearPhysicalDetails(){
+    if(!glbGroup)return;
+    glbGroup.traverse(parent=>{const matches=parent.children.filter(child=>child.userData&&child.userData.vayelleViewerPhysicalDetail);matches.forEach(group=>{parent.remove(group);group.traverse(obj=>{if(obj.geometry)obj.geometry.dispose();if(obj.material){const mats=Array.isArray(obj.material)?obj.material:[obj.material];mats.forEach(m=>m&&m.dispose&&m.dispose());}});});});
+  }
+  function viewerApplyPhysicalDetails(){
+    if(!glbGroup||!THREE)return;
+    viewerClearPhysicalDetails();
+    (viewerDecos||[]).filter(d=>d&&d.layer_type==='physical_detail'&&d.visible!==false&&(!d.product_id||String(d.product_id)===String(shoeId))&&Array.isArray(d.local_position)).forEach(record=>{
+      const mesh=viewerResolveDecalMesh(record);if(!mesh)return;
+      const group=new THREE.Group();group.position.fromArray(record.local_position);const normal=new THREE.Vector3().fromArray(record.local_normal||[0,0,1]).normalize();group.quaternion.setFromUnitVectors(new THREE.Vector3(0,0,1),normal);group.userData.vayelleViewerPhysicalDetail=true;
+      const radius=Number(record.radius)||.011;
+      if(record.category==='pearls'){
+        [[0,0],[-1.55,0],[1.55,0],[0,1.55],[0,-1.55],[-1.1,1.1],[1.1,-1.1]].forEach((pt,idx)=>{const mat=new THREE.MeshPhysicalMaterial({color:record.tint||0xf5eee0,roughness:.19,metalness:.06,clearcoat:.95,clearcoatRoughness:.12});const bead=new THREE.Mesh(new THREE.SphereGeometry(radius*(idx===0?1.12:1),16,12),mat);bead.position.set(pt[0]*radius,pt[1]*radius,radius*.42);bead.castShadow=true;group.add(bead);});
+      }else{
+        [[0,0],[-1.7,0],[1.7,0],[0,1.7],[0,-1.7]].forEach((pt,idx)=>{const mat=new THREE.MeshPhysicalMaterial({color:record.tint||0xd8e9f4,roughness:.13,metalness:.16,clearcoat:1,clearcoatRoughness:.08});const gem=new THREE.Mesh(new THREE.OctahedronGeometry(radius*(idx===0?1.25:1),0),mat);gem.position.set(pt[0]*radius,pt[1]*radius,radius*.42);gem.castShadow=true;group.add(gem);});
+      }
+      mesh.add(group);group.visible=record.visible!==false;
+    });
+    updateLegacyDecoNote();
+  }
+  function updateLegacyDecoNote() {
+    const el = document.getElementById('studio-legacy-deco-note');
+    if (!el) return;
+    const count = (viewerDecos || []).filter(d => d && d.layer_type !== 'physical_3d' && d.visible !== false).length;
+    el.style.display = count > 0 ? 'block' : 'none';
+    if (count > 0) el.textContent = count + ' Studio 2D/bead embellishment(s) synced.';
+  }
+
+  /* ── Apply Colors & Profiles ── */
+  function applyVayelleColors(colors) {
+    Object.keys(colors || {}).forEach(key => {
+      const mats = matLookup[key];
+      if (!mats) return;
+      const c = new THREE.Color(colors[key]);
+      mats.forEach(m => { if (m && m.color) { m.color.set(c); m.needsUpdate = true; } });
+    });
+    const soleHex = (colors && (colors.Sole || colors.sole)) || legacyColors.sole;
+    if (soleHex && typeof Vayelle3DSoles !== 'undefined') {
+      Vayelle3DSoles.applySoleColor(soleHex);
+    }
+    if (typeof VayelleAssembly !== 'undefined') {
+      const sel = VayelleAssembly.getSelectedPart();
+      if (sel && sel.componentKey && colors[sel.componentKey] && sel.mesh) {
+        const c2 = new THREE.Color(colors[sel.componentKey]);
+        const ms = Array.isArray(sel.mesh.material) ? sel.mesh.material : [sel.mesh.material];
+        ms.forEach(m => { if (m && m.color) { m.color.set(c2); m.needsUpdate = true; } });
+      }
+    }
+    if (typeof viewerPeelPaintController !== 'undefined' && viewerPeelPaintController) {
+      viewerPeelPaintController.notifyBaseColorChanged();
+      viewerPeelPaintController.syncToModel();
+    }
+  }
+
+  function applyViewerMaterialProfile() {
+    if (typeof Vayelle3DMaterials === 'undefined') return;
+    Vayelle3DMaterials.applyGlobalMaterial(
+      matParam,
+      matLookup,
+      typeof VayelleAssembly !== 'undefined' ? VayelleAssembly : null,
+      false
+    );
+  }
+
+  function applyViewerSoleProfile() {
+    if (!vayelleConfig || vayelleConfig.supportsSoleProfile === false || !viewerSoleMeshes.length) return;
+    if (attachedSoleSlug) return; // physical 3D sole active instead
+    const profiles = {
+      flat: { heel: 1.00, toe: 1.00 },
+      platform: { heel: 1.34, toe: 1.34 },
+      chunky: { heel: 1.52, toe: 1.46 },
+      runner: { heel: 1.24, toe: 1.10 },
+      wedge: { heel: 1.56, toe: 1.04 }
+    };
+    const profile = profiles[soleParam || 'flat'] || profiles.flat;
+    const heelDirection = Number(vayelleConfig.heelDirection || vayelleConfig.heelDirectionX || 1);
+    viewerSoleMeshes.forEach(mesh => {
+      const base = mesh.userData.vayelleSoleBasePositions;
+      const bounds = mesh.userData.vayelleSoleBounds;
+      const attribute = mesh.geometry && mesh.geometry.attributes.position;
+      if (!base || !bounds || !attribute) return;
+      const output = attribute.array;
+      const axisIndex = Number(mesh.userData.vayelleSoleAxisIndex || 0);
+      const span = Math.max(0.0001, bounds.maxAxis - bounds.minAxis);
+      for (let i = 0; i < base.length; i += 3) {
+        const along = base[i + axisIndex], y = base[i + 1];
+        const t = Math.max(0, Math.min(1, (along - bounds.minAxis) / span));
+        const heelT = heelDirection > 0 ? t : 1 - t;
+        const factor = profile.toe + (profile.heel - profile.toe) * heelT;
+        output[i] = base[i];
+        output[i + 1] = bounds.topY - (bounds.topY - y) * factor;
+        output[i + 2] = base[i + 2];
+      }
+      attribute.needsUpdate = true;
+      mesh.geometry.computeVertexNormals();
+      mesh.geometry.computeBoundingBox();
+      mesh.geometry.computeBoundingSphere();
+    });
+  }
+
+  /* ── Active Part Selection & HUD ── */
+  function updateTargetHUD() {
+    const labelMap = (vayelleConfig && vayelleConfig.components) || {};
+    const activeLabel = activePartKey
+      ? ((labelMap[activePartKey] && labelMap[activePartKey].label) || activePartKey)
+      : 'All Upper Parts';
+
+    const matLbl = document.getElementById('mat-target-label');
+    const texLbl = document.getElementById('tex-target-label');
+    const clrBtn = document.getElementById('mat-clear-part-btn');
+    const hudTxt = document.getElementById('stage-hud-status');
+    if (matLbl) matLbl.textContent = activeLabel;
+    if (texLbl) texLbl.textContent = activeLabel;
+    if (clrBtn) clrBtn.style.display = activePartKey ? 'inline-block' : 'none';
+    if (hudTxt) {
+      let msg = activePartKey ? ('Selected Part: ' + activeLabel) : 'Click any shoe part to target edits';
+      if (attachedSoleSlug) msg += ' · 3D Sole: ' + attachedSoleSlug;
+      hudTxt.textContent = msg;
+    }
+
+    document.querySelectorAll('#parts-quick-grid .vy-part-chip').forEach(el => {
+      el.classList.toggle('active', el.dataset.comp === activePartKey);
+    });
+    document.querySelectorAll('#comp-controls .comp-item-card').forEach(el => {
+      el.classList.toggle('is-selected', el.dataset.compCard === activePartKey);
+    });
+  }
+
+  window.selectActivePart = function(compKey) {
+    activePartKey = compKey || null;
+    if (typeof VayelleAssembly !== 'undefined') {
+      if (activePartKey) {
+        const match = VayelleAssembly.getParts().find(p => p.componentKey === activePartKey);
+        if (match && (!VayelleAssembly.getSelectedPart() || VayelleAssembly.getSelectedPart().id !== match.id)) {
+          VayelleAssembly.selectPart(match.id);
+        }
+      } else {
+        VayelleAssembly.deselect();
+      }
+    }
+    updateTargetHUD();
+    renderMaterialsUI();
+    renderTexturesUI();
+  };
+
+  /* ── Render Materials, Parts, Textures, Environments, Soles UI ── */
+  function renderMaterialsUI() {
+    const grid = document.getElementById('mat-catalog-grid');
+    if (!grid || typeof Vayelle3DMaterials === 'undefined') return;
+    const defs = Vayelle3DMaterials.getMaterialDefs();
+    const list = (SERVER_MATERIALS && SERVER_MATERIALS.length) ? SERVER_MATERIALS : Object.values(defs);
+
+    const activePartMat = (activePartKey && Vayelle3DMaterials.getPartOverrides()[activePartKey])
+      ? Vayelle3DMaterials.getPartOverrides()[activePartKey].material : matParam;
+
+    grid.innerHTML = list.map(m => {
+      const slug = String(m.slug || 'mesh').toLowerCase();
+      const def = defs[slug] || defs.mesh;
+      const avail = m.available !== false && m.active !== false;
+      const cost = Number(m.extra_cost || 0);
+      const isSel = activePartMat === slug;
+      return `<button type="button" class="vy-mat-card ${isSel ? 'active' : ''} ${!avail ? 'is-unavailable' : ''}"
+                ${!avail ? 'disabled' : ''} onclick="onSelectMaterial('${slug}')">
+        <span class="vy-mat-orb" style="background:${def.swatch};"></span>
+        <span class="vy-mat-name">${m.name || def.label}</span>
+        <span class="vy-mat-cost">${!avail ? 'Unavailable' : (cost > 0 ? '+৳' + Math.round(cost) : 'Included')}</span>
+      </button>`;
+    }).join('');
+  }
+
+  function renderPartsQuickGrid() {
+    const wrap = document.getElementById('parts-quick-grid');
+    if (!wrap) return;
+    const comps = (vayelleConfig && vayelleConfig.components) ? vayelleConfig.components : null;
+    if (comps && Object.keys(comps).length) {
+      wrap.innerHTML = Object.keys(comps).map(k => {
+        const def = comps[k];
+        const col = compColors[k] || def.default || '#FFFFFF';
+        return `<button type="button" class="vy-part-chip ${activePartKey === k ? 'active' : ''}" data-comp="${k}" onclick="selectActivePart('${k}')">
+          <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${def.label}</span>
+          <span class="vy-part-dot" style="background:${col};"></span>
+        </button>`;
+      }).join('');
+      return;
+    }
+    const asmParts = (typeof VayelleAssembly !== 'undefined') ? VayelleAssembly.getParts() : [];
+    if (!asmParts.length) {
+      wrap.innerHTML = '<div style="font-size:.73rem;color:#64748B;grid-column:1/-1;">Single fused mesh model. Use Colors or 3D Decos.</div>';
+      return;
+    }
+    wrap.innerHTML = asmParts.map(p => `<button type="button" class="vy-part-chip" onclick="VayelleAssembly.selectPart('${p.id}')">
+      <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${p.label}</span>
+      <span class="vy-part-dot" style="background:#94A3B8;"></span>
+    </button>`).join('');
+  }
+
+  window.onSelectMaterial = function(slug) {
+    if (typeof Vayelle3DMaterials === 'undefined') return;
+    if (activePartKey && matLookup[activePartKey]) {
+      Vayelle3DMaterials.applyToComponent(activePartKey, matLookup, { material: slug }, typeof VayelleAssembly !== 'undefined' ? VayelleAssembly : null);
+    } else {
+      matParam = slug;
+      if (typeof VayelleState !== 'undefined' && typeof VayelleState.setMaterial === 'function') VayelleState.setMaterial(slug);
+      Vayelle3DMaterials.applyGlobalMaterial(slug, matLookup, typeof VayelleAssembly !== 'undefined' ? VayelleAssembly : null, false);
+    }
+    pushHistory();
+    renderMaterialsUI();
+    updateDesignSummaryUI();
+    syncViewerCustomizationLinks();
+  };
+
+  function renderTexturesUI() {
+    const grid = document.getElementById('tex-catalog-grid');
+    if (!grid || typeof Vayelle3DMaterials === 'undefined') return;
+    const finishes = Vayelle3DMaterials.getFinishTextures();
+    const overrides = Vayelle3DMaterials.getPartOverrides();
+    const activeTex = (activePartKey && overrides[activePartKey]) ? overrides[activePartKey].texture : null;
+
+    grid.innerHTML = finishes.map(f => `<button type="button" class="vy-tex-card ${activeTex === f.id ? 'active' : ''}" onclick="onSelectTextureFinish('${f.id}')">
+      <span class="vy-tex-swatch" style="background:${f.swatch};"></span>
+      <span>
+        <strong style="display:block;font-size:.76rem;color:#0F172A;">${f.label}</strong>
+        <small style="display:block;font-size:.64rem;color:#64748B;line-height:1.3;">${f.desc}</small>
+      </span>
+    </button>`).join('');
+  }
+
+  window.onSelectTextureFinish = function(finishId) {
+    if (typeof Vayelle3DMaterials === 'undefined') return;
+    const asm = typeof VayelleAssembly !== 'undefined' ? VayelleAssembly : null;
+    if (activePartKey && matLookup[activePartKey]) {
+      Vayelle3DMaterials.applyToComponent(activePartKey, matLookup, { texture: finishId }, asm);
+    } else {
+      // Apply only to primary non-hardware/non-sole components
+      Object.keys(matLookup).forEach(k => {
+        if (!/(sole|lace|stitch|ring|hook|insole|lining|inside|tag)/i.test(k)) {
+          Vayelle3DMaterials.applyToComponent(k, matLookup, { texture: finishId }, asm);
+        }
+      });
+    }
+    pushHistory();
+    renderTexturesUI();
+  };
+
+  function renderEnvironmentsUI() {
+    if (typeof Vayelle3DEnvironments === 'undefined') return;
+    const presets = Vayelle3DEnvironments.getPresets();
+    const curId = Vayelle3DEnvironments.getCurrentId();
+    const curPreset = presets.find(p => p.id === curId) || presets[0];
+
+    const dockLbl = document.getElementById('dock-env-label');
+    if (dockLbl) dockLbl.textContent = curPreset.name;
+
+    const strip = document.getElementById('bottom-env-strip');
+    if (strip) {
+      strip.innerHTML = presets.map(p => `<button type="button" class="vy-env-chip ${p.id === curId ? 'active' : ''}" onclick="selectStudioEnv('${p.id}')">
+        <span class="vy-env-swatch" style="background:${p.swatch};"></span>
+        <span>${p.name.split(' ')[0]}</span>
+      </button>`).join('');
+    }
+
+    const drawerList = document.getElementById('env-drawer-list');
+    if (drawerList) {
+      drawerList.innerHTML = presets.map(p => `<button type="button" class="vy-tex-card ${p.id === curId ? 'active' : ''}" onclick="selectStudioEnv('${p.id}')">
+        <span class="vy-tex-swatch" style="background:${p.swatch};"></span>
+        <span>
+          <strong style="display:block;font-size:.76rem;color:#0F172A;">${p.name}</strong>
+          <small style="display:block;font-size:.64rem;color:#64748B;">${p.kicker}</small>
+        </span>
+      </button>`).join('');
+    }
+  }
+
+  window.selectStudioEnv = function(presetId) {
+    if (typeof Vayelle3DEnvironments !== 'undefined') {
+      Vayelle3DEnvironments.setEnvironment(presetId);
+      pushHistory();
+    }
+  };
+
+  /* ── Interactive 3D Soles Collection & Drag/Drop ── */
+  let draggingSoleSlug = null;
+
+  function renderSolesCollectionUI() {
+    const grid = document.getElementById('sole-catalog-grid');
+    const note = document.getElementById('sole-compat-note');
+    const detachBtn = document.getElementById('sole-detach-btn');
+    if (!grid || typeof Vayelle3DSoles === 'undefined') return;
+
+    const analysis = Vayelle3DSoles.getAnalysis();
+    if (note) {
+      if (analysis.canSwap) {
+        note.className = 'vy-sole-compat-note is-compatible';
+        note.textContent = 'Compatible · Drag any 3D sole onto shoe or click Preview to snap & merge.';
+      } else {
+        note.className = 'vy-sole-compat-note is-incompatible';
+        note.textContent = analysis.incompatReason || '3D sole swapping unavailable on this model.';
+      }
+    }
+    if (detachBtn) {
+      detachBtn.style.display = analysis.attachedSlug ? 'block' : 'none';
+    }
+
+    const soles = Vayelle3DSoles.getCatalog();
+    if (!soles.length) {
+      grid.innerHTML = '<div style="font-size:.73rem;color:#64748B;">No 3D soles configured.</div>';
+      return;
+    }
+
+    grid.innerHTML = soles.map(s => {
+      const compat = Vayelle3DSoles.checkCompatibility(s.slug);
+      const isAttached = analysis.attachedSlug === s.slug;
+      const isActiveProfile = soleParam === s.slug && !analysis.attachedSlug;
+      const costText = !s.available ? 'Unavailable' : (s.extra_cost > 0 ? '+৳' + Math.round(s.extra_cost) : 'Included');
+      return `<div class="vy-sole-card ${(isAttached || isActiveProfile) ? 'active' : ''} ${(!compat.compatible || !s.available) ? 'is-disabled' : ''}"
+                   draggable="${compat.compatible && s.available ? 'true' : 'false'}"
+                   data-sole-slug="${s.slug}">
+        <div class="vy-sole-thumb">
+          <img src="${s.preview_url}" alt="${s.name}" loading="lazy">
+        </div>
+        <div class="vy-sole-meta">
+          <strong>${s.name}</strong>
+          <span>${costText}</span>
+        </div>
+        <div class="vy-sole-desc">${s.description || '3D physical sole geometry.'}</div>
+        <div class="vy-sole-card-actions">
+          <button type="button" ${(!compat.compatible || !s.available) ? 'disabled' : ''} onclick="preview3DSole('${s.slug}')">${isAttached ? 'Re-align' : 'Preview'}</button>
+          <button type="button" class="is-primary" ${(!compat.compatible || !s.available) ? 'disabled' : ''} onclick="quickAttach3DSole('${s.slug}')">${isAttached ? 'Attached' : 'Attach'}</button>
+        </div>
+      </div>`;
+    }).join('');
+
+    grid.querySelectorAll('.vy-sole-card[draggable="true"]').forEach(card => {
+      card.addEventListener('dragstart', e => {
+        draggingSoleSlug = card.dataset.soleSlug;
+        if (e.dataTransfer) {
+          e.dataTransfer.setData('text/plain', draggingSoleSlug);
+          e.dataTransfer.effectAllowed = 'copy';
+        }
+        Vayelle3DSoles.startPreview(draggingSoleSlug, { x: 0.4, y: -0.25, z: 0.3 });
+      });
+      card.addEventListener('dragend', () => {
+        draggingSoleSlug = null;
+        container.classList.remove('is-drag-over');
+      });
+    });
+  }
+
+  container.addEventListener('dragover', e => {
+    if (!draggingSoleSlug) return;
+    e.preventDefault();
+    container.classList.add('is-drag-over');
+    if (typeof Vayelle3DSoles !== 'undefined') {
+      Vayelle3DSoles.updateDragPointer(e.clientX, e.clientY);
+    }
+  });
+  container.addEventListener('dragleave', () => container.classList.remove('is-drag-over'));
+  container.addEventListener('drop', e => {
+    e.preventDefault();
+    container.classList.remove('is-drag-over');
+    const slug = draggingSoleSlug || (e.dataTransfer ? e.dataTransfer.getData('text/plain') : '');
+    draggingSoleSlug = null;
+    if (!slug || typeof Vayelle3DSoles === 'undefined') return;
+    Vayelle3DSoles.updateDragPointer(e.clientX, e.clientY);
+    Vayelle3DSoles.confirmAttachment(slug);
+  });
+
+  window.preview3DSole = function(slug) {
+    if (typeof Vayelle3DSoles === 'undefined') return;
+    Vayelle3DSoles.startPreview(slug);
+  };
+  window.quickAttach3DSole = function(slug) {
+    if (typeof Vayelle3DSoles === 'undefined') return;
+    Vayelle3DSoles.confirmAttachment(slug);
+  };
+  window.confirmSoleAttachment = function() {
+    if (typeof Vayelle3DSoles === 'undefined') return;
+    Vayelle3DSoles.confirmAttachment();
+  };
+  window.cancelSolePreview = function() {
+    if (typeof Vayelle3DSoles === 'undefined') return;
+    Vayelle3DSoles.cancelPreview();
+  };
+  window.detachAttachedSole = function() {
+    if (typeof Vayelle3DSoles === 'undefined') return;
+    Vayelle3DSoles.detachSole();
+  };
+
+  if (typeof Vayelle3DSoles !== 'undefined') {
+    Vayelle3DSoles.init({
+      scene, camera, renderer, controls,
+      assembly: typeof VayelleAssembly !== 'undefined' ? VayelleAssembly : null,
+      environments: typeof Vayelle3DEnvironments !== 'undefined' ? Vayelle3DEnvironments : null,
+      mongoSoles: SERVER_SOLES,
+      onReady: () => renderSolesCollectionUI(),
+      onAnalysis: () => renderSolesCollectionUI(),
+      onPreviewChange: (st) => {
+        const pill = document.getElementById('sole-merge-pill');
+        const title = document.getElementById('sole-merge-title');
+        const sub = document.getElementById('sole-merge-sub');
+        const kicker = document.getElementById('sole-merge-kicker');
+        if (!pill) return;
+        if (st && st.active && st.item) {
+          pill.classList.add('is-visible');
+          if (title) title.textContent = st.item.name;
+          if (kicker) kicker.textContent = st.snapped ? 'Snapped to Shoe Seam' : 'Drag Closer to Snap';
+          if (sub) sub.textContent = st.snapped ? 'Ready to merge onto shoe upper.' : 'Move pointer over shoe sole to snap.';
+        } else {
+          pill.classList.remove('is-visible');
+        }
+      },
+      onAttached: (slug) => {
+        attachedSoleSlug = slug;
+        soleParam = slug;
+        if (typeof VayelleState !== 'undefined' && typeof VayelleState.setSole === 'function') VayelleState.setSole(slug);
+        pushHistory();
+        renderSolesCollectionUI();
+        updateTargetHUD();
+        updateDesignSummaryUI();
+        syncViewerCustomizationLinks();
+      },
+      onDetached: () => {
+        attachedSoleSlug = null;
+        pushHistory();
+        renderSolesCollectionUI();
+        updateTargetHUD();
+        updateDesignSummaryUI();
+        syncViewerCustomizationLinks();
+      },
+      onStatus: (msg, tone) => {
+        const note = document.getElementById('sole-compat-note');
+        if (note && msg) {
+          note.className = 'vy-sole-compat-note ' + (tone === 'warn' ? 'is-incompatible' : 'is-compatible');
+          note.textContent = msg;
+        }
+      }
+    });
+  }
+
+  /* ── Component Color Panel ── */
+  function buildCompPanel(cfg) {
+    const ctrl = document.getElementById('comp-controls');
+    if (!ctrl || !cfg) return;
+    const SWATCHES = allowedPalette.length ? allowedPalette : ['#FFFFFF','#1A1A1A','#E55B3C','#2563EB','#10B981','#F59E0B','#8B4E6B','#D4B996'];
+    ctrl.innerHTML = Object.keys(cfg.components).map(key => {
+      const def = cfg.components[key];
+      const val = compColors[key] || def.default || '#FFFFFF';
+      return `<div class="comp-item-card" data-comp-card="${key}">
+        <div class="comp-row">
+          <label title="${key}" onclick="selectActivePart('${key}')">${def.label}</label>
+          <div class="comp-mini-actions">
+            <button type="button" class="mini-icon-btn" title="Show/Hide" onclick="toggleCompGroupVisibility('${key}', this)">Hide</button>
+            <button type="button" class="mini-icon-btn" title="Isolate" onclick="isolateCompGroup('${key}')">Iso</button>
+          </div>
+          ${allowedPalette.length ? '' : `<input type="color" value="${val}" data-comp="${key}"
+            oninput="onCompColorChange(this.dataset.comp, this.value)"
+            onchange="onCompColorChange(this.dataset.comp, this.value)" />`}
+        </div>
+        <div class="comp-swatches">
+          ${SWATCHES.map(sw => `<span class="comp-swatch" style="background:${sw};"
+            onclick="onCompColorChange('${key}','${sw}')" title="${sw}"></span>`).join('')}
+        </div>
+      </div>`;
+    }).join('');
+    if (cfg.brandingNote || cfg.notes) {
+      const noteEl = document.getElementById('comp-panel-note');
+      if (noteEl) {
+        noteEl.textContent = (cfg.brandingNote || '') + (cfg.notes ? ' — ' + cfg.notes : '');
+        noteEl.style.display = 'block';
+      }
+    }
+  }
+
+  window.onCompColorChange = function(key, hex) {
+    if (allowedPalette.length && !allowedPalette.includes(String(hex).toUpperCase())) return;
+    compColors[key] = hex;
+    if (vayelleConfig && vayelleConfig.legacyMap) {
+      Object.keys(vayelleConfig.legacyMap).forEach(lk => { if (vayelleConfig.legacyMap[lk] === key) legacyColors[lk] = hex; });
+    }
+    if (typeof VayelleState !== 'undefined') VayelleState.setColor(key, hex);
+    applyVayelleColors({ [key]: hex });
+    const inp = document.querySelector(`input[data-comp="${key}"]`);
+    if (inp) inp.value = hex;
+    renderPartsQuickGrid();
+    pushHistory();
+    syncViewerCustomizationLinks();
+  };
+
+  window.toggleCompGroupVisibility = function(key, btn) {
+    if (typeof VayelleAssembly === 'undefined') return;
+    const matches = VayelleAssembly.getParts().filter(p => p.componentKey === key);
+    if (!matches.length) return;
+    const nextVis = !matches.every(p => p.visible);
+    matches.forEach(p => VayelleAssembly.setPartVisible(p.id, nextVis));
+    if (btn) btn.classList.toggle('is-active', !nextVis);
+  };
+  window.isolateCompGroup = function(key) {
+    if (typeof VayelleAssembly === 'undefined') return;
+    const match = VayelleAssembly.getParts().find(p => p.componentKey === key);
+    if (match) VayelleAssembly.isolatePart(match.id);
+  };
+
+  /* ── Decorations & Assembly Initialization ── */
+  let activeDecoCategory = 'all', decoPlacementMode = 'click', activeQuickZone = 'outer_side', armedDecoItemId = null;
+
+  if (typeof Vayelle3DDecos !== 'undefined') {
+    Vayelle3DDecos.init({
+      scene, camera, renderer,
+      assembly: typeof VayelleAssembly !== 'undefined' ? VayelleAssembly : null,
+      onManifestLoaded: () => renderDecoCatalog(),
+      onInstancesChange: (list, sel) => {
+        const physicalRecords = (typeof Vayelle3DDecos.serializeRecords === 'function') ? Vayelle3DDecos.serializeRecords(shoeId) : [];
+        const nonPhysical = (viewerDecos || []).filter(d => d && d.layer_type !== 'physical_3d');
+        const combined = nonPhysical.concat(physicalRecords);
+        viewerDecos = (typeof VayelleDecoSync !== 'undefined' && typeof VayelleDecoSync.saveDraft === 'function')
+          ? VayelleDecoSync.saveDraft(shoeId, designId, combined) : combined;
+        if (typeof VayelleState !== 'undefined' && typeof VayelleState.setDecos === 'function') VayelleState.setDecos(viewerDecos);
+        syncViewerCustomizationLinks();
+        updateLegacyDecoNote();
+        renderAppliedDecos(list, sel);
+        renderDecoInspector(sel);
+      },
+      onSelect: (sel) => { renderAppliedDecos(Vayelle3DDecos.getInstances(), sel); renderDecoInspector(sel); },
+      onPlaceModeChange: (state) => {
+        const banner = document.getElementById('viewer-place-banner');
+        const txt = document.getElementById('viewer-place-banner-text');
+        if (state.mode === 'place' && state.item) {
+          armedDecoItemId = state.item.id;
+          if (banner && txt) { txt.textContent = 'Click anywhere on the shoe to place ' + state.item.name; banner.style.display = 'flex'; }
+          if (controls) { autoRotate = false; controls.autoRotate = false; updateAutoRotateBtn(); }
+        } else if (state.mode === 'reposition') {
+          armedDecoItemId = null;
+          if (banner && txt) { txt.textContent = 'Click a new point on the shoe to move decoration'; banner.style.display = 'flex'; }
+        } else {
+          armedDecoItemId = null;
+          if (banner) banner.style.display = 'none';
+        }
+        renderDecoCatalog();
+        renderDecoInspector(Vayelle3DDecos.getSelectedInstance());
+      },
+      onStatus: (msg) => {
+        const el = document.getElementById('deco-status-line');
+        if (el) el.textContent = msg || '';
+      }
+    });
+  }
+
+  if (typeof VayelleAssembly !== 'undefined') {
+    VayelleAssembly.init({
+      scene, camera, renderer, controls,
+      canSelectOnClick: (e) => {
+        if (typeof activeStudioTab !== 'undefined' && activeStudioTab === 'peel_paint') return false;
+        if (typeof Vayelle3DDecos !== 'undefined') {
+          if (Vayelle3DDecos.isPlaceModeActive()) return false;
+          if (Vayelle3DDecos.wasEventConsumed(e)) return false;
+        }
+        return true;
+      },
+      onSelect: (part) => {
+        renderAssemblyInspector(part);
+        if (part && part.componentKey) {
+          activePartKey = part.componentKey;
+          updateTargetHUD();
+          renderMaterialsUI();
+          renderTexturesUI();
+        }
+      },
+      onPartsChange: (parts) => {
+        renderAssemblyParts(parts);
+        renderAssemblyInspector(VayelleAssembly.getSelectedPart());
+        renderPartsQuickGrid();
+      },
+      onExplodeChange: (factor) => {
+        const pct = Math.round(factor * 100);
+        const sl = document.getElementById('asm-explode-slider');
+        const lbl = document.getElementById('asm-explode-pct');
+        const btn = document.getElementById('asm-explode-btn');
+        if (sl) sl.value = pct;
+        if (lbl) lbl.textContent = pct + '%';
+        if (btn) {
+          btn.classList.toggle('is-exploded', factor > 0.45);
+          btn.textContent = factor > 0.45 ? 'Assemble Shoe' : 'Explode Shoe';
+        }
+        if (typeof Vayelle3DSoles !== 'undefined') Vayelle3DSoles.applyExplodeOffset(factor);
+      }
+    });
+  }
+
+  function hydrateViewerDecorations(savedDecos) {
+    viewerDecos = mergeViewerDecos(viewerDecos, Array.isArray(savedDecos) ? savedDecos : [], false);
+    if (typeof VayelleState !== 'undefined' && typeof VayelleState.setDecos === 'function') VayelleState.setDecos(viewerDecos);
+    viewerApplyUVDecals();
+    viewerApplyPhysicalDetails();
+    updateLegacyDecoNote();
+    syncViewerCustomizationLinks();
+    if (typeof Vayelle3DDecos !== 'undefined' && typeof Vayelle3DDecos.hydrateRecords === 'function' && (glbGroup || fallbackGroup)) {
+      const physicalRecords = (viewerDecos || []).filter(d => d && d.layer_type === 'physical_3d');
+      Vayelle3DDecos.hydrateRecords(physicalRecords, { productId: shoeId, silent: true }).then(() => {
+        const curSel = Vayelle3DDecos.getSelectedInstance();
+        renderAppliedDecos(Vayelle3DDecos.getInstances(), curSel);
+        renderDecoInspector(curSel);
+      }).catch(err => console.warn('[VAYELLE Viewer] Deco hydration error:', err));
+    }
+  }
+
+  function frameModelInStage(group, cfg) {
+    if (!group) return;
+    group.updateMatrixWorld(true);
+    if (typeof Vayelle3DEnvironments !== 'undefined') Vayelle3DEnvironments.snapStageToModel(group);
+    const info = (typeof VayelleAssembly !== 'undefined' && VayelleAssembly._shoeInfo) ? VayelleAssembly._shoeInfo : null;
+    if (info) {
+      const center = info.center.clone();
+      const D = Math.max(info.maxDim || 2.5, 1.5);
+      const pos = center.clone()
+        .addScaledVector(info.toeDir, D * 0.96)
+        .addScaledVector(info.latVec, D * 1.16)
+        .addScaledVector(new THREE.Vector3(0, 1, 0), D * 0.56);
+      camera.position.copy(pos);
+      if (controls) { controls.target.copy(center); controls.update(); }
+      return;
+    }
+    const box = new THREE.Box3().setFromObject(group);
+    if (!box.isEmpty()) {
+      const center = box.getCenter(new THREE.Vector3());
+      const size = box.getSize(new THREE.Vector3());
+      const D = Math.max(size.x, size.y, size.z, 1.5);
+      camera.position.set(center.x + D * 0.96, center.y + D * 0.56, center.z + D * 1.16);
+      if (controls) { controls.target.copy(center); controls.update(); }
+    }
+  }
+
+  function onModelReady(group, cfg) {
+    try { if (typeof VayelleAssembly !== 'undefined') VayelleAssembly.indexModel(group, cfg || null); } catch (e) { console.error('[VAYELLE 3D] Assembly index error:', e); }
+    try { frameModelInStage(group, cfg); } catch (e) { console.error('[VAYELLE 3D] Frame error:', e); }
+    try { if (typeof Vayelle3DDecos !== 'undefined') Vayelle3DDecos.setTargetModel(group, cfg || null, shoeId); } catch (e) { console.error('[VAYELLE 3D] Decos target error:', e); }
+    try {
+      if (typeof Vayelle3DSoles !== 'undefined') {
+        Vayelle3DSoles.analyzeShoe(group, cfg || null, SERVER_SHOE, (typeof VayelleAssembly !== 'undefined') ? VayelleAssembly._shoeInfo : null);
+      }
+    } catch (e) { console.error('[VAYELLE 3D] Soles analyze error:', e); }
+    try {
+      if (typeof attachViewerPeelPaintController === 'function') {
+        attachViewerPeelPaintController(group);
+      }
+    } catch (e) { console.error('[VAYELLE 3D] Peel-paint attach error:', e); }
+    try { hydrateViewerDecorations(null); } catch (e) { console.error('[VAYELLE 3D] Deco hydrate error:', e); }
+    try { refreshAllControlsUI(); } catch (e) { console.error('[VAYELLE 3D] UI refresh error:', e); }
+    try { pushHistory(); } catch (e) { console.error('[VAYELLE 3D] History push error:', e); }
+  }
+
+  /* ── Load VAYELLE GLB ── */
+  function loadVayelleGLB(cfg, onDone, onErr) {
+    const loader = (typeof createVayelleGLTFLoader === 'function') ? createVayelleGLTFLoader() : new THREE.GLTFLoader();
+    const overlay = document.getElementById('loading-overlay');
+    const badge   = document.getElementById('model-badge');
+
+    const startLoad = () => loader.load(
+      cfg.modelPath,
+      function(gltf) {
+        const group = gltf.scene;
+        const hidden = cfg.hiddenNodes || [];
+        matLookup = {};
+        viewerSoleMeshes = [];
+
+        group.traverse(function(obj) {
+          if (hidden.indexOf(obj.name) !== -1) { obj.visible = false; return; }
+          if (!obj.isMesh) return;
+          if ((obj.name && obj.name.indexOf('PEEL_OFF_') === 0) || (obj.userData && obj.userData.vayellePeelOffMesh)) {
+            obj.userData.vayellePeelOffMesh = true;
+            obj.visible = false;
+            return;
+          }
+          obj.castShadow = true;
+          obj.receiveShadow = true;
+          const mats = Array.isArray(obj.material) ? obj.material : [obj.material];
+
+          Object.keys(cfg.components).forEach(key => {
+            const def = cfg.components[key];
+            let matchedSoleMesh = false;
+            mats.forEach((m, i) => {
+              if (!m) return;
+              const materialNames = Array.isArray(def.matchNames) && def.matchNames.length ? def.matchNames : [key];
+              const meshNames = Array.isArray(def.meshNames) ? def.meshNames : [];
+              const match = (def.identifyBy === 'material' && materialNames.indexOf(m.name) !== -1) ||
+                            (def.identifyBy === 'node' && obj.name === key) ||
+                            (def.identifyBy === 'dynamic' && (meshNames.indexOf(obj.name) !== -1 || (m.name && def.matchNames && def.matchNames.indexOf(m.name) !== -1)));
+              if (match) {
+                const cl = m.clone();
+                if (Array.isArray(obj.material)) obj.material[i] = cl;
+                else obj.material = cl;
+                if (!matLookup[key]) matLookup[key] = [];
+                matLookup[key].push(cl);
+                if (key.toLowerCase() === 'sole') matchedSoleMesh = true;
+              }
+            });
+            if (key.toLowerCase() === 'sole' && def.identifyBy === 'node' && obj.name === key) matchedSoleMesh = true;
+            if (matchedSoleMesh && obj.geometry && !obj.userData.vayelleSoleBasePositions) {
+              obj.geometry = obj.geometry.clone();
+              const position = obj.geometry.attributes.position;
+              if (position) {
+                const base = new Float32Array(position.array);
+                const axisIndex = cfg.soleAxis === 'z' ? 2 : 0;
+                let minAxis = Infinity, maxAxis = -Infinity, topY = -Infinity;
+                for (let vi = 0; vi < base.length; vi += 3) {
+                  minAxis = Math.min(minAxis, base[vi + axisIndex]);
+                  maxAxis = Math.max(maxAxis, base[vi + axisIndex]);
+                  topY = Math.max(topY, base[vi + 1]);
+                }
+                obj.userData.vayelleSoleBasePositions = base;
+                obj.userData.vayelleSoleAxisIndex = axisIndex;
+                obj.userData.vayelleSoleBounds = { minAxis, maxAxis, topY };
+                viewerSoleMeshes.push(obj);
+              }
+            }
+          });
+        });
+
+        const box    = new THREE.Box3().setFromObject(group);
+        const center = box.getCenter(new THREE.Vector3());
+        const size   = box.getSize(new THREE.Vector3());
+        const sc     = 2.6 / Math.max(size.x, size.y, size.z, 0.001);
+        group.scale.setScalar(sc);
+        group.position.sub(center.multiplyScalar(sc));
+
+        applyVayelleColors(compColors);
+        scene.add(group);
+        glbGroup = group;
+        try {
+          applyViewerMaterialProfile();
+          applyViewerSoleProfile();
+          onModelReady(group, cfg);
+        } finally {
+          if (overlay) overlay.style.display = 'none';
+          if (badge)   badge.textContent = (cfg.displayName || 'Shoe') + ' · Full 3D Studio';
+        }
+        if (onDone) onDone(group);
+      },
+      function(xhr) {
+        if (overlay && xhr.total) {
+          const pct = Math.round(xhr.loaded / xhr.total * 100);
+          const lbl = document.getElementById('load-label-text');
+          if (lbl) lbl.textContent = 'Loading ' + (cfg.displayName || 'model') + '... ' + pct + '%';
+        }
+      },
+      function(err) {
+        const fallbackPath = cfg._localModelPath || cfg._remoteModelPath;
+        if (fallbackPath && cfg.modelPath !== fallbackPath) {
+          loadVayelleGLB(Object.assign({}, cfg, { modelPath: fallbackPath }), onDone, onErr);
+          return;
+        }
+        console.error('[VAYELLE 3D] GLB load error:', err);
+        if (overlay) overlay.style.display = 'none';
+        if (onErr) onErr(err);
+        else buildFallbackShoe();
+      }
+    );
+    if (typeof whenVayelleDecodersReady === 'function') whenVayelleDecodersReady().then(startLoad);
+    else startLoad();
+  }
+
+  function loadLegacyGLB() {
+    if (typeof THREE.GLTFLoader === 'undefined') { buildFallbackShoe(); return; }
+    const loader = (typeof createVayelleGLTFLoader === 'function') ? createVayelleGLTFLoader() : new THREE.GLTFLoader();
+    const overlay = document.getElementById('loading-overlay');
+    const startLegacy = () => loader.load('/static/models/customizer_shoe.glb',
+      function(gltf) {
+        glbGroup = gltf.scene;
+        glbGroup.scale.set(1.4, 1.4, 1.4);
+        glbGroup.position.set(0, -0.25, 0);
+        glbGroup.traverse(o => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } });
+        applyLegacyColors(glbGroup, legacyColors);
+        scene.add(glbGroup);
+        onModelReady(glbGroup, null);
+        if (overlay) overlay.style.display = 'none';
+        document.getElementById('model-badge').textContent = '3D Studio · Sneaker';
+        if (designId) fetchAndApplyDesign();
+      },
+      undefined,
+      function() { buildFallbackShoe(); if (overlay) overlay.style.display = 'none'; }
+    );
+    if (typeof whenVayelleDecodersReady === 'function') whenVayelleDecodersReady().then(startLegacy);
+    else startLegacy();
+  }
+
+  function loadManagerUploadedGLB(modelPath) {
+    const overlay = document.getElementById('loading-overlay');
+    const badge = document.getElementById('model-badge');
+    const loader = (typeof createVayelleGLTFLoader === 'function') ? createVayelleGLTFLoader() : new THREE.GLTFLoader();
+    const startManagerLoad = () => loader.load(modelPath, function(gltf) {
+      glbGroup = gltf.scene;
+      let meshCount = 0;
+      glbGroup.traverse(obj => {
+        if (!obj.isMesh) return;
+        meshCount += 1;
+        obj.castShadow = true;
+        obj.receiveShadow = true;
+        if (Array.isArray(obj.material)) obj.material = obj.material.map(m => m ? m.clone() : m);
+        else if (obj.material) obj.material = obj.material.clone();
+      });
+      const bounds = new THREE.Box3().setFromObject(glbGroup);
+      if (!meshCount || bounds.isEmpty()) {
+        if (overlay) overlay.style.display = 'none';
+        document.getElementById('error-msg').textContent = 'This uploaded GLB has no visible 3D mesh.';
+        document.getElementById('error-overlay').style.display = 'flex';
+        return;
+      }
+      const center = bounds.getCenter(new THREE.Vector3());
+      const size = bounds.getSize(new THREE.Vector3());
+      const scale = 2.6 / Math.max(size.x, size.y, size.z, 0.0001);
+      glbGroup.scale.setScalar(scale);
+      glbGroup.position.sub(center.multiplyScalar(scale));
+      scene.add(glbGroup);
+      applyLegacyColors(glbGroup, legacyColors);
+      onModelReady(glbGroup, null);
+      if (overlay) overlay.style.display = 'none';
+      if (badge) badge.textContent = 'Full 3D · Custom GLB';
+      const note = document.getElementById('comp-controls');
+      if (note) note.innerHTML = '<div style="font-size:.76rem;color:#64748B;line-height:1.5;">Manager-uploaded 3D model. Use Assembly or 3D Decos for customization.</div>';
+      if (designId) fetchAndApplyDesign();
+    }, undefined, function(err) {
+      console.error('[VAYELLE Viewer] Manager GLB load failed:', err);
+      if (overlay) overlay.style.display = 'none';
+      document.getElementById('error-overlay').style.display = 'flex';
+    });
+    if (typeof whenVayelleDecodersReady === 'function') whenVayelleDecodersReady().then(startManagerLoad);
+    else startManagerLoad();
+  }
+
+  function applyLegacyColors(group, colors) {
+    group.traverse(o => {
+      if (!o.isMesh || !o.material) return;
+      if (!o._vayelleCloned) { o.material = o.material.clone(); o._vayelleCloned = true; }
+      const name = (o.name||'').toLowerCase(), mat = (o.material.name||'').toLowerCase();
+      if (name.includes('side')||name.includes('plane_1')||mat.includes('upper')) o.material.color.set(threeColor(colors.upper));
+      else if (name.includes('front')||mat.includes('sidedesign')) o.material.color.set(threeColor(colors.toe));
+      else if (name.includes('back')||name.includes('middle_back')||mat.includes('bottumback')) o.material.color.set(threeColor(colors.heel));
+      else if (name.includes('bottum')||name.includes('cube002')||mat.includes('sole')) o.material.color.set(threeColor(colors.sole));
+      else if (name.includes('lace')||name.includes('ring')||mat.includes('upper.002')) o.material.color.set(threeColor(colors.laces));
+      else if (name.includes('logo')||name.includes('stitch')||mat.includes('brick')) o.material.color.set(threeColor(colors.stripe));
+      o.material.needsUpdate = true;
+    });
+  }
+
+  function buildFallbackShoe() {
+    fallbackGroup = new THREE.Group();
+    const soleMesh = new THREE.Mesh(new THREE.BoxGeometry(2.4, 0.24, 0.88), new THREE.MeshStandardMaterial({ color: hexInt(legacyColors.sole), roughness: 0.75 }));
+    soleMesh.name = 'Outsole'; soleMesh.position.set(0, -0.3, 0); soleMesh.castShadow = true;
+    fallbackGroup.add(soleMesh);
+    const upperMesh = new THREE.Mesh(new THREE.BoxGeometry(1.85, 0.68, 0.78), new THREE.MeshStandardMaterial({ color: hexInt(legacyColors.upper), roughness: 0.45 }));
+    upperMesh.name = 'Upper_Body'; upperMesh.position.set(-0.1, 0.1, 0); upperMesh.castShadow = true;
+    fallbackGroup.add(upperMesh);
+    fallbackGroup.position.y = 0.08;
+    scene.add(fallbackGroup);
+    onModelReady(fallbackGroup, null);
+    document.getElementById('model-badge').textContent = '3D Preview (Geometric)';
+  }
+
+  /* ── Save & Hydrate Design ── */
+  function fetchAndApplyDesign() {
+    if (!designId) return;
+    fetch('/api/designs/' + designId).then(r => r.json()).then(d => {
+      const ds = (d.design || d).design_state || (d.design || d);
+      if (ds && ds.material) matParam = ds.material;
+      if (ds && (ds.sole || ds.sole_style)) soleParam = ds.sole || ds.sole_style;
+      if (ds && ds.environment && typeof Vayelle3DEnvironments !== 'undefined') {
+        Vayelle3DEnvironments.setEnvironment(ds.environment, true);
+      }
+      if (ds && ds.component_colors && Object.keys(matLookup).length) {
+        Object.assign(compColors, ds.component_colors);
+        applyVayelleColors(compColors);
+        Object.keys(compColors).forEach(k => {
+          const inp = document.querySelector(`input[data-comp="${k}"]`);
+          if (inp) inp.value = compColors[k];
+        });
+      } else if (ds && ds.colors) {
+        Object.assign(legacyColors, ds.colors);
+        if (glbGroup) applyLegacyColors(glbGroup, legacyColors);
+      }
+      if (glbGroup) {
+        applyViewerMaterialProfile();
+        if (ds && ds.part_materials && typeof Vayelle3DMaterials !== 'undefined') {
+          Vayelle3DMaterials.setPartOverrides(ds.part_materials);
+          Object.keys(ds.part_materials).forEach(pk => {
+            Vayelle3DMaterials.applyToComponent(pk, matLookup, ds.part_materials[pk], typeof VayelleAssembly !== 'undefined' ? VayelleAssembly : null);
+          });
+        }
+        applyViewerSoleProfile();
+        if (ds && ds.attached_sole && typeof Vayelle3DSoles !== 'undefined') {
+          Vayelle3DSoles.confirmAttachment(ds.attached_sole);
+        }
+      }
+      hydrateViewerDecorations(ds && Array.isArray(ds.decos) ? ds.decos : []);
+      if (ds && (ds.peel_off || ds.paint_art) && typeof VayellePeelPaint !== 'undefined') {
+        viewerPeelPaintState = VayellePeelPaint.normalizeState({ peel_off: ds.peel_off, paint_art: ds.paint_art });
+        VayellePeelPaint.saveDraft(shoeId, designId, viewerPeelPaintState);
+        if (typeof viewerPeelPaintController !== 'undefined' && viewerPeelPaintController) {
+          viewerPeelPaintController.setState(viewerPeelPaintState);
+        }
+        const restoredCount = Object.keys(viewerPeelPaintState.peel_off || {}).length + Object.keys(viewerPeelPaintState.paint_art || {}).length;
+        syncViewerPeelPaintChromeVisibility(restoredCount > 0);
+        if (typeof renderViewerPeelPaintUI === 'function') renderViewerPeelPaintUI();
+      }
+      refreshAllControlsUI();
+      pushHistory();
+    }).catch(() => {});
+  }
+
+  let saveStatusTimer = null;
+  function showViewerSaveStatus(html, tone) {
+    const el = document.getElementById('viewerSaveStatus');
+    if (!el) return;
+    if (saveStatusTimer) clearTimeout(saveStatusTimer);
+    el.className = 'viewer-save-status is-' + (tone || 'success');
+    el.innerHTML = html;
+    el.style.display = 'inline-flex';
+    saveStatusTimer = setTimeout(() => { el.style.display = 'none'; }, 5500);
+  }
+
+  window.saveViewerDesign = async function() {
+    if (!IS_LOGGED_IN) {
+      const nextUrl = encodeURIComponent(window.location.pathname + window.location.search);
+      showViewerSaveStatus('Please <a href="/login?next=' + nextUrl + '">sign in</a> to save.', 'warn');
+      return;
+    }
+    const btn = document.getElementById('viewerSaveDesignBtn');
+    const origText = btn ? btn.textContent : 'Save Design';
+    if (btn) { btn.disabled = true; btn.textContent = 'Saving...'; }
+    const shoeName = (SERVER_SHOE && (SERVER_SHOE.shoe_name || SERVER_SHOE.name)) || (vayelleConfig && vayelleConfig.displayName) || 'VAYELLE Shoe';
+    const partOverrides = (typeof Vayelle3DMaterials !== 'undefined') ? Vayelle3DMaterials.getPartOverrides() : {};
+    const payload = {
+      design_id: designId || null,
+      design_name: shoeName + ' Custom 3D',
+      shoe_id: shoeId || (SERVER_SHOE && (SERVER_SHOE._id || SERVER_SHOE.shoe_id)) || '',
+      shoe_name: shoeName,
+      component_colors: Object.assign({}, compColors),
+      design_state: {
+        component_colors: Object.assign({}, compColors),
+        colors: Object.assign({}, legacyColors),
+        material: matParam,
+        sole: attachedSoleSlug || soleParam,
+        attached_sole: attachedSoleSlug || null,
+        part_materials: partOverrides,
+        environment: activeEnvId,
+        decos: Array.isArray(viewerDecos) ? viewerDecos.slice() : [],
+        peel_off: Object.assign({}, (viewerPeelPaintState && viewerPeelPaintState.peel_off) || {}),
+        paint_art: Object.assign({}, (viewerPeelPaintState && viewerPeelPaintState.paint_art) || {}),
+        model_config_id: vayelleConfig ? modelConfigId : null,
+        model_version: '1.0',
+        schema: 'vayelle_v1'
+      }
+    };
+    try {
+      const resp = await fetch('/api/designs/save', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+      const ct = (resp.headers.get('content-type') || '').toLowerCase();
+      if (resp.redirected || resp.status === 401 || ct.indexOf('application/json') === -1) {
+        const nextUrl = encodeURIComponent(window.location.pathname + window.location.search);
+        showViewerSaveStatus('Please <a href="/login?next=' + nextUrl + '">sign in</a> to save.', 'warn');
+        return;
+      }
+      const data = await resp.json();
+      if (data && data.success) {
+        if (data.design_id) {
+          designId = data.design_id;
+          if (typeof VayelleDecoSync !== 'undefined' && typeof VayelleDecoSync.saveDraft === 'function') {
+            viewerDecos = VayelleDecoSync.saveDraft(shoeId, designId, viewerDecos);
+          }
+          if (typeof VayellePeelPaint !== 'undefined') {
+            VayellePeelPaint.saveDraft(shoeId, designId, viewerPeelPaintState);
+          }
+          syncViewerCustomizationLinks();
+        }
+        showViewerSaveStatus('Design saved' + (data.design_id ? ' (' + String(data.design_id).slice(-6) + ')' : '!'), 'success');
+      } else {
+        showViewerSaveStatus((data && data.error) || 'Could not save design.', 'error');
+      }
+    } catch (err) {
+      console.error('[VAYELLE Viewer] Save error:', err);
+      showViewerSaveStatus('Network error while saving.', 'error');
+    } finally {
+      if (btn) { btn.disabled = false; btn.textContent = origText; }
+    }
+  };
+
+  /* ── Cross-View URL & Nav Synchronization ── */
+  const backBtn = document.getElementById('backToStudioBtn');
+  const mode2dBtn = document.getElementById('mode2dStudioBtn');
+  const mode3dBtn = document.getElementById('modeNormal3dBtn');
+  const colorBtn = document.getElementById('viewerColorStudioBtn');
+
+  function syncViewerCustomizationLinks() {
+    const q = new URLSearchParams(window.location.search);
+    if (shoeId) q.set('shoe_id', shoeId);
+    if (modelConfigId) q.set('model_config_id', modelConfigId);
+    if (allowedPalette.length) q.set('palette', allowedPalette.join(','));
+    if (viewerDecos.length) {
+      const encoded = (typeof VayelleDecoSync !== 'undefined' && typeof VayelleDecoSync.encodeCompactURLDecos === 'function')
+        ? VayelleDecoSync.encodeCompactURLDecos(viewerDecos) : JSON.stringify(viewerDecos);
+      q.set('decos', encoded);
+    } else {
+      q.delete('decos');
+    }
+    if (typeof VayellePeelPaint !== 'undefined') {
+      const encodedPP = VayellePeelPaint.encodeURLParam(viewerPeelPaintState);
+      if (encodedPP) q.set('peel_paint', encodedPP);
+      else q.delete('peel_paint');
+    }
+    if (PEEL_OFF_WORKSPACE) {
+      q.set('workspace', 'peel_off');
+    }
+    if (designId) q.set('design_id', designId);
+    else q.delete('design_id');
+    if (SERVER_AI_CONCEPT && SERVER_AI_CONCEPT.id) {
+      q.set('concept_id', SERVER_AI_CONCEPT.id);
+      const upperVal = String(legacyColors.upper || '').toUpperCase();
+      const origPrimary = String(SERVER_AI_CONCEPT.primary_color || '').toUpperCase();
+      if (upperVal && origPrimary && upperVal !== origPrimary) {
+        q.set('tint_strength', '80');
+      }
+    }
+    Object.entries(legacyColors).forEach(([k, v]) => { if (v) q.set(k, v); });
+    Object.entries(compColors).forEach(([k, v]) => { if (v) q.set('comp_' + k, v); });
+    q.set('material', matParam);
+    q.set('sole_style', attachedSoleSlug || soleParam);
+
+    const qs = q.toString();
+    window.history.replaceState({}, '', window.location.pathname + '?' + qs);
+    const studioBase = PEEL_OFF_WORKSPACE ? ('/peel-off/' + encodeURIComponent(shoeId || 'vayelle-runner')) : '/studio';
+    if (backBtn) backBtn.href = studioBase + '?' + qs;
+    if (mode2dBtn) mode2dBtn.href = studioBase + '?' + qs;
+    if (mode3dBtn) mode3dBtn.href = studioBase + '?' + qs + '#live3d';
+
+    const cp = new URLSearchParams();
+    if (shoeId) cp.set('shoe_id', shoeId);
+    if (legacyColors.upper) cp.set('hex', legacyColors.upper.replace('#', ''));
+    if (colorBtn) colorBtn.href = '/colors?' + cp.toString();
+  }
+  syncViewerCustomizationLinks();
+
+  /* ── UI Tabs, Drawers, Decos, Assembly & Camera Presets ── */
+  const TAB_TITLES = {
+    materials: 'Materials & Parts',
+    colors: 'Component Colors',
+    textures: 'Tactile Finishes',
+    decos: '3D Craft & Logos',
+    assembly: 'Assembly Inspector',
+    environment: 'Studio Environments',
+    peel_paint: 'PEEL-OFF & PAINT ART STUDIO'
+  };
+
+  window.switchStudioTab = function(tabName) {
+    activeStudioTab = tabName || 'materials';
+    const leftDrawer = document.getElementById('comp-panel');
+    if (leftDrawer) leftDrawer.classList.remove('is-collapsed');
+    document.querySelectorAll('.vy-rail-btn[data-tab]').forEach(b => b.classList.toggle('active', b.dataset.tab === tabName));
+    document.querySelectorAll('#comp-panel .vy-drawer-body').forEach(p => p.classList.toggle('active', p.id === 'tab-' + tabName));
+    const t = document.getElementById('left-drawer-title');
+    if (t) t.textContent = TAB_TITLES[tabName] || 'Customize';
+    if (tabName !== 'decos' && typeof Vayelle3DDecos !== 'undefined' && Vayelle3DDecos.isPlaceModeActive()) {
+      Vayelle3DDecos.cancelPlaceMode();
+    }
+    if (typeof viewerPeelPaintController !== 'undefined' && viewerPeelPaintController) {
+      viewerPeelPaintController._opts.highlightEnabled = (activeStudioTab === 'peel_paint');
+      viewerPeelPaintController._refreshHighlights();
+    }
+    if (tabName === 'peel_paint' && typeof renderViewerPeelPaintUI === 'function') {
+      renderViewerPeelPaintUI();
+    }
+  };
+  window.toggleLeftDrawer = function() {
+    const d = document.getElementById('comp-panel');
+    if (d) d.classList.toggle('is-collapsed');
+  };
+  window.toggleRightSolesDrawer = function() {
+    const d = document.getElementById('right-soles-drawer');
+    if (d) d.classList.toggle('is-collapsed');
+  };
+  window.toggleDrawersFocus = function() {
+    const ld = document.getElementById('comp-panel');
+    const rd = document.getElementById('right-soles-drawer');
+    const anyOpen = (ld && !ld.classList.contains('is-collapsed')) || (rd && !rd.classList.contains('is-collapsed'));
+    if (ld) ld.classList.toggle('is-collapsed', anyOpen);
+    if (rd) rd.classList.toggle('is-collapsed', anyOpen);
+    const btn = document.getElementById('btn-expand-stage');
+    if (btn) btn.classList.toggle('is-active', anyOpen);
+  };
+
+  function renderAssemblyParts(parts) {
+    const list = document.getElementById('asm-parts-list');
+    if (!list) return;
+    if (!parts || !parts.length) { list.innerHTML = '<div style="color:#64748B;font-size:.75rem;">No inspectable meshes found.</div>'; return; }
+    const sel = VayelleAssembly.getSelectedPart(), selId = sel ? sel.id : null;
+    list.innerHTML = parts.map(p => {
+      const isSel = p.id === selId, isHidden = !p.visible;
+      return `<div class="asm-part-row ${isSel ? 'selected' : ''} ${isHidden ? 'is-hidden' : ''}" onclick="VayelleAssembly.selectPart('${p.id}')">
+        <span class="asm-part-name" title="${p.name}">${p.label}</span>
+        <button type="button" class="mini-icon-btn ${isHidden ? 'is-active' : ''}" onclick="event.stopPropagation(); VayelleAssembly.togglePartVisibility('${p.id}')">${isHidden ? 'Show' : 'Hide'}</button>
+        <button type="button" class="mini-icon-btn ${VayelleAssembly._isolatedId === p.id ? 'is-active' : ''}" onclick="event.stopPropagation(); VayelleAssembly.isolatePart('${p.id}')">Iso</button>
+      </div>`;
+    }).join('');
+  }
+  function renderAssemblyInspector(part) {
+    const box = document.getElementById('asm-inspector');
+    renderAssemblyParts(VayelleAssembly.getParts());
+    if (!box) return;
+    if (!part) { box.style.display = 'none'; return; }
+    box.style.display = 'flex';
+    document.getElementById('asm-sel-name').textContent = part.label;
+    document.getElementById('asm-sel-badge').textContent = part.componentKey || 'Mesh';
+    const visBtn = document.getElementById('asm-sel-vis-btn');
+    if (visBtn) visBtn.textContent = part.visible ? 'Hide' : 'Show';
+    const isoBtn = document.getElementById('asm-sel-iso-btn');
+    if (isoBtn) { const iso = VayelleAssembly._isolatedId === part.id; isoBtn.textContent = iso ? 'Show All' : 'Isolate'; isoBtn.classList.toggle('is-active', iso); }
+    ['x','y','z'].forEach(ax => {
+      const o = Number(part.manualOffset[ax] || 0), r = Number(part.manualRotation[ax] || 0);
+      document.getElementById('asm-off-' + ax).value = o; document.getElementById('asm-off-' + ax + '-val').textContent = o.toFixed(2);
+      document.getElementById('asm-rot-' + ax).value = r; document.getElementById('asm-rot-' + ax + '-val').textContent = Math.round(r) + '°';
+    });
+  }
+
+  window.toggleAssemblyExplode = function() { if (typeof VayelleAssembly !== 'undefined') VayelleAssembly.toggleExplode(); };
+  window.onExplodeSliderInput = function(val) { if (typeof VayelleAssembly !== 'undefined') VayelleAssembly.setExplode(Number(val) / 100); };
+  window.assemblyShowAll = function() { if (typeof VayelleAssembly !== 'undefined') VayelleAssembly.showAllParts(); };
+  window.assemblyResetAll = function() { if (typeof VayelleAssembly !== 'undefined') VayelleAssembly.resetAll(true); };
+  window.assemblyToggleSelectedVis = function() { const p = VayelleAssembly.getSelectedPart(); if (p) VayelleAssembly.togglePartVisibility(p.id); };
+  window.assemblyIsolateSelected = function() { const p = VayelleAssembly.getSelectedPart(); if (p) VayelleAssembly.isolatePart(p.id); };
+  window.assemblyResetSelected = function() { const p = VayelleAssembly.getSelectedPart(); if (p) { VayelleAssembly.resetPart(p.id); renderAssemblyInspector(p); } };
+  window.assemblyMoveSelected = function(axis, val) { const p = VayelleAssembly.getSelectedPart(); if (!p) return; VayelleAssembly.setPartOffset(p.id, axis, Number(val)); document.getElementById('asm-off-' + axis + '-val').textContent = Number(val).toFixed(2); };
+  window.assemblyRotateSelected = function(axis, val) { const p = VayelleAssembly.getSelectedPart(); if (!p) return; VayelleAssembly.setPartRotation(p.id, axis, Number(val)); document.getElementById('asm-rot-' + axis + '-val').textContent = Math.round(Number(val)) + '°'; };
+
+  /* ── 3D Craft Library UI ── */
+  const DECO_CATEGORY_DEFS = [
+    { id: 'all', label: 'All' }, { id: 'zardozi', label: 'Zardozi' }, { id: 'embroidery', label: 'Embroidery' },
+    { id: 'rhinestones', label: 'Rhinestones' }, { id: 'pearls', label: 'Pearls' }, { id: 'bows', label: 'Bows' },
+    { id: 'formal', label: 'Formal' }, { id: 'logos', label: 'Logos' }, { id: 'patterns', label: 'Patterns' }
+  ];
+  function escDecoHtml(str) { return String(str == null ? '' : str).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+  function updateDecoCompatibilityBadge() {
+    const badge = document.getElementById('deco-compat-badge');
+    if (!badge) return;
+    const label = (viewerShoeProfile && viewerShoeProfile.label) ? viewerShoeProfile.label : 'Shoe';
+    badge.textContent = showAllDecos ? ('All styles (' + label + ')') : ('Curated for: ' + label);
+  }
+  function initDecoUIStatic() {
+    updateDecoCompatibilityBadge();
+    if (typeof Vayelle3DDecos === 'undefined') return;
+    const zoneWrap = document.getElementById('deco-zone-chips');
+    if (zoneWrap) zoneWrap.innerHTML = Vayelle3DDecos.getZones().map(z => `<button type="button" class="zone-chip ${z.id === activeQuickZone ? 'active' : ''}" onclick="selectDecoQuickZone('${z.id}', this)">${z.label}</button>`).join('');
+    const finishWrap = document.getElementById('deco-finish-grid');
+    if (finishWrap) finishWrap.innerHTML = Vayelle3DDecos.getFinishes().map(f => `<button type="button" class="finish-pill" data-finish="${f.id}" onclick="setDecoFinish('${f.id}')"><span class="finish-dot" style="background:${f.swatch};"></span><span>${f.label}</span></button>`).join('');
+    renderDecoCatalog();
+  }
+  function renderDecoCatalog() {
+    updateDecoCompatibilityBadge();
+    const grid = document.getElementById('deco-catalog-grid'), chipsWrap = document.getElementById('deco-cat-chips');
+    if (!grid || typeof Vayelle3DDecos === 'undefined') return;
+    const all = Vayelle3DDecos.getManifest();
+    const compatible = (typeof VayelleDecoSync !== 'undefined' && typeof VayelleDecoSync.filterManifest === 'function')
+      ? VayelleDecoSync.filterManifest(all, viewerShoeProfile, showAllDecos) : all;
+    const presentCats = new Set(compatible.map(it => it && it.category).filter(Boolean));
+    if (activeDecoCategory !== 'all' && !presentCats.has(activeDecoCategory)) activeDecoCategory = 'all';
+    if (chipsWrap) {
+      chipsWrap.innerHTML = DECO_CATEGORY_DEFS.filter(c => c.id === 'all' || presentCats.has(c.id)).map(c =>
+        `<button type="button" class="cat-chip ${activeDecoCategory === c.id ? 'active' : ''}" data-cat="${c.id}" onclick="filterDecoCategory('${c.id}', this)">${c.label}</button>`
+      ).join('');
+    }
+    const items = compatible.filter(it => activeDecoCategory === 'all' || it.category === activeDecoCategory);
+    if (!items.length) { grid.innerHTML = '<div style="font-size:.74rem;color:#64748B;grid-column:1/-1;">No matching decorations.</div>'; return; }
+    grid.innerHTML = items.map(item => `
+      <button type="button" class="deco-card ${armedDecoItemId === item.id ? 'is-arming' : ''}" onclick="onDecoCatalogClick('${escDecoHtml(item.id)}')">
+        ${item.preview_2d_url ? `<div class="deco-card-thumb"><img src="${escDecoHtml(item.preview_2d_url)}" alt="${escDecoHtml(item.name)}" loading="lazy"></div>` : ''}
+        <span class="deco-card-cat">${escDecoHtml(item.category)}</span>
+        <span class="deco-card-name">${escDecoHtml(item.name)}</span>
+        <span class="deco-card-desc">${escDecoHtml(item.description || '3D relief')}</span>
+      </button>`).join('');
+  }
+  window.toggleShowAllDecos = function(checked) { showAllDecos = Boolean(checked); renderDecoCatalog(); };
+  function renderDecoInspector(inst) {
+    const box = document.getElementById('deco-inspector'); if (!box) return;
+    if (!inst) { box.style.display = 'none'; return; }
+    box.style.display = 'flex';
+    document.getElementById('deco-sel-name').textContent = inst.name;
+    document.getElementById('deco-sel-zone').textContent = (inst.zone || 'custom').replace(/_/g, ' ');
+    document.getElementById('deco-scale-slider').value = inst.scale;
+    document.getElementById('deco-scale-val').textContent = Number(inst.scale).toFixed(2) + 'x';
+    document.getElementById('deco-rot-slider').value = inst.rotationDeg;
+    document.getElementById('deco-rot-val').textContent = Math.round(inst.rotationDeg) + ' deg';
+    const visBtn = document.getElementById('deco-vis-btn'); if (visBtn) visBtn.textContent = inst.visible ? 'Hide' : 'Show';
+    const repoBtn = document.getElementById('deco-reposition-btn'); if (repoBtn) repoBtn.classList.toggle('is-active', Boolean(Vayelle3DDecos._repositionMode));
+    document.querySelectorAll('#deco-finish-grid .finish-pill').forEach(p => p.classList.toggle('active', p.dataset.finish === inst.finish));
+  }
+  function renderAppliedDecos(list, sel) {
+    const wrap = document.getElementById('deco-applied-list'); if (!wrap) return;
+    if (!list || !list.length) { wrap.innerHTML = '<div style="font-size:.73rem;color:#64748B;">No physical 3D embellishments placed yet.</div>'; return; }
+    const selId = sel ? sel.id : null;
+    wrap.innerHTML = list.map(inst => `<div class="applied-deco-row ${inst.id === selId ? 'selected' : ''}" onclick="Vayelle3DDecos.selectInstance('${inst.id}')">
+      <span style="flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${inst.name}</span>
+      <button type="button" class="mini-icon-btn ${!inst.visible ? 'is-active' : ''}" onclick="event.stopPropagation(); Vayelle3DDecos.toggleInstanceVisibility('${inst.id}')">${inst.visible ? 'Hide' : 'Show'}</button>
+      <button type="button" class="mini-icon-btn" style="color:#B42318;" onclick="event.stopPropagation(); Vayelle3DDecos.deleteInstance('${inst.id}')">X</button>
+    </div>`).join('');
+  }
+  window.setDecoPlacementMode = function(m) {
+    decoPlacementMode = m;
+    document.getElementById('deco-mode-click').classList.toggle('active', m === 'click');
+    document.getElementById('deco-mode-zone').classList.toggle('active', m === 'zone');
+    document.getElementById('deco-zone-wrap').style.display = m === 'zone' ? 'block' : 'none';
+    if (m === 'zone' && typeof Vayelle3DDecos !== 'undefined') Vayelle3DDecos.cancelPlaceMode();
+  };
+  window.selectDecoQuickZone = function(zid, btn) { activeQuickZone = zid; document.querySelectorAll('#deco-zone-chips .zone-chip').forEach(c => c.classList.remove('active')); if (btn) btn.classList.add('active'); };
+  window.filterDecoCategory = function(cat, btn) { activeDecoCategory = cat; document.querySelectorAll('#deco-cat-chips .cat-chip').forEach(c => c.classList.remove('active')); if (btn) btn.classList.add('active'); renderDecoCatalog(); };
+  window.onDecoCatalogClick = function(id) {
+    if (typeof Vayelle3DDecos === 'undefined') return;
+    if (decoPlacementMode === 'zone') Vayelle3DDecos.placeOnZone(id, activeQuickZone).catch(e => console.warn(e));
+    else { if (armedDecoItemId === id) Vayelle3DDecos.cancelPlaceMode(); else Vayelle3DDecos.enterPlaceMode(id); }
+  };
+  window.cancelDecoPlaceMode = () => { if (typeof Vayelle3DDecos !== 'undefined') Vayelle3DDecos.cancelPlaceMode(); };
+  window.toggleDecoReposition = () => { if (typeof Vayelle3DDecos !== 'undefined') Vayelle3DDecos.setRepositionMode(!Vayelle3DDecos._repositionMode); };
+  window.nudgeSelectedDeco = (du, dv) => { if (typeof Vayelle3DDecos !== 'undefined') Vayelle3DDecos.nudgeSelected(du, dv); };
+  window.onDecoScaleInput = (v) => { document.getElementById('deco-scale-val').textContent = Number(v).toFixed(2) + 'x'; if (typeof Vayelle3DDecos !== 'undefined') Vayelle3DDecos.setSelectedScale(Number(v)); };
+  window.onDecoRotateInput = (v) => { document.getElementById('deco-rot-val').textContent = Math.round(Number(v)) + ' deg'; if (typeof Vayelle3DDecos !== 'undefined') Vayelle3DDecos.setSelectedRotation(Number(v)); };
+  window.setDecoFinish = (id) => { if (typeof Vayelle3DDecos !== 'undefined') Vayelle3DDecos.setSelectedFinish(id); };
+  window.toggleSelectedDecoVis = () => { const i = Vayelle3DDecos.getSelectedInstance(); if (i) Vayelle3DDecos.toggleInstanceVisibility(i.id); };
+  window.deleteSelectedDeco = () => { const i = Vayelle3DDecos.getSelectedInstance(); if (i) Vayelle3DDecos.deleteInstance(i.id); };
+
+  /* ── Camera Controls (Rotate / Pan / Zoom / Reset / Presets) ── */
+  function updateAutoRotateBtn() {
+    const btn = document.getElementById('btn-autorotate');
+    if (btn) btn.classList.toggle('is-active', autoRotate);
+  }
+  window.setNavigationMode = function(mode) {
+    navMode = mode;
+    document.getElementById('nav-mode-rotate').classList.toggle('active', mode === 'rotate');
+    document.getElementById('nav-mode-pan').classList.toggle('active', mode === 'pan');
+    if (controls && typeof THREE.MOUSE !== 'undefined') {
+      controls.mouseButtons.LEFT = (mode === 'pan') ? THREE.MOUSE.PAN : THREE.MOUSE.ROTATE;
+    }
+  };
+  window.zoomCamera = function(factor) {
+    if (!controls) return;
+    const offset = camera.position.clone().sub(controls.target);
+    const nextDist = Math.max(controls.minDistance || 0.7, Math.min(controls.maxDistance || 14, offset.length() * factor));
+    offset.setLength(nextDist);
+    camera.position.copy(controls.target).add(offset);
+    controls.update();
+  };
+  window.resetCamera = function() {
+    frameModelInStage(glbGroup || fallbackGroup, vayelleConfig);
+  };
+  window.setCameraPreset = function(preset, btn) {
+    document.querySelectorAll('.vy-camera-dock .cam-preset-btn[onclick*="setCameraPreset"]').forEach(b => b.classList.remove('active'));
+    if (btn) btn.classList.add('active');
+    if (controls && autoRotate) { autoRotate = false; controls.autoRotate = false; updateAutoRotateBtn(); }
+    const info = (typeof VayelleAssembly !== 'undefined' && VayelleAssembly._shoeInfo) ? VayelleAssembly._shoeInfo : null;
+    const center = info ? info.center.clone() : new THREE.Vector3(0, 0.05, 0);
+    const D = info ? info.maxDim : 2.6;
+    const toe = info ? info.toeDir.clone() : new THREE.Vector3(1, 0, 0);
+    const lat = info ? info.latVec.clone() : new THREE.Vector3(0, 0, 1);
+    const up  = new THREE.Vector3(0, 1, 0);
+    let pos = center.clone(), target = center.clone();
+    if (preset === 'hero') pos.addScaledVector(toe, D * 0.96).addScaledVector(lat, D * 1.16).addScaledVector(up, D * 0.56);
+    else if (preset === 'side') pos.addScaledVector(lat, D * 1.50).addScaledVector(up, D * 0.18);
+    else if (preset === 'toe') { target.addScaledVector(toe, D * 0.25); pos.addScaledVector(toe, D * 1.05).addScaledVector(lat, D * 0.45).addScaledVector(up, D * 0.52); }
+    else if (preset === 'heel') { target.addScaledVector(toe, -D * 0.22); pos.addScaledVector(toe, -D * 1.15).addScaledVector(lat, D * 0.42).addScaledVector(up, D * 0.42); }
+    else if (preset === 'top') pos.addScaledVector(up, D * 1.62).addScaledVector(lat, D * 0.08);
+    camera.position.copy(pos);
+    if (controls) { controls.target.copy(target); controls.update(); }
+  };
+  window.resetColors = function() {
+    if (!vayelleConfig) return;
+    Object.keys(vayelleConfig.components).forEach(k => {
+      const def = vayelleConfig.components[k].default || '#FFFFFF';
+      compColors[k] = def;
+      const inp = document.querySelector(`input[data-comp="${k}"]`);
+      if (inp) inp.value = def;
+    });
+    if (typeof VayelleState !== 'undefined') VayelleState.deserialize({ productId: shoeId, componentColors: compColors, material: matParam, sole: soleParam });
+    applyVayelleColors(compColors);
+    renderPartsQuickGrid();
+    pushHistory();
+    syncViewerCustomizationLinks();
+  };
+  window.toggleWireframe = function() {
+    wireframe = !wireframe;
+    const grp = glbGroup || fallbackGroup;
+    if (grp) grp.traverse(o => {
+      if (o.isMesh && !(o.userData && (o.userData.vayelle3DDeco || o.userData.vayelleTransientHighlight))) {
+        (Array.isArray(o.material) ? o.material : [o.material]).forEach(m => { if (m) m.wireframe = wireframe; });
+      }
+    });
+    const btn = document.getElementById('btn-wireframe');
+    if (btn) btn.classList.toggle('is-active', wireframe);
+  };
+  window.toggleAutoRotate = function() {
+    autoRotate = !autoRotate;
+    if (controls) controls.autoRotate = autoRotate;
+    updateAutoRotateBtn();
+  };
+
+  function refreshAllControlsUI() {
+    renderMaterialsUI();
+    renderTexturesUI();
+    renderPartsQuickGrid();
+    renderSolesCollectionUI();
+    renderEnvironmentsUI();
+    updateTargetHUD();
+    updateDesignSummaryUI();
+  }
+
+  /* ── Render Loop & Resize ── */
+  (function animate() {
+    requestAnimationFrame(animate);
+    if (controls) controls.update();
+    renderer.render(scene, camera);
+  })();
+  function handleStageResize() {
+    W = container.clientWidth; H = container.clientHeight;
+    if (!W || !H) return;
+    camera.aspect = W / H; camera.updateProjectionMatrix();
+    renderer.setSize(W, H, false);
+  }
+  window.addEventListener('resize', handleStageResize);
+  if (typeof ResizeObserver !== 'undefined') {
+    const stageRO = new ResizeObserver(() => handleStageResize());
+    stageRO.observe(container);
+  }
+
+  /* ── Keyboard Undo/Redo Shortcuts ── */
+  window.addEventListener('keydown', e => {
+    if ((e.ctrlKey || e.metaKey) && !e.shiftKey && e.key.toLowerCase() === 'z') { e.preventDefault(); window.performUndo(); }
+    else if ((e.ctrlKey || e.metaKey) && (e.key.toLowerCase() === 'y' || (e.shiftKey && e.key.toLowerCase() === 'z'))) { e.preventDefault(); window.performRedo(); }
+  });
+
+  /* ── Peel-off & Paint Art Studio Controller ── */
+  let viewerPeelPaintMode = 'peel_off';
+  let viewerPeelPaintSelectedPanel = null;
+  viewerPeelPaintController = (typeof VayellePeelPaint !== 'undefined')
+    ? new VayellePeelPaint.Controller({
+        highlightEnabled: false,
+        onMaterialCloned: function(oldMat, newMat) {
+          Object.keys(matLookup).forEach(function(k) {
+            const list = matLookup[k];
+            if (Array.isArray(list) && list.indexOf(oldMat) !== -1 && list.indexOf(newMat) === -1) {
+              list.push(newMat);
+            }
+          });
+        },
+        onTextureApplied: function() {
+          if (typeof VayellePeelPaint !== 'undefined') VayellePeelPaint.refreshCompareModalIfOpen();
+        }
+      })
+    : null;
+
+  function attachViewerPeelPaintController(group) {
+    if (!viewerPeelPaintController || !group) return;
+    const cfg = viewerPeelPaintController.attachModel(group, shoeId, modelConfigId);
+    if (cfg) {
+      viewerPeelPaintController._opts.highlightEnabled = (activeStudioTab === 'peel_paint');
+      viewerPeelPaintController.setState(viewerPeelPaintState);
+      if (viewerPeelPaintSelectedPanel && cfg.panels.some(p => p.id === viewerPeelPaintSelectedPanel)) {
+        viewerPeelPaintController.selectPanel(viewerPeelPaintSelectedPanel);
+      } else if (cfg.panels.length) {
+        viewerPeelPaintSelectedPanel = cfg.panels[0].id;
+        viewerPeelPaintController.selectPanel(viewerPeelPaintSelectedPanel);
+      }
+    } else {
+      viewerPeelPaintSelectedPanel = null;
+    }
+    renderViewerPeelPaintUI();
+  }
+
+  function _commitViewerPeelPaintState() {
+    if (!viewerPeelPaintController || typeof VayellePeelPaint === 'undefined') return;
+    viewerPeelPaintState = viewerPeelPaintController.getState();
+    VayellePeelPaint.saveDraft(shoeId, designId, viewerPeelPaintState);
+    renderViewerPeelPaintUI();
+    pushHistory();
+    syncViewerCustomizationLinks();
+    VayellePeelPaint.refreshCompareModalIfOpen();
+  }
+
+  window.setViewerPeelPaintMode = function(mode) {
+    viewerPeelPaintMode = (mode === 'paint_art') ? 'paint_art' : 'peel_off';
+    renderViewerPeelPaintUI();
+  };
+
+  window.selectViewerPeelPaintPanel = function(panelId) {
+    viewerPeelPaintSelectedPanel = panelId;
+    if (viewerPeelPaintController) {
+      viewerPeelPaintController._opts.highlightEnabled = (activeStudioTab === 'peel_paint');
+      viewerPeelPaintController.selectPanel(panelId);
+    }
+    renderViewerPeelPaintUI();
+  };
+
+  window.applyViewerPeelPaintDesign = function(designSlug) {
+    if (!viewerPeelPaintController) return;
+    const cfg = viewerPeelPaintController.getConfig();
+    if (!cfg) return;
+    if (!viewerPeelPaintSelectedPanel && cfg.panels.length) viewerPeelPaintSelectedPanel = cfg.panels[0].id;
+    if (!viewerPeelPaintSelectedPanel) return;
+    if (viewerPeelPaintMode === 'peel_off') viewerPeelPaintController.applyPeelOff(viewerPeelPaintSelectedPanel, designSlug);
+    else viewerPeelPaintController.applyPaintArt(viewerPeelPaintSelectedPanel, designSlug);
+    _commitViewerPeelPaintState();
+  };
+
+  window.removeViewerPeelPaintSelectedPanel = function() {
+    if (!viewerPeelPaintController || !viewerPeelPaintSelectedPanel) return;
+    if (viewerPeelPaintMode === 'peel_off') viewerPeelPaintController.applyPeelOff(viewerPeelPaintSelectedPanel, null);
+    else viewerPeelPaintController.applyPaintArt(viewerPeelPaintSelectedPanel, null);
+    _commitViewerPeelPaintState();
+  };
+
+  window.clearAllViewerPeelPaint = function() {
+    if (!viewerPeelPaintController) return;
+    viewerPeelPaintController.clearAll();
+    _commitViewerPeelPaintState();
+  };
+
+  window._viewerRemovePeelOrPaint = function(kind, panelId) {
+    if (!viewerPeelPaintController || !panelId) return;
+    if (kind === 'peel_off') viewerPeelPaintController.applyPeelOff(panelId, null);
+    else viewerPeelPaintController.applyPaintArt(panelId, null);
+    _commitViewerPeelPaintState();
+  };
+
+  window.openViewerPeelPaintCompare = function() {
+    if (typeof VayellePeelPaint === 'undefined') return;
+    const shoeName = (SERVER_SHOE && (SERVER_SHOE.shoe_name || SERVER_SHOE.name)) || (vayelleConfig && vayelleConfig.displayName) || 'Sneaker';
+    VayellePeelPaint.openCompareModal({
+      renderer: renderer,
+      scene: scene,
+      camera: camera,
+      modelGroup: glbGroup || fallbackGroup,
+      controller: viewerPeelPaintController,
+      shoeConfig: vayelleConfig,
+      shoeName: shoeName
+    });
+  };
+
+  function renderViewerPeelPaintUI() {
+    if (typeof VayellePeelPaint === 'undefined') return;
+    const shoeGrid = document.getElementById('viewerPeelPaintShoeGrid');
+    const unsupBox = document.getElementById('viewerPeelPaintUnsupported');
+    const supBox = document.getElementById('viewerPeelPaintSupported');
+    if (!shoeGrid || !unsupBox || !supBox) return;
+
+    const activeCfg = VayellePeelPaint.resolveSupportedConfig(shoeId, modelConfigId);
+    shoeGrid.innerHTML = '';
+    VayellePeelPaint.getSupportedList().forEach(function(item) {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      const isAct = Boolean(activeCfg && activeCfg.id === item.id);
+      btn.className = 'vy-pp-sneaker-btn' + (isAct ? ' active' : '');
+      btn.innerHTML = '<img src="' + item.previewImage + '" alt="' + item.displayName + '"><span>' + item.displayName + '</span>';
+      btn.onclick = function() {
+        window.location.href = '/viewer?shoe_id=' + encodeURIComponent(item.id) + '&model_config_id=' + encodeURIComponent(item.configId) + '&workspace=peel_off&tab=peel_paint';
+      };
+      shoeGrid.appendChild(btn);
+    });
+
+    if (!activeCfg) {
+      unsupBox.style.display = 'block';
+      supBox.style.display = 'none';
+      return;
+    }
+
+    unsupBox.style.display = 'none';
+    supBox.style.display = 'flex';
+
+    const peelBtn = document.getElementById('viewerPeelModeBtn');
+    const paintBtn = document.getElementById('viewerPaintModeBtn');
+    const noteEl = document.getElementById('viewerPeelPaintModeNote');
+    if (peelBtn) peelBtn.classList.toggle('active', viewerPeelPaintMode === 'peel_off');
+    if (paintBtn) paintBtn.classList.toggle('active', viewerPeelPaintMode === 'paint_art');
+    if (noteEl) {
+      noteEl.innerHTML = (viewerPeelPaintMode === 'peel_off')
+        ? '<strong>Peel-off Material:</strong> Adds a separate curved decorative skin with physical edge thickness onto the selected panel.'
+        : '<strong>Paint Art:</strong> Applies illustrated artwork directly onto the shoe panel surface following its UV geometry.';
+    }
+
+    if (!viewerPeelPaintSelectedPanel || !activeCfg.panels.some(p => p.id === viewerPeelPaintSelectedPanel)) {
+      viewerPeelPaintSelectedPanel = activeCfg.panels[0].id;
+    }
+    const st = viewerPeelPaintController ? viewerPeelPaintController.getState() : viewerPeelPaintState;
+    const activeMap = viewerPeelPaintMode === 'peel_off' ? st.peel_off : st.paint_art;
+
+    const panelsEl = document.getElementById('viewerPeelPaintPanels');
+    if (panelsEl) {
+      panelsEl.innerHTML = '';
+      activeCfg.panels.forEach(function(panel) {
+        const chip = document.createElement('button');
+        chip.type = 'button';
+        const hasAny = Boolean(st.peel_off[panel.id] || st.paint_art[panel.id]);
+        chip.className = 'vy-pp-panel-chip' + (panel.id === viewerPeelPaintSelectedPanel ? ' active' : '') + (hasAny ? ' has-design' : '');
+        chip.dataset.panelId = panel.id;
+        chip.innerHTML = '<span class="vy-pp-panel-dot"></span><span>' + panel.label + '</span>';
+        chip.onclick = function() { selectViewerPeelPaintPanel(panel.id); };
+        panelsEl.appendChild(chip);
+      });
+    }
+
+    const gridEl = document.getElementById('viewerPeelPaintDesignGrid');
+    const list = viewerPeelPaintMode === 'peel_off' ? VayellePeelPaint.PEEL_OFF_DESIGNS : VayellePeelPaint.PAINT_ART_DESIGNS;
+    const currentApplied = activeMap[viewerPeelPaintSelectedPanel] || null;
+    if (gridEl) {
+      gridEl.innerHTML = '';
+      list.forEach(function(design) {
+        const card = document.createElement('button');
+        card.type = 'button';
+        card.className = 'vy-pp-card' + (currentApplied === design.id ? ' active' : '');
+        card.dataset.designId = design.id;
+        card.innerHTML =
+          '<div class="vy-pp-card-thumb"><img src="' + design.thumbUrl + '" alt="' + design.name + '" loading="lazy"></div>' +
+          '<span class="vy-pp-card-style">' + design.style + '</span>' +
+          '<span class="vy-pp-card-name">' + design.name + '</span>';
+        card.onclick = function() { applyViewerPeelPaintDesign(design.id); };
+        gridEl.appendChild(card);
+      });
+    }
+
+    const appEl = document.getElementById('viewerPeelPaintAppliedList');
+    if (appEl) {
+      const rows = [];
+      activeCfg.panels.forEach(function(p) {
+        if (st.peel_off[p.id]) {
+          const d = VayellePeelPaint.PEEL_OFF_DESIGNS.find(x => x.id === st.peel_off[p.id]);
+          rows.push('<div class="vy-pp-applied-row"><span><strong>' + p.label + '</strong> · Peel: ' + (d ? d.name : st.peel_off[p.id]) + '</span><button type="button" class="mini-icon-btn" style="color:#B42318;" onclick="_viewerRemovePeelOrPaint(\'peel_off\',\'' + p.id + '\')">X</button></div>');
+        }
+        if (st.paint_art[p.id]) {
+          const d2 = VayellePeelPaint.PAINT_ART_DESIGNS.find(x => x.id === st.paint_art[p.id]);
+          rows.push('<div class="vy-pp-applied-row"><span><strong>' + p.label + '</strong> · Paint: ' + (d2 ? d2.name : st.paint_art[p.id]) + '</span><button type="button" class="mini-icon-btn" style="color:#B42318;" onclick="_viewerRemovePeelOrPaint(\'paint_art\',\'' + p.id + '\')">X</button></div>');
+        }
+      });
+      appEl.innerHTML = rows.length ? rows.join('') : '<span style="font-size:.7rem;color:#64748B;">No Peel-off or Paint Art applied yet.</span>';
+    }
+  }
+
+  // Click-on-shoe panel picking when Peel & Paint tab is active
+  let _ppDown = null;
+  canvas.addEventListener('pointerdown', function(e) {
+    _ppDown = { x: e.clientX, y: e.clientY };
+  });
+  canvas.addEventListener('pointerup', function(e) {
+    if (!_ppDown || activeStudioTab !== 'peel_paint' || !viewerPeelPaintController || !viewerPeelPaintController.isSupported()) return;
+    const dx = e.clientX - _ppDown.x, dy = e.clientY - _ppDown.y;
+    _ppDown = null;
+    if (dx * dx + dy * dy > 36) return;
+    const grp = glbGroup || fallbackGroup;
+    if (!grp) return;
+    const rect = canvas.getBoundingClientRect();
+    const ndc = new THREE.Vector2(((e.clientX - rect.left) / rect.width) * 2 - 1, -((e.clientY - rect.top) / rect.height) * 2 + 1);
+    const ray = new THREE.Raycaster();
+    ray.setFromCamera(ndc, camera);
+    const hits = ray.intersectObject(grp, true).filter(h => h.object && h.object.visible !== false);
+    for (let i = 0; i < hits.length; i++) {
+      const pid = viewerPeelPaintController.pickPanelFromObject(hits[i].object);
+      if (pid) { selectViewerPeelPaintPanel(pid); break; }
+    }
+  });
+
+  window.addEventListener('storage', function(e) {
+    if (!e || !e.key || typeof VayellePeelPaint === 'undefined') return;
+    if (e.key.indexOf(VayellePeelPaint.STORAGE_PREFIX) === 0) {
+      viewerPeelPaintState = VayellePeelPaint.loadDraft(shoeId, designId);
+      if (viewerPeelPaintController) viewerPeelPaintController.setState(viewerPeelPaintState);
+      renderViewerPeelPaintUI();
+      syncViewerCustomizationLinks();
+    }
+  });
+
+  /* ── Boot Studio ── */
+  initDecoUIStatic();
+  renderViewerPeelPaintUI();
+  const hasAnyViewerPP = (Object.keys(viewerPeelPaintState.peel_off || {}).length + Object.keys(viewerPeelPaintState.paint_art || {}).length) > 0;
+  syncViewerPeelPaintChromeVisibility(hasAnyViewerPP);
+  if (params.get('tab') === 'peel_paint' || (PEEL_OFF_WORKSPACE && typeof VayellePeelPaint !== 'undefined' && VayellePeelPaint.isSupported(shoeId, modelConfigId))) {
+    window.switchStudioTab('peel_paint');
+  }
+  refreshAllControlsUI();
+
+  const managerModelPath = SERVER_SHOE && SERVER_SHOE.shoe_type === 'customizable' && !vayelleConfig
+    ? ((SERVER_SHOE.model && SERVER_SHOE.model.path) || SERVER_SHOE.model_path || SERVER_SHOE.model_url || '') : '';
+  if (managerModelPath) {
+    const ctrl = document.getElementById('comp-controls');
+    if (ctrl) ctrl.innerHTML = '<div style="font-size:.76rem;color:#64748B;">Loading custom uploaded model...</div>';
+    loadManagerUploadedGLB(managerModelPath);
+  } else if (vayelleConfig) {
+    buildCompPanel(vayelleConfig);
+    loadVayelleGLB(vayelleConfig,
+      () => { if (designId) fetchAndApplyDesign(); },
+      () => loadLegacyGLB()
+    );
+  } else {
+    const ctrl = document.getElementById('comp-controls');
+    if (ctrl) ctrl.innerHTML = '<div style="font-size:.76rem;color:#64748B;">No component config for this shoe.</div>';
+    loadLegacyGLB();
+  }
+
+  window.VAYELLE_ON_FOOT_TEMPLATES = {{ (on_foot_templates | default([])) | tojson }};
+  window.openViewerOnFootPreview = function () {
+    if (typeof VayelleOnFoot === 'undefined') return;
+    var productInfo = Object.assign({}, SERVER_SHOE || {}, {
+      shoe_name: (SERVER_SHOE && (SERVER_SHOE.shoe_name || SERVER_SHOE.name)) || (vayelleConfig && vayelleConfig.displayName) || 'VAYELLE Shoe',
+      model_config_id: modelConfigId || (SERVER_SHOE && SERVER_SHOE.model_config_id) || '',
+    });
+    VayelleOnFoot.open({
+      product: productInfo,
+      returnLabel: '← Return to Full 3D Studio',
+      getCaptureContext: function () {
+        var root = glbGroup || fallbackGroup;
+        if (!root) throw new Error('3D shoe model is still loading. Please try again in a moment.');
+        return {
+          renderer: renderer,
+          scene: scene,
+          camera: camera,
+          controls: controls,
+          shoeRoot: root,
+          cfg: vayelleConfig,
+          modelConfigId: productInfo.model_config_id,
+          peelPaintController: (typeof viewerPeelPaintController !== 'undefined') ? viewerPeelPaintController : null,
+        };
+      },
+    });
+  };
+})();
+</script>
+{% include 'partials/on_foot_modal.html' %}
+{% endblock %}

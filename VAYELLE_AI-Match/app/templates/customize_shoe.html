@@ -1,0 +1,419 @@
+{% extends "base.html" %}
+
+{% block title %}Shoe Customization Preview — VAYELLE{% endblock %}
+
+{% block extra_head %}
+<style>
+  .comp-btn {
+    padding: 8px 14px;
+    border: 1px solid var(--border-color);
+    background: var(--bg-card);
+    color: var(--text-heading);
+    border-radius: var(--radius-lg);
+    font-size: 0.825rem;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: all var(--transition-fast);
+  }
+  .comp-btn:hover {
+    border-color: var(--accent);
+    transform: translateY(-1px);
+  }
+  .comp-btn.active {
+    border-color: var(--accent);
+    background: rgba(243, 107, 56, 0.08);
+    color: var(--accent);
+    box-shadow: 0 0 0 2px rgba(243, 107, 56, 0.2);
+  }
+  .comp-color-dot {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    border: 1px solid rgba(0,0,0,0.15);
+    display: inline-block;
+  }
+  .palette-swatch-clickable {
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .palette-swatch-clickable:hover {
+    transform: scale(1.02);
+    box-shadow: var(--shadow-sm);
+    border-color: var(--accent) !important;
+  }
+  .shoe-svg-preview-wrap {
+    width: 100%;
+    max-width: 520px;
+    margin: 0 auto;
+    filter: drop-shadow(0 8px 24px rgba(0,0,0,0.1));
+  }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="section-container" style="padding-top: 36px; padding-bottom: 80px;">
+
+  <!-- Breadcrumbs -->
+  <nav class="breadcrumb-nav" style="display:flex; align-items:center; gap:8px; font-size:0.875rem; color:var(--text-muted); margin-bottom:24px;">
+    <a href="{{ url_for('main.index') }}" style="color:var(--text-muted); text-decoration:none;">Home</a>
+    <span>/</span>
+    <a href="{{ url_for('colors.choose_design') }}" style="color:var(--text-muted); text-decoration:none;">Choose Your Design</a>
+    <span>/</span>
+    <a href="{{ url_for('colors.color_studio') }}" style="color:var(--text-muted); text-decoration:none;">Color Studio</a>
+    <span>/</span>
+    <span style="color:var(--text-heading); font-weight:600;">Customization Preview</span>
+  </nav>
+
+  <!-- Page Header -->
+  <div style="margin-bottom: 32px;">
+    <div style="display:inline-block; margin-bottom:8px;">
+      <span class="badge badge-accent" style="font-size:0.75rem; padding:6px 12px; font-weight:700;">
+        Palette Prepared for Customization
+      </span>
+    </div>
+    <h1 style="font-size: 2.25rem; font-weight: 800; color:var(--text-heading); margin-bottom: 8px;">
+      {{ shoe_name }} — Customization Preview
+    </h1>
+    <p style="color:var(--text-muted); font-size: 1rem; max-width: 650px;">
+      Your custom color palette has been locked in. Select any shoe component below to apply colors in real-time before jumping into 2D Design Studio or 3D Viewer.
+    </p>
+  </div>
+
+  <!-- Two Column Layout: Interactive Shoe on Left, Palette on Right -->
+  <div style="display:grid; grid-template-columns: 1.4fr 1fr; gap: 36px; align-items: start;" id="customization-grid">
+
+    <!-- LEFT COLUMN: Interactive Shoe Showcase & Component Painter -->
+    <div class="studio-panel" style="padding: 32px; background:var(--bg-card); border:1px solid var(--border-color); border-radius:var(--radius-2xl); text-align:center;">
+      
+      <!-- Live Interactive Shoe Silhouette Canvas -->
+      <div style="position:relative; background:radial-gradient(circle, rgba(243,107,56,0.06) 0%, rgba(0,0,0,0.02) 75%); border-radius:var(--radius-xl); padding:36px 20px; margin-bottom:24px; overflow:hidden;">
+        
+        <div id="svgContainer" class="shoe-svg-preview-wrap">
+          <!-- Dynamically Rendered SVG Shoe -->
+        </div>
+
+        <div style="position:absolute; bottom:16px; left:20px; background:rgba(255,255,255,0.92); backdrop-filter:blur(6px); padding:6px 14px; border-radius:var(--radius-full); font-size:0.75rem; font-weight:700; color:var(--text-heading); box-shadow:var(--shadow-sm);">
+          👟 Base Silhouette: {{ shoe_name }}
+        </div>
+      </div>
+
+      <!-- Interactive 2D Canvas (Module 2) Section -->
+      <div style="background:var(--bg-page); border:1px solid var(--border-color); border-radius:var(--radius-xl); padding:24px; text-align:left;">
+        <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:12px; flex-wrap:wrap; gap:8px;">
+          <h4 style="color:var(--text-heading); font-size:1rem; font-weight:700; margin:0; display:flex; align-items:center; gap:8px;">
+            <span>🎨</span> Interactive 2D Canvas (Module 2)
+          </h4>
+          <span class="badge badge-accent" style="font-size:0.7rem; font-weight:700;">Live Component Painter</span>
+        </div>
+
+        <p style="color:var(--text-muted); font-size:0.85rem; line-height:1.5; margin-bottom:16px;">
+          Select a shoe component below, then click any color swatch on the right to apply it instantly to your silhouette:
+        </p>
+
+        <!-- Component Selector Chips -->
+        <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:20px;">
+          <button type="button" class="comp-btn active" onclick="selectComponent('upper', this)">
+            <span class="comp-color-dot" id="dot-upper" style="background:#F36B38;"></span>
+            Upper Vamp
+          </button>
+          <button type="button" class="comp-btn" onclick="selectComponent('sole', this)">
+            <span class="comp-color-dot" id="dot-sole" style="background:#171717;"></span>
+            Sole & Tread
+          </button>
+          <button type="button" class="comp-btn" onclick="selectComponent('toe', this)">
+            <span class="comp-color-dot" id="dot-toe" style="background:#F8F7F3;"></span>
+            Toe Cap
+          </button>
+          <button type="button" class="comp-btn" onclick="selectComponent('heel', this)">
+            <span class="comp-color-dot" id="dot-heel" style="background:#E9E2D4;"></span>
+            Heel Counter
+          </button>
+          <button type="button" class="comp-btn" onclick="selectComponent('laces', this)">
+            <span class="comp-color-dot" id="dot-laces" style="background:#F8F7F3;"></span>
+            Laces
+          </button>
+          <button type="button" class="comp-btn" onclick="selectComponent('stripe', this)">
+            <span class="comp-color-dot" id="dot-stripe" style="background:#2F55A4;"></span>
+            Accent Stripe
+          </button>
+        </div>
+
+        <!-- Workflow Transitions: Studio & 3D -->
+        <div style="display:flex; gap:12px; flex-wrap:wrap; border-top:1px solid var(--border-color); padding-top:16px;">
+          <button type="button" onclick="goToStudio()" class="btn btn-accent" style="flex:1; min-width:200px; padding:12px 18px; font-weight:700; font-size:0.9rem; display:flex; justify-content:center; align-items:center; gap:8px;">
+            ✦ Continue in 2D Design Studio →
+          </button>
+          <button type="button" onclick="goToViewer()" class="btn btn-outline" style="flex:1; min-width:160px; padding:12px 18px; font-weight:700; font-size:0.9rem; border-color:var(--border-color); display:flex; justify-content:center; align-items:center; gap:8px;">
+            🔭 View in 3D
+          </button>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- RIGHT COLUMN: User's Created & Selected Colors -->
+    <div style="display:flex; flex-direction:column; gap:24px;">
+
+      <!-- Palette Card -->
+      <div class="studio-panel" style="padding: 28px; background:var(--bg-card); border:1px solid var(--border-color); border-radius:var(--radius-2xl); box-shadow:var(--shadow-md);">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
+          <h3 style="font-size:1.25rem; font-weight:800; color:var(--text-heading); margin:0;">
+            🎨 Your Selected Colors
+          </h3>
+          <span class="badge badge-accent" style="font-size:0.75rem;">
+            {{ palette_colors|length }} Swatches
+          </span>
+        </div>
+
+        <p style="color:var(--text-muted); font-size:0.875rem; margin-bottom:20px;">
+          Click any color swatch below to paint the currently selected component (<strong id="active-comp-name" style="color:var(--accent);">Upper Vamp</strong>):
+        </p>
+
+        <!-- Color List with Swatches and Details -->
+        <div style="display:flex; flex-direction:column; gap:12px; margin-bottom:24px;">
+          {% for color in palette_colors %}
+            <div class="palette-swatch-clickable" onclick="applyColorToActiveComponent('{{ color.hex }}')" style="display:flex; align-items:center; justify-content:space-between; padding:10px 14px; border-radius:var(--radius-lg); background:var(--bg-page); border:1px solid var(--border-color);" title="Click to apply {{ color.name }} to selected part">
+              <div style="display:flex; align-items:center; gap:12px;">
+                <span style="width:36px; height:36px; border-radius:50%; background:{{ color.hex }}; border:2px solid var(--border-color); box-shadow:var(--shadow-xs); display:inline-block;"></span>
+                <div>
+                  <div style="font-weight:700; font-size:0.9rem; color:var(--text-heading);">
+                    {{ color.name }}
+                  </div>
+                  <div style="font-family:monospace; font-size:0.75rem; color:var(--text-muted);">
+                    {{ color.hex }} &bull; {{ color.rgb.value }}
+                  </div>
+                </div>
+              </div>
+
+              <div style="display:flex; gap:6px; align-items:center;">
+                <span class="btn btn-sm btn-ghost" style="font-size:0.75rem; color:var(--accent); font-weight:700;">Apply</span>
+                <button type="button" onclick="event.stopPropagation(); copyToClipboard('{{ color.hex }}')" class="btn btn-ghost btn-sm" style="font-size:0.75rem; padding:4px 8px;" title="Copy HEX">
+                  Copy
+                </button>
+              </div>
+            </div>
+          {% endfor %}
+        </div>
+
+        <!-- Palette Preview Stripe -->
+        <div style="height:14px; border-radius:var(--radius-full); overflow:hidden; display:flex; margin-bottom:24px; box-shadow:var(--shadow-xs);">
+          {% for color in palette_colors %}
+            <div style="flex:1; background:{{ color.hex }};" title="{{ color.name }}: {{ color.hex }}"></div>
+          {% endfor %}
+        </div>
+
+        <!-- Navigation Actions -->
+        <div style="display:flex; flex-direction:column; gap:10px;">
+          <a href="{{ url_for('colors.color_studio', shoe_id=shoe_id, shoe_name=shoe_name) }}" class="btn btn-outline" style="width:100%; text-align:center; padding:12px; font-weight:700;">
+            ← Return to Color Studio
+          </a>
+          <a href="{{ url_for('main.explore') }}" class="btn btn-ghost" style="width:100%; text-align:center; font-size:0.875rem;">
+            Browse Other Silhouettes
+          </a>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
+
+<script>
+  const SHOE_ID = "{{ shoe_id or 'urban-runner' }}";
+  const SHOE_NAME = "{{ shoe_name }}";
+
+  // Active component color state
+  const colors = {
+    upper: '{{ palette_colors[0].hex if palette_colors|length > 0 else "#F36B38" }}',
+    sole: '{{ palette_colors[1].hex if palette_colors|length > 1 else "#171717" }}',
+    toe: '{{ palette_colors[2].hex if palette_colors|length > 2 else "#F8F7F3" }}',
+    heel: '{{ palette_colors[3].hex if palette_colors|length > 3 else "#E9E2D4" }}',
+    laces: '{{ palette_colors[0].hex if palette_colors|length > 0 else "#FFFFFF" }}',
+    stripe: '{{ palette_colors[4].hex if palette_colors|length > 4 else "#2F55A4" }}'
+  };
+
+  let activeComponent = 'upper';
+  const COMP_NAMES = {
+    upper: 'Upper Vamp',
+    sole: 'Sole & Tread',
+    toe: 'Toe Cap',
+    heel: 'Heel Counter',
+    laces: 'Laces',
+    stripe: 'Accent Stripe'
+  };
+
+  function selectComponent(comp, btn) {
+    activeComponent = comp;
+    document.querySelectorAll('.comp-btn').forEach(b => b.classList.remove('active'));
+    if (btn) btn.classList.add('active');
+    document.getElementById('active-comp-name').textContent = COMP_NAMES[comp] || comp;
+  }
+
+  function applyColorToActiveComponent(hex) {
+    if (!hex) return;
+    colors[activeComponent] = hex;
+    const dot = document.getElementById('dot-' + activeComponent);
+    if (dot) dot.style.background = hex;
+    renderShoePreview();
+    if (typeof showToast === 'function') {
+      showToast('Applied ' + hex + ' to ' + COMP_NAMES[activeComponent], 'success');
+    }
+  }
+
+  // Realistic SVG Footwear Renderer
+  function renderShoePreview() {
+    const sName = SHOE_NAME.toLowerCase();
+    const isFormal = sName.includes('formal') || sName.includes('oxford') || sName.includes('court');
+    const isCasual = sName.includes('canvas') || sName.includes('flat') || sName.includes('mono');
+
+    let svgHtml = '';
+    if (isFormal) {
+      svgHtml = `
+      <svg viewBox="0 0 500 240" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;">
+        <defs>
+          <filter id="shadow" x="-5%" y="-5%" width="110%" height="115%">
+            <feDropShadow dx="0" dy="6" stdDeviation="6" flood-opacity="0.18"/>
+          </filter>
+          <linearGradient id="formalUpperGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#ffffff" stop-opacity="0.2"/>
+            <stop offset="70%" stop-color="#000000" stop-opacity="0.0"/>
+            <stop offset="100%" stop-color="#000000" stop-opacity="0.3"/>
+          </linearGradient>
+        </defs>
+        <!-- Shadow -->
+        <ellipse cx="250" cy="225" rx="200" ry="10" fill="#000" opacity="0.14"/>
+        
+        <!-- Outsole & Stacked Heel -->
+        <path d="M70,185 C65,195 75,210 95,210 L160,210 C165,200 165,190 170,185 L370,185 C410,185 435,178 440,165 C410,172 370,175 340,175 L80,175 Z" fill="${colors.sole}" filter="url(#shadow)"/>
+        <!-- Heel block lift -->
+        <path d="M75,188 L155,188 L150,208 L80,208 Z" fill="#2c1a0e" opacity="0.4"/>
+
+        <!-- Formal Leather Upper -->
+        <path d="M85,175 C80,130 110,95 160,95 C190,95 230,120 280,135 C350,150 410,150 435,165 C390,172 320,175 250,175 Z" fill="${colors.upper}"/>
+        <path d="M85,175 C80,130 110,95 160,95 C190,95 230,120 280,135 C350,150 410,150 435,165 C390,172 320,175 250,175 Z" fill="url(#formalUpperGrad)"/>
+
+        <!-- Cap Toe with Brogue Stitch Line -->
+        <path d="M370,154 C390,156 415,160 435,165 C410,172 370,175 355,175 C360,165 365,158 370,154 Z" fill="${colors.toe}" opacity="0.9"/>
+        <path d="M370,154 Q363,165 355,175" stroke="#ffffff" stroke-width="1.5" stroke-dasharray="3,2" fill="none" opacity="0.6"/>
+
+        <!-- Heel Counter -->
+        <path d="M85,175 C80,140 95,110 120,105 C110,135 110,165 115,175 Z" fill="${colors.heel}" opacity="0.85"/>
+
+        <!-- Dress Laces & Eyelet Facing -->
+        <path d="M230,120 Q260,130 280,135" stroke="${colors.laces}" stroke-width="3" stroke-linecap="round"/>
+        <path d="M238,125 Q265,135 285,140" stroke="${colors.laces}" stroke-width="3" stroke-linecap="round"/>
+        <path d="M246,130 Q270,140 290,145" stroke="${colors.laces}" stroke-width="3" stroke-linecap="round"/>
+
+        <!-- Collar Lining -->
+        <path d="M140,95 C165,95 185,108 215,120" stroke="${colors.stripe}" stroke-width="3" fill="none"/>
+      </svg>`;
+    } else {
+      // Modern Sneaker / Casual Silhouette
+      svgHtml = `
+      <svg viewBox="0 0 500 240" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;">
+        <defs>
+          <filter id="shadow" x="-5%" y="-5%" width="110%" height="115%">
+            <feDropShadow dx="0" dy="6" stdDeviation="6" flood-opacity="0.18"/>
+          </filter>
+          <linearGradient id="upperGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#ffffff" stop-opacity="0.25"/>
+            <stop offset="60%" stop-color="#000000" stop-opacity="0.0"/>
+            <stop offset="100%" stop-color="#000000" stop-opacity="0.25"/>
+          </linearGradient>
+          <linearGradient id="soleGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#ffffff" stop-opacity="0.3"/>
+            <stop offset="100%" stop-color="#000000" stop-opacity="0.15"/>
+          </linearGradient>
+        </defs>
+        <!-- Shadow -->
+        <ellipse cx="250" cy="225" rx="195" ry="10" fill="#000" opacity="0.12"/>
+
+        <!-- Sculpted Midsole & Outsole -->
+        <path d="M60,175 Q60,205 85,208 L405,208 Q440,208 440,185 Q410,188 380,185 L90,182 Q65,182 60,175 Z" fill="${colors.sole}" filter="url(#shadow)"/>
+        <path d="M60,175 Q60,205 85,208 L405,208 Q440,208 440,185 Q410,188 380,185 L90,182 Q65,182 60,175 Z" fill="url(#soleGrad)"/>
+        <!-- Outsole Tread Grooves -->
+        <line x1="120" y1="200" x2="150" y2="200" stroke="#000000" stroke-width="2" opacity="0.15"/>
+        <line x1="200" y1="200" x2="240" y2="200" stroke="#000000" stroke-width="2" opacity="0.15"/>
+        <line x1="300" y1="200" x2="350" y2="200" stroke="#000000" stroke-width="2" opacity="0.15"/>
+
+        <!-- Upper Main Body -->
+        <path d="M75,178 C65,130 90,85 145,85 C175,85 205,105 250,118 C330,135 395,148 425,175 C370,182 280,180 80,180 Z" fill="${colors.upper}"/>
+        <path d="M75,178 C65,130 90,85 145,85 C175,85 205,105 250,118 C330,135 395,148 425,175 C370,182 280,180 80,180 Z" fill="url(#upperGrad)"/>
+
+        <!-- Toe Cap Overlay -->
+        <path d="M360,152 C385,156 412,165 425,175 C390,180 355,180 340,178 C345,168 352,158 360,152 Z" fill="${colors.toe}" opacity="0.9"/>
+
+        <!-- Heel Counter Cup -->
+        <path d="M75,178 C68,140 85,105 115,100 C105,130 108,160 115,178 Z" fill="${colors.heel}" opacity="0.9"/>
+
+        <!-- Dynamic Side Stripe / Wave -->
+        <path d="M140,145 Q210,115 310,140 Q350,148 385,160" stroke="${colors.stripe}" stroke-width="9" stroke-linecap="round" fill="none"/>
+        <path d="M145,152 Q215,123 305,148" stroke="#ffffff" stroke-width="2" stroke-linecap="round" fill="none" opacity="0.5"/>
+
+        <!-- Padded Collar Ankle Opening -->
+        <path d="M125,88 C150,88 175,100 205,115" stroke="${colors.sole}" stroke-width="4" stroke-linecap="round" fill="none"/>
+
+        <!-- Laces (5 Dynamic Segments) -->
+        <line x1="215" y1="112" x2="235" y2="126" stroke="${colors.laces}" stroke-width="4" stroke-linecap="round"/>
+        <line x1="235" y1="118" x2="255" y2="132" stroke="${colors.laces}" stroke-width="4" stroke-linecap="round"/>
+        <line x1="255" y1="125" x2="275" y2="139" stroke="${colors.laces}" stroke-width="4" stroke-linecap="round"/>
+        <line x1="275" y1="132" x2="295" y2="146" stroke="${colors.laces}" stroke-width="4" stroke-linecap="round"/>
+        <line x1="295" y1="140" x2="315" y2="153" stroke="${colors.laces}" stroke-width="4" stroke-linecap="round"/>
+      </svg>`;
+    }
+
+    document.getElementById('svgContainer').innerHTML = svgHtml;
+  }
+
+  // Navigation handlers connecting to 2D Studio and 3D Viewer
+  function goToStudio() {
+    const params = new URLSearchParams({
+      shoe_id: SHOE_ID,
+      upper: colors.upper,
+      sole: colors.sole,
+      toe: colors.toe,
+      heel: colors.heel,
+      laces: colors.laces,
+      stripe: colors.stripe
+    });
+    window.location.href = `/studio?` + params.toString();
+  }
+
+  function goToViewer() {
+    const params = new URLSearchParams({
+      shoe_id: SHOE_ID,
+      upper: colors.upper,
+      sole: colors.sole,
+      toe: colors.toe,
+      laces: colors.laces
+    });
+    window.location.href = `/viewer?` + params.toString();
+  }
+
+  function copyToClipboard(text) {
+    if (navigator.clipboard) {
+      navigator.clipboard.writeText(text).then(() => {
+        if (typeof showToast === 'function') showToast("Copied " + text, "success");
+      });
+    } else {
+      if (typeof showToast === 'function') showToast("Copied " + text, "success");
+    }
+  }
+
+  document.addEventListener('DOMContentLoaded', () => {
+    // Initialize color dots
+    document.getElementById('dot-upper').style.background = colors.upper;
+    document.getElementById('dot-sole').style.background = colors.sole;
+    document.getElementById('dot-toe').style.background = colors.toe;
+    document.getElementById('dot-heel').style.background = colors.heel;
+    document.getElementById('dot-laces').style.background = colors.laces;
+    document.getElementById('dot-stripe').style.background = colors.stripe;
+
+    renderShoePreview();
+  });
+</script>
+{% endblock %}

@@ -1,0 +1,551 @@
+{% extends "base.html" %}
+{% block title %}Outfit AI Analysis — VAYELLE{% endblock %}
+
+{% block extra_head %}
+<style>
+.analysis-layout { display:grid; grid-template-columns:1fr 1fr; gap:32px; align-items:start; }
+.outfit-img-box { background:var(--surface, #fff); border-radius:16px; overflow:hidden; border:1px solid var(--border, #E5E7EB); min-height:320px; display:flex; align-items:center; justify-content:center; }
+.outfit-img-box img { max-width:100%; max-height:420px; object-fit:contain; display:block; }
+.analysis-panel { background:var(--surface, #fff); border-radius:16px; padding:24px; border:1px solid var(--border, #E5E7EB); }
+.analysis-section { margin-bottom:20px; }
+.analysis-section h4 { font-size:0.8rem; font-weight:700; text-transform:uppercase; letter-spacing:.08em; color:var(--text-muted, #64748B); margin-bottom:10px; }
+.color-swatch-row { display:flex; gap:10px; flex-wrap:wrap; }
+.color-swatch-item { display:flex; align-items:center; gap:8px; padding:6px 10px; border-radius:10px; background:var(--bg, #FAFAF8); border:1px solid var(--border, #E5E7EB); }
+.color-swatch { width:28px; height:28px; border-radius:6px; border:1px solid rgba(15,23,42,.15); flex-shrink:0; }
+.color-swatch-meta { display:flex; flex-direction:column; line-height:1.2; }
+.color-swatch-name { font-size:0.78rem; font-weight:700; color:var(--text-heading, #0F172A); }
+.color-swatch-hex { font-size:0.7rem; color:var(--text-muted, #64748B); }
+.trait-tag { display:inline-block; padding:4px 12px; background:var(--bg, #FAFAF8); border:1px solid var(--border, #E5E7EB); border-radius:20px; font-size:0.8rem; margin:3px 2px; }
+.style-badge { display:inline-block; padding:6px 16px; background:var(--accent, #747966); color:#fff; border-radius:20px; font-weight:700; font-size:0.875rem; }
+.analyze-btn { width:100%; margin-top:12px; }
+.result-loading { display:none; align-items:center; gap:10px; color:var(--text-heading, #0F172A); background:var(--bg, #FAFAF8); border:1px solid var(--border, #E5E7EB); border-radius:10px; font-size:0.875rem; font-weight:600; padding:12px 14px; margin-top:12px; }
+.loading-spinner { width:16px; height:16px; border:2px solid var(--border, #CBD5E1); border-top-color:var(--accent, #747966); border-radius:50%; animation:oa-spin .8s linear infinite; flex-shrink:0; }
+@keyframes oa-spin { to { transform:rotate(360deg); } }
+.analysis-success { display:none; align-items:center; gap:8px; background:#f0fdf4; border:1px solid #86efac; color:#15803d; border-radius:10px; padding:10px 14px; font-size:0.85rem; font-weight:600; margin-bottom:16px; }
+.analysis-error { display:none; color:#dc2626; padding:12px 14px; background:#fee2e2; border:1px solid #fecaca; border-radius:10px; font-size:0.875rem; font-weight:600; margin-top:12px; }
+.styling-note { font-size:0.875rem; color:var(--text-body, #475569); background:var(--bg, #FAFAF8); border:1px solid var(--border, #E5E7EB); border-radius:10px; padding:10px 12px; line-height:1.5; }
+.meta-pill-row { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-top:8px; }
+.gender-badge { display:inline-block; padding:4px 12px; background:#0F172A; color:#fff; border-radius:20px; font-weight:700; font-size:0.78rem; }
+.outfit-type-pill { display:inline-block; padding:4px 12px; background:var(--bg, #FAFAF8); border:1px solid var(--border, #E5E7EB); color:var(--text-heading, #0F172A); border-radius:20px; font-weight:600; font-size:0.78rem; }
+.concepts-section { margin-top:36px; background:var(--surface, #fff); border:1px solid var(--border, #E5E7EB); border-radius:16px; padding:24px; }
+.concepts-header { display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; margin-bottom:16px; }
+.occ-pill-row { display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-top:10px; }
+.occ-pill { padding:6px 14px; border-radius:999px; border:1px solid var(--border, #E5E7EB); background:var(--bg, #FAFAF8); color:var(--text-heading, #0F172A); font-size:0.78rem; font-weight:700; cursor:pointer; transition:all .15s; }
+.occ-pill:hover { border-color:#0F172A; }
+.occ-pill.active { background:#0F172A; color:#fff; border-color:#0F172A; }
+.concepts-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px; margin-top:16px; }
+.concept-card { background:var(--bg, #FAFAF8); border:1px solid var(--border, #E5E7EB); border-radius:14px; overflow:hidden; display:flex; flex-direction:column; transition:transform .18s, box-shadow .18s; }
+.concept-card:hover { transform:translateY(-2px); box-shadow:0 8px 24px rgba(15,23,42,.08); }
+.concept-img-wrap { aspect-ratio:1/1; background:#F1EFEA; overflow:hidden; position:relative; }
+.concept-img-wrap img { width:100%; height:100%; object-fit:cover; display:block; }
+.concept-style-tag { position:absolute; top:10px; left:10px; background:rgba(15,23,42,.84); color:#fff; font-size:0.68rem; font-weight:700; padding:4px 9px; border-radius:999px; }
+.concept-body { padding:14px; display:flex; flex-direction:column; flex:1; gap:8px; }
+.concept-title { font-weight:800; font-size:0.92rem; color:var(--text-heading, #0F172A); line-height:1.3; }
+.concept-sub { font-size:0.78rem; color:var(--text-muted, #64748B); line-height:1.45; }
+.concept-palette { display:flex; align-items:center; gap:6px; font-size:0.72rem; color:var(--text-muted, #64748B); margin-top:auto; }
+.concept-dot { width:16px; height:16px; border-radius:50%; border:1px solid rgba(15,23,42,.18); }
+@media(max-width:900px){ .concepts-grid{grid-template-columns:repeat(2,minmax(0,1fr));} }
+@media(max-width:700px){ .analysis-layout{grid-template-columns:1fr;} .concepts-grid{grid-template-columns:1fr;} }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="container" style="padding:40px 24px;">
+  <h2 style="font-weight:800;margin-bottom:8px;">🤖 AI Outfit Analysis</h2>
+  <p style="color:var(--text-muted, #64748B);margin-bottom:28px;">Our AI analyzes your outfit colors and style to recommend matching shoes.</p>
+
+  <div class="analysis-layout">
+    <!-- Outfit Image -->
+    <div>
+      <div class="outfit-img-box">
+        {% if existing_url %}
+          <img src="{{ existing_url }}" alt="Your outfit">
+        {% else %}
+          <div style="text-align:center;color:var(--text-muted, #64748B);padding:40px;">
+            <div style="font-size:4rem;margin-bottom:12px;">👕</div>
+            <p>No outfit uploaded yet.</p>
+            <a href="{{ url_for('main.outfit_upload') }}" class="btn btn-primary" style="margin-top:12px;">Upload Outfit Photo</a>
+          </div>
+        {% endif %}
+      </div>
+      {% if existing_url %}
+        <div style="margin-top:12px;display:flex;gap:8px;">
+          <a href="{{ url_for('main.outfit_upload') }}" class="btn btn-outline btn-sm">Change Photo</a>
+        </div>
+      {% endif %}
+    </div>
+
+    <!-- Analysis Panel -->
+    <div class="analysis-panel">
+      {% if existing_url %}
+        <div id="analysisIntro" style="text-align:center;padding:20px 0;{% if existing_analysis_var %}display:none;{% endif %}">
+          <div style="font-size:3rem;margin-bottom:12px;">🤖</div>
+          <h3 style="margin-bottom:8px;">Ready to Analyze</h3>
+          <p style="color:var(--text-muted, #64748B);font-size:0.875rem;margin-bottom:16px;">Gemini Vision analyzes your uploaded outfit colors, style category, and footwear match.</p>
+        </div>
+
+        <div class="result-loading" id="loadingMsg">
+          <span class="loading-spinner" aria-hidden="true"></span>
+          <span>Analyzing your outfit with Gemini Vision… please wait…</span>
+        </div>
+
+        <div class="analysis-error" id="analysisError" role="alert"></div>
+
+        <div class="analysis-success" id="analysisSuccess" {% if existing_analysis_var %}style="display:flex;"{% endif %}>
+          <span>✓ Outfit analyzed successfully with Gemini Vision.</span>
+        </div>
+
+        <div id="analysisResult" {% if not existing_analysis_var %}style="display:none;margin-top:16px;"{% endif %}>
+          {% if existing_analysis_var %}
+            <div class="analysis-section">
+              <h4>Style Category &amp; Fit</h4>
+              <span class="style-badge">{{ existing_analysis_var.style_category }}</span>
+              {% if existing_analysis_var.target_gender %}
+                <span class="gender-badge" style="margin-left:6px;">{{ existing_analysis_var.target_gender }}</span>
+              {% endif %}
+              {% if existing_analysis_var.outfit_type %}
+                <div class="meta-pill-row">
+                  <span class="outfit-type-pill">👔 {{ existing_analysis_var.outfit_type }}</span>
+                </div>
+              {% endif %}
+              <div style="font-size:0.75rem;color:var(--text-muted, #64748B);margin-top:8px;">
+                via Gemini Vision{% if existing_analysis_var.get('model') %} ({{ existing_analysis_var.get('model') }}){% endif %}{% if existing_analysis_var.get('confidence') is not none %} · {{ (existing_analysis_var.get('confidence') * 100)|round|int }}% confidence{% endif %}
+              </div>
+            </div>
+            {% if existing_analysis_var.dominant_colors %}
+              <div class="analysis-section">
+                <h4>Dominant Colors</h4>
+                <div class="color-swatch-row">
+                  {% for color in existing_analysis_var.dominant_colors %}
+                    {% set hex_code = color.hex if color is mapping else color %}
+                    {% set color_name = color.name if color is mapping and color.name else hex_code %}
+                    {% set color_pct = color.percentage if color is mapping and color.percentage is defined else None %}
+                    <div class="color-swatch-item" title="{{ color_name }} ({{ hex_code }})">
+                      <div class="color-swatch" style="background:{{ hex_code }};"></div>
+                      <div class="color-swatch-meta">
+                        <span class="color-swatch-name">{{ color_name }}</span>
+                        <span class="color-swatch-hex">{{ hex_code }}{% if color_pct is not none %} · {{ color_pct }}%{% endif %}</span>
+                      </div>
+                    </div>
+                  {% endfor %}
+                </div>
+              </div>
+            {% endif %}
+            {% if existing_analysis_var.styling_notes %}
+              <div class="analysis-section">
+                <h4>Styling Notes</h4>
+                <div class="styling-note">{{ existing_analysis_var.styling_notes }}</div>
+              </div>
+            {% endif %}
+            {% if existing_analysis_var.style_traits %}
+              <div class="analysis-section">
+                <h4>Style Characteristics</h4>
+                {% for trait in existing_analysis_var.style_traits %}
+                  <span class="trait-tag">{{ trait }}</span>
+                {% endfor %}
+              </div>
+            {% endif %}
+            {% if existing_analysis_var.recommended_shoe_styles %}
+              <div class="analysis-section">
+                <h4>Recommended Shoe Styles</h4>
+                {% for style in existing_analysis_var.recommended_shoe_styles %}
+                  <span class="trait-tag" style="border-color:var(--accent, #747966);color:var(--accent, #747966);">{{ style }}</span>
+                {% endfor %}
+              </div>
+            {% endif %}
+            <a href="{{ url_for('main.recommendations', occasion=selected_occasion or 'auto', shoe_style=(selected_shoe_style or 'auto') if (not existing_analysis_var or existing_analysis_var.target_gender != 'Men') else 'auto') }}" class="btn btn-accent analyze-btn" id="seeRecoLink" style="margin-top:8px;">See Shoe Recommendations →</a>
+          {% endif %}
+        </div>
+
+        <button type="button"
+                class="btn {% if existing_analysis_var %}btn-outline btn-sm{% else %}btn-accent{% endif %} analyze-btn"
+                id="analyzeBtn"
+                onclick="runAnalysis()">
+          {% if existing_analysis_var %}🔄 Re-analyze Outfit{% else %}🔍 Analyze My Outfit{% endif %}
+        </button>
+      {% else %}
+        <div style="text-align:center;padding:40px 20px;color:var(--text-muted, #64748B);">
+          <p>Upload an outfit photo first to run AI analysis.</p>
+          <a href="{{ url_for('main.outfit_upload') }}" class="btn btn-primary" style="margin-top:16px;">Upload Outfit</a>
+        </div>
+      {% endif %}
+    </div>
+  </div>
+
+  <!-- AI-Generated Outfit-Matched Shoe Pictures -->
+  <div class="concepts-section" id="aiConceptsSection" {% if not existing_analysis_var %}style="display:none;"{% endif %}>
+    <div class="concepts-header">
+      <div>
+        <h3 style="margin:0 0 4px;font-weight:800;">✨ AI-Generated Shoe Pictures for Your Outfit</h3>
+        <p style="margin:0;color:var(--text-muted, #64748B);font-size:0.85rem;">Choose an occasion to generate matching shoe pictures, then click <strong>Design in Studio</strong> on any picture.</p>
+        <div class="occ-pill-row" id="analysisOccasionPills">
+          <button type="button" class="occ-pill" data-occasion="" onclick="selectAnalysisOccasion('')">✨ Auto</button>
+          <button type="button" class="occ-pill {% if selected_occasion == 'wedding' %}active{% endif %}" data-occasion="wedding" onclick="selectAnalysisOccasion('wedding')">💍 Wedding</button>
+          <button type="button" class="occ-pill {% if selected_occasion == 'formal' %}active{% endif %}" data-occasion="formal" onclick="selectAnalysisOccasion('formal')">🎩 Formal</button>
+          <button type="button" class="occ-pill {% if selected_occasion == 'casual' %}active{% endif %}" data-occasion="casual" onclick="selectAnalysisOccasion('casual')">👟 Casual</button>
+          <button type="button" class="occ-pill {% if selected_occasion == 'regular' %}active{% endif %}" data-occasion="regular" onclick="selectAnalysisOccasion('regular')">🚶 Regular</button>
+          <button type="button" class="occ-pill {% if selected_occasion == 'party' %}active{% endif %}" data-occasion="party" onclick="selectAnalysisOccasion('party')">🥂 Party</button>
+          <button type="button" class="occ-pill {% if selected_occasion == 'sport' %}active{% endif %}" data-occasion="sport" onclick="selectAnalysisOccasion('sport')">🏃 Sport</button>
+        </div>
+        <div id="analysisShoeStyleRow" style="margin-top:10px;{% if existing_analysis_var and existing_analysis_var.target_gender == 'Men' %}display:none;{% endif %}">
+          <div style="font-size:0.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--text-muted, #64748B);margin-bottom:6px;">Women's Heel / Shoe Style</div>
+          <div class="occ-pill-row" id="analysisShoeStylePills" style="margin-top:0;">
+            <button type="button" class="occ-pill {% if not selected_shoe_style %}active{% endif %}" data-shoe-style="" onclick="selectAnalysisShoeStyle('')">⊘ None</button>
+            <button type="button" class="occ-pill {% if selected_shoe_style == 'high_heels' %}active{% endif %}" data-shoe-style="high_heels" onclick="selectAnalysisShoeStyle('high_heels')">👠 High Heels</button>
+            <button type="button" class="occ-pill {% if selected_shoe_style == 'semi_heel' %}active{% endif %}" data-shoe-style="semi_heel" onclick="selectAnalysisShoeStyle('semi_heel')">👡 Semi Heel</button>
+            <button type="button" class="occ-pill {% if selected_shoe_style == 'flat' %}active{% endif %}" data-shoe-style="flat" onclick="selectAnalysisShoeStyle('flat')">🥿 Flat</button>
+            <button type="button" class="occ-pill {% if selected_shoe_style == 'wedge' %}active{% endif %}" data-shoe-style="wedge" onclick="selectAnalysisShoeStyle('wedge')">🩴 Wedge</button>
+            <button type="button" class="occ-pill {% if selected_shoe_style == 'sandal' %}active{% endif %}" data-shoe-style="sandal" onclick="selectAnalysisShoeStyle('sandal')">👡 Sandal</button>
+            <button type="button" class="occ-pill {% if selected_shoe_style == 'sneaker' %}active{% endif %}" data-shoe-style="sneaker" onclick="selectAnalysisShoeStyle('sneaker')">👟 Sneaker</button>
+          </div>
+        </div>
+      </div>
+      <button type="button" class="btn btn-outline btn-sm" id="regenConceptsBtn" onclick="generateOutfitShoeConcepts(true)">🔄 Refresh Pictures</button>
+    </div>
+
+    <div class="result-loading" id="conceptsLoading">
+      <span class="loading-spinner" aria-hidden="true"></span>
+      <span>Generating custom matching shoe pictures for your outfit… please wait…</span>
+    </div>
+    <div class="analysis-error" id="conceptsError" role="alert"></div>
+
+    <div class="concepts-grid" id="conceptsGrid">
+      {% if ai_concepts %}
+        {% for c in ai_concepts %}
+          <div class="concept-card">
+            <div class="concept-img-wrap">
+              <img src="{{ c.image_url }}" alt="{{ c.title }}">
+              <span class="concept-style-tag">{{ c.style_label }}</span>
+            </div>
+            <div class="concept-body">
+              <div class="concept-title">{{ c.title }}</div>
+              <div class="concept-sub">{{ c.subtitle }}</div>
+              <div class="concept-palette">
+                <span class="concept-dot" style="background:{{ c.primary_color }};" title="{{ c.primary_color }}"></span>
+                <span class="concept-dot" style="background:{{ c.secondary_color }};" title="{{ c.secondary_color }}"></span>
+                <span class="concept-dot" style="background:{{ c.accent_color }};" title="{{ c.accent_color }}"></span>
+                <span>Base: {{ c.base_shoe_name }}</span>
+              </div>
+              <a href="{{ url_for('main.studio') }}?shoe_id={{ c.base_shoe_id|urlencode }}&concept_id={{ c.id|urlencode }}&upper={{ c.primary_color|urlencode }}&sole={{ c.secondary_color|urlencode }}&material={{ c.material|urlencode }}"
+                 class="btn btn-accent btn-sm" style="text-align:center;margin-top:6px;">
+                🎨 Design in Studio →
+              </a>
+            </div>
+          </div>
+        {% endfor %}
+      {% endif %}
+    </div>
+  </div>
+</div>
+
+<script>
+function escapeHtml(val) {
+  return String(val == null ? '' : val)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+function renderAnalysisHtml(d) {
+  let html = '';
+  const confText = (typeof d.confidence === 'number') ? ` · ${Math.round(d.confidence * 100)}% confidence` : '';
+  const modelText = d.model ? ` (${escapeHtml(d.model)})` : '';
+  const genderHtml = d.target_gender ? `<span class="gender-badge" style="margin-left:6px;">${escapeHtml(d.target_gender)}</span>` : '';
+  const outfitHtml = d.outfit_type ? `<div class="meta-pill-row"><span class="outfit-type-pill">👔 ${escapeHtml(d.outfit_type)}</span></div>` : '';
+  html += `<div class="analysis-section">
+    <h4>Style Category &amp; Fit</h4>
+    <span class="style-badge">${escapeHtml(d.style_category)}</span>${genderHtml}
+    ${outfitHtml}
+    <div style="font-size:0.75rem;color:var(--text-muted, #64748B);margin-top:8px;">via Gemini Vision${modelText}${confText}</div>
+  </div>`;
+
+  if (Array.isArray(d.dominant_colors) && d.dominant_colors.length) {
+    html += '<div class="analysis-section"><h4>Dominant Colors</h4><div class="color-swatch-row">';
+    d.dominant_colors.forEach(c => {
+      const hex = (c && typeof c === 'object') ? (c.hex || '') : String(c || '');
+      const name = (c && typeof c === 'object' && c.name) ? c.name : hex;
+      const pct = (c && typeof c === 'object' && c.percentage != null) ? ` · ${escapeHtml(c.percentage)}%` : '';
+      const safeHex = /^#[0-9A-Fa-f]{6}$/.test(hex) ? hex : '#000000';
+      html += `<div class="color-swatch-item" title="${escapeHtml(name)} (${escapeHtml(safeHex)})">
+        <div class="color-swatch" style="background:${safeHex};"></div>
+        <div class="color-swatch-meta">
+          <span class="color-swatch-name">${escapeHtml(name)}</span>
+          <span class="color-swatch-hex">${escapeHtml(safeHex)}${pct}</span>
+        </div>
+      </div>`;
+    });
+    html += '</div></div>';
+  }
+
+  if (d.styling_notes) {
+    html += `<div class="analysis-section"><h4>Styling Notes</h4><div class="styling-note">${escapeHtml(d.styling_notes)}</div></div>`;
+  }
+
+  if (Array.isArray(d.style_traits) && d.style_traits.length) {
+    html += '<div class="analysis-section"><h4>Style Characteristics</h4><div>';
+    d.style_traits.forEach(t => {
+      html += `<span class="trait-tag">${escapeHtml(t)}</span>`;
+    });
+    html += '</div></div>';
+  }
+
+  if (Array.isArray(d.recommended_shoe_styles) && d.recommended_shoe_styles.length) {
+    html += '<div class="analysis-section"><h4>Recommended Shoe Styles</h4><div>';
+    d.recommended_shoe_styles.forEach(s => {
+      html += `<span class="trait-tag" style="border-color:var(--accent, #747966);color:var(--accent, #747966);">${escapeHtml(s)}</span>`;
+    });
+    html += '</div></div>';
+  }
+
+  const stylePart = (detectedTargetGender === 'Men') ? 'auto' : (activeShoeStyle || 'auto');
+  const recoHref = `{{ url_for("main.recommendations") }}?occasion=${encodeURIComponent(activeOccasion || 'auto')}&shoe_style=${encodeURIComponent(stylePart)}`;
+  html += `<a href="${recoHref}" class="btn btn-accent analyze-btn" id="seeRecoLink" style="display:block;text-align:center;margin-top:8px;">See Shoe Recommendations →</a>`;
+  return html;
+}
+
+let activeOccasion = '{{ selected_occasion or "" }}';
+let occasionChosen = {{ 'true' if (selected_occasion or ai_concepts) else 'false' }};
+let activeShoeStyle = '{{ selected_shoe_style or "" }}';
+let detectedTargetGender = '{{ existing_analysis_var.target_gender if existing_analysis_var and existing_analysis_var.target_gender else "" }}';
+
+function updateAnalysisOccasionUi() {
+  document.querySelectorAll('#analysisOccasionPills .occ-pill').forEach(btn => {
+    btn.classList.toggle('active', occasionChosen && (btn.dataset.occasion || '') === activeOccasion);
+  });
+  document.querySelectorAll('#analysisShoeStylePills .occ-pill').forEach(btn => {
+    btn.classList.toggle('active', (btn.dataset.shoeStyle || '') === activeShoeStyle);
+  });
+  const shoeStyleRow = document.getElementById('analysisShoeStyleRow');
+  if (shoeStyleRow) {
+    shoeStyleRow.style.display = (detectedTargetGender === 'Men') ? 'none' : 'block';
+  }
+  const recoLink = document.getElementById('seeRecoLink');
+  if (recoLink) {
+    const stylePart = (detectedTargetGender === 'Men') ? 'auto' : (activeShoeStyle || 'auto');
+    recoLink.href = `{{ url_for("main.recommendations") }}?occasion=${encodeURIComponent(activeOccasion || 'auto')}&shoe_style=${encodeURIComponent(stylePart)}`;
+  }
+}
+
+function renderChooseOccasionPrompt() {
+  const section = document.getElementById('aiConceptsSection');
+  const grid = document.getElementById('conceptsGrid');
+  const loading = document.getElementById('conceptsLoading');
+  const errEl = document.getElementById('conceptsError');
+  updateAnalysisOccasionUi();
+  if (loading) loading.style.display = 'none';
+  if (errEl) errEl.style.display = 'none';
+  if (section) section.style.display = 'block';
+  if (grid) {
+    grid.innerHTML = `<div id="conceptsChoosePrompt" style="grid-column:1/-1;background:var(--bg,#FAFAF8);border:1.5px dashed var(--border,#CBD5E1);border-radius:14px;padding:22px 18px;text-align:center;color:var(--text-muted,#475569);font-size:0.9rem;">
+      👆 Choose an occasion above (<strong>Wedding</strong>, <strong>Formal</strong>, <strong>Casual</strong>, <strong>Regular</strong>, <strong>Party</strong>, <strong>Sport</strong>, or <strong>Auto</strong>) to generate matching shoe pictures for your outfit.
+    </div>`;
+  }
+}
+
+function selectAnalysisOccasion(occ) {
+  occasionChosen = true;
+  activeOccasion = occ || '';
+  updateAnalysisOccasionUi();
+  generateOutfitShoeConcepts(false, activeOccasion);
+}
+
+function selectAnalysisShoeStyle(style) {
+  activeShoeStyle = style || '';
+  updateAnalysisOccasionUi();
+  if (occasionChosen) {
+    generateOutfitShoeConcepts(false, activeOccasion, activeShoeStyle);
+  } else {
+    fetch('{{ url_for("main.api_set_outfit_occasion") }}', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'X-Requested-With': 'XMLHttpRequest' },
+      body: JSON.stringify({ occasion: '', shoe_style: (detectedTargetGender === 'Men') ? '' : activeShoeStyle })
+    }).catch(() => {});
+  }
+}
+
+async function runAnalysis() {
+  const btn = document.getElementById('analyzeBtn');
+  const loadingMsg = document.getElementById('loadingMsg');
+  const resultEl = document.getElementById('analysisResult');
+  const errEl = document.getElementById('analysisError');
+  const successEl = document.getElementById('analysisSuccess');
+  const introEl = document.getElementById('analysisIntro');
+
+  if (btn) btn.disabled = true;
+  if (errEl) {
+    errEl.style.display = 'none';
+    errEl.textContent = '';
+  }
+  if (successEl) {
+    successEl.style.display = 'none';
+  }
+  if (loadingMsg) loadingMsg.style.display = 'flex';
+
+  const hasExistingResult = Boolean(resultEl && resultEl.style.display !== 'none' && resultEl.innerHTML.trim() !== '');
+
+  try {
+    const r = await fetch('{{ url_for("main.api_analyze_outfit") }}', {
+      method: 'POST',
+      headers: { 'X-Requested-With': 'XMLHttpRequest' }
+    });
+    let d = null;
+    try {
+      d = await r.json();
+    } catch (_) {
+      d = { success: false, error: 'Server returned an unexpected non-JSON response.' };
+    }
+    if (loadingMsg) loadingMsg.style.display = 'none';
+
+    if (!r.ok || !d || !d.success || d.source !== 'gemini') {
+      const msg = (d && d.error) ? d.error : 'Gemini Vision analysis failed. Please try again.';
+      if (successEl) successEl.style.display = 'none';
+      if (errEl) {
+        errEl.textContent = 'Gemini Vision analysis failed: ' + msg;
+        errEl.style.display = 'block';
+      }
+      if (btn) {
+        btn.disabled = false;
+        btn.textContent = hasExistingResult ? '🔄 Re-analyze Outfit' : '🔄 Retry AI Analysis';
+      }
+      return;
+    }
+
+    if (introEl) introEl.style.display = 'none';
+    if (errEl) errEl.style.display = 'none';
+    detectedTargetGender = d.target_gender || '';
+    updateAnalysisOccasionUi();
+    if (successEl) {
+      successEl.innerHTML = '<span>✓ Outfit analyzed successfully with Gemini Vision.</span>';
+      successEl.style.display = 'flex';
+    }
+    if (resultEl) {
+      resultEl.innerHTML = renderAnalysisHtml(d);
+      resultEl.style.display = 'block';
+    }
+    if (btn) {
+      btn.disabled = false;
+      btn.textContent = '🔄 Re-analyze Outfit';
+      btn.className = 'btn btn-outline btn-sm analyze-btn';
+    }
+    if (occasionChosen) {
+      generateOutfitShoeConcepts(false);
+    } else {
+      renderChooseOccasionPrompt();
+    }
+  } catch (e) {
+    if (loadingMsg) loadingMsg.style.display = 'none';
+    if (successEl) successEl.style.display = 'none';
+    if (errEl) {
+      errEl.textContent = 'Network error while contacting Gemini Vision. Please try again.';
+      errEl.style.display = 'block';
+    }
+    if (btn) {
+      btn.disabled = false;
+      btn.textContent = hasExistingResult ? '🔄 Re-analyze Outfit' : '🔄 Retry AI Analysis';
+    }
+    console.error(e);
+  }
+}
+
+function renderConceptCards(concepts) {
+  const grid = document.getElementById('conceptsGrid');
+  if (!grid) return;
+  if (!Array.isArray(concepts) || !concepts.length) {
+    grid.innerHTML = '';
+    return;
+  }
+  grid.innerHTML = concepts.map(c => {
+    const studioHref = `{{ url_for('main.studio') }}?shoe_id=${encodeURIComponent(c.base_shoe_id || 'urban-runner')}&concept_id=${encodeURIComponent(c.id || '')}&upper=${encodeURIComponent(c.primary_color || '#192841')}&sole=${encodeURIComponent(c.secondary_color || '#18181B')}&material=${encodeURIComponent(c.material || 'leather')}`;
+    return `<div class="concept-card">
+      <div class="concept-img-wrap">
+        <img src="${escapeHtml(c.image_url)}" alt="${escapeHtml(c.title)}">
+        <span class="concept-style-tag">${escapeHtml(c.style_label || 'AI Concept')}</span>
+      </div>
+      <div class="concept-body">
+        <div class="concept-title">${escapeHtml(c.title)}</div>
+        <div class="concept-sub">${escapeHtml(c.subtitle || '')}</div>
+        <div class="concept-palette">
+          <span class="concept-dot" style="background:${escapeHtml(c.primary_color || '#192841')};" title="${escapeHtml(c.primary_color || '')}"></span>
+          <span class="concept-dot" style="background:${escapeHtml(c.secondary_color || '#18181B')};" title="${escapeHtml(c.secondary_color || '')}"></span>
+          <span class="concept-dot" style="background:${escapeHtml(c.accent_color || '#D4AF37')};" title="${escapeHtml(c.accent_color || '')}"></span>
+          <span>Base: ${escapeHtml(c.base_shoe_name || 'Studio Shoe')}</span>
+        </div>
+        <a href="${studioHref}" class="btn btn-accent btn-sm" style="text-align:center;margin-top:6px;">🎨 Design in Studio →</a>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+async function generateOutfitShoeConcepts(forceRefresh, occOverride, shoeStyleOverride) {
+  const section = document.getElementById('aiConceptsSection');
+  const loading = document.getElementById('conceptsLoading');
+  const errEl = document.getElementById('conceptsError');
+  const btn = document.getElementById('regenConceptsBtn');
+  if (typeof occOverride === 'string') {
+    activeOccasion = occOverride;
+  }
+  if (typeof shoeStyleOverride === 'string') {
+    activeShoeStyle = shoeStyleOverride;
+  }
+  updateAnalysisOccasionUi();
+  if (!section) return;
+  section.style.display = 'block';
+  if (errEl) {
+    errEl.style.display = 'none';
+    errEl.textContent = '';
+  }
+  if (loading) loading.style.display = 'flex';
+  if (btn) btn.disabled = true;
+
+  try {
+    const r = await fetch('{{ url_for("main.api_generate_outfit_shoe_concepts") }}', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'X-Requested-With': 'XMLHttpRequest'
+      },
+      body: JSON.stringify({
+        force_refresh: Boolean(forceRefresh),
+        occasion: activeOccasion,
+        shoe_style: (detectedTargetGender === 'Men') ? '' : activeShoeStyle
+      })
+    });
+    const d = await r.json().catch(() => null);
+    if (loading) loading.style.display = 'none';
+    if (btn) btn.disabled = false;
+    if (!r.ok || !d || !d.success || !Array.isArray(d.concepts)) {
+      if (errEl) {
+        errEl.textContent = 'Could not generate matching shoe pictures: ' + ((d && d.error) || 'Please try again.');
+        errEl.style.display = 'block';
+      }
+      return;
+    }
+    renderConceptCards(d.concepts);
+  } catch (e) {
+    if (loading) loading.style.display = 'none';
+    if (btn) btn.disabled = false;
+    if (errEl) {
+      errEl.textContent = 'Network error while generating outfit-matched shoe pictures.';
+      errEl.style.display = 'block';
+    }
+    console.error(e);
+  }
+}
+
+{% if existing_url and not existing_analysis_var %}
+document.addEventListener('DOMContentLoaded', () => {
+  runAnalysis();
+});
+{% elif existing_analysis_var and not ai_concepts %}
+document.addEventListener('DOMContentLoaded', () => {
+  if (occasionChosen) {
+    generateOutfitShoeConcepts(false);
+  } else {
+    renderChooseOccasionPrompt();
+  }
+});
+{% endif %}
+</script>
+{% endblock %}

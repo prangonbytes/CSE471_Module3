@@ -1,0 +1,308 @@
+{
+  "version": 2,
+  "coordinate_frame": {
+    "base_plane": "XY",
+    "center": [
+      0.0,
+      0.0
+    ],
+    "relief_axis": "+Z",
+    "export_yup": false
+  },
+  "decorations": [
+    {
+      "id": "zardozi_medallion",
+      "name": "Zardozi Gold Medallion",
+      "category": "zardozi",
+      "glb_url": "/static/models/decorations/zardozi_medallion.glb",
+      "preview_2d_url": "/static/designs/previews_3d/zardozi_medallion.png",
+      "default_scale": 1.0,
+      "default_zone": "toe_box",
+      "description": "Hand-sculpted Zardozi medallion with intertwined 3D metallic gold bullion coils, double-row ivory seed-beads, tilted champagne sequins, and a French-knot core.",
+      "supports_tint": true,
+      "material_preset": "zardozi_gold",
+      "compatibility": [
+        "women_heels",
+        "women_flats_sandals"
+      ]
+    },
+    {
+      "id": "zardozi_paisley",
+      "name": "Zardozi Paisley Motif",
+      "category": "zardozi",
+      "glb_url": "/static/models/decorations/zardozi_paisley.glb",
+      "preview_2d_url": "/static/designs/previews_3d/zardozi_paisley.png",
+      "default_scale": 1.0,
+      "default_zone": "outer_side",
+      "description": "Sculpted 3D paisley outline in twisted gold zari wire, inner seed-bead lattice, scattered sequins, and raised teardrop pearl centerpiece.",
+      "supports_tint": true,
+      "material_preset": "zardozi_gold",
+      "compatibility": [
+        "women_heels",
+        "women_flats_sandals"
+      ]
+    },
+    {
+      "id": "zardozi_border",
+      "name": "Zardozi Scalloped Trim",
+      "category": "zardozi",
+      "glb_url": "/static/models/decorations/zardozi_border.glb",
+      "preview_2d_url": "/static/designs/previews_3d/zardozi_border.png",
+      "default_scale": 1.0,
+      "default_zone": "midsole_trim",
+      "description": "Curved scalloped couture trim of metallic gold zari loops, alternating lustrous pearls, and overlapping champagne sequins.",
+      "supports_tint": true,
+      "material_preset": "zardozi_champagne",
+      "compatibility": [
+        "women_heels",
+        "women_flats_sandals"
+      ]
+    },
+    {
+      "id": "floral_embroidery",
+      "name": "3D Satin-Stitch Floral",
+      "category": "embroidery",
+      "glb_url": "/static/models/decorations/floral_embroidery.glb",
+      "preview_2d_url": "/static/designs/previews_3d/floral_embroidery.png",
+      "default_scale": 1.0,
+      "default_zone": "outer_side",
+      "description": "Multi-layered 3D satin-stitch bundled silk thread petals, botanical leaves, and gold French-knot stamen center.",
+      "supports_tint": true,
+      "material_preset": "silk_embroidery",
+      "compatibility": [
+        "women_heels",
+        "women_flats_sandals",
+        "women_sneakers"
+      ]
+    },
+    {
+      "id": "rhinestone_cluster",
+      "name": "Bridal Crystal Cluster",
+      "category": "rhinestones",
+      "glb_url": "/static/models/decorations/rhinestone_cluster.glb",
+      "preview_2d_url": "/static/designs/previews_3d/rhinestone_cluster.png",
+      "default_scale": 1.0,
+      "default_zone": "toe_box",
+      "description": "Brilliant-cut faceted 3D crystal gems seated inside raised metallic 4-prong platinum bezels with crisp specular facets.",
+      "supports_tint": true,
+      "material_preset": "crystal_platinum",
+      "compatibility": [
+        "women_heels",
+        "women_flats_sandals"
+      ]
+    },
+    {
+      "id": "pearl_rosette",
+      "name": "Lustrous Pearl Rosette",
+      "category": "pearls",
+      "glb_url": "/static/models/decorations/pearl_rosette.glb",
+      "preview_2d_url": "/static/designs/previews_3d/pearl_rosette.png",
+      "default_scale": 1.0,
+      "default_zone": "toe_box",
+      "description": "Central domed lustrous nacre pearl surrounded by graduated 3D pearls and gold spacer seed-beads.",
+      "supports_tint": false,
+      "material_preset": "bridal_pearl",
+      "compatibility": [
+        "women_heels",
+        "women_flats_sandals"
+      ]
+    },
+    {
+      "id": "pearl_band",
+      "name": "Double-Row Pearl Band",
+      "category": "pearls",
+      "glb_url": "/static/models/decorations/pearl_band.glb",
+      "preview_2d_url": "/static/designs/previews_3d/pearl_band.png",
+      "default_scale": 1.0,
+      "default_zone": "heel_counter",
+      "description": "Double-row bridal pearl trim framed by twisted gold zari rails and tiny gold spacer seed-beads.",
+      "supports_tint": false,
+      "material_preset": "bridal_pearl",
+      "compatibility": [
+        "women_heels",
+        "women_flats_sandals"
+      ]
+    },
+    {
+      "id": "vayelle_crest_3d",
+      "name": "VAYELLE 3D Heritage Crest",
+      "category": "logos",
+      "glb_url": "/static/models/decorations/vayelle_crest_3d.glb",
+      "preview_2d_url": "/static/designs/previews_3d/vayelle_crest_3d.png",
+      "default_scale": 1.0,
+      "default_zone": "tongue",
+      "description": "Embossed leather and gold shield emblem featuring a beveled 3D V monogram and raised perimeter topstitch dashes.",
+      "supports_tint": true,
+      "material_preset": "heritage_leather_gold",
+      "compatibility": [
+        "shared"
+      ]
+    },
+    {
+      "id": "triple_stripe_3d",
+      "name": "Beveled Triple Side Stripe",
+      "category": "patterns",
+      "glb_url": "/static/models/decorations/triple_stripe_3d.glb",
+      "preview_2d_url": "/static/designs/previews_3d/triple_stripe_3d.png",
+      "default_scale": 1.0,
+      "default_zone": "outer_side",
+      "description": "Three physically raised beveled athletic side stripes with fine 3D perimeter topstitching.",
+      "supports_tint": true,
+      "material_preset": "sport_leather",
+      "compatibility": [
+        "men_sneakers",
+        "women_sneakers",
+        "unisex_sneakers"
+      ]
+    },
+    {
+      "id": "woven_emboss_patch",
+      "name": "Diamond Quilted Emboss Patch",
+      "category": "patterns",
+      "glb_url": "/static/models/decorations/woven_emboss_patch.glb",
+      "preview_2d_url": "/static/designs/previews_3d/woven_emboss_patch.png",
+      "default_scale": 1.0,
+      "default_zone": "heel_counter",
+      "description": "Physical 3D diamond-quilted embossed leather relief cushions with raised diagonal stitch channels.",
+      "supports_tint": true,
+      "material_preset": "quilted_leather",
+      "compatibility": [
+        "shared"
+      ]
+    },
+    {
+      "id": "satin_ribbon_bow_3d",
+      "name": "Pleated Satin Ribbon Bow",
+      "category": "bows",
+      "glb_url": "/static/models/decorations/satin_ribbon_bow_3d.glb",
+      "preview_2d_url": "/static/designs/previews_3d/satin_ribbon_bow_3d.png",
+      "default_scale": 1.0,
+      "default_zone": "toe_box",
+      "description": "Sculpted 3D silk/satin double-loop bow with soft fabric pleats, pinched center knot wrap, and curved trailing ribbons.",
+      "supports_tint": true,
+      "material_preset": "satin_silk",
+      "compatibility": [
+        "women_heels",
+        "women_flats_sandals"
+      ]
+    },
+    {
+      "id": "crystal_heel_wing_3d",
+      "name": "Crystal Heel Wing Cluster",
+      "category": "rhinestones",
+      "glb_url": "/static/models/decorations/crystal_heel_wing_3d.glb",
+      "preview_2d_url": "/static/designs/previews_3d/crystal_heel_wing_3d.png",
+      "default_scale": 1.0,
+      "default_zone": "heel_counter",
+      "description": "Sculpted platinum filigree wing set with fanning marquise and round faceted crystal gems for couture heels and straps.",
+      "supports_tint": true,
+      "material_preset": "crystal_platinum",
+      "compatibility": [
+        "women_heels",
+        "women_flats_sandals"
+      ]
+    },
+    {
+      "id": "gemstone_bar_3d",
+      "name": "Multi-Gemstone Bezel Bar",
+      "category": "rhinestones",
+      "glb_url": "/static/models/decorations/gemstone_bar_3d.glb",
+      "preview_2d_url": "/static/designs/previews_3d/gemstone_bar_3d.png",
+      "default_scale": 1.0,
+      "default_zone": "toe_box",
+      "description": "Curved gold bar showcasing alternating emerald, carnelian, smoky quartz, and citrine gemstones in metallic bezel frames.",
+      "supports_tint": true,
+      "material_preset": "gemstone_gold",
+      "compatibility": [
+        "women_heels",
+        "women_flats_sandals"
+      ]
+    },
+    {
+      "id": "loafer_horsebit_buckle_3d",
+      "name": "Loafer Horsebit Buckle",
+      "category": "formal",
+      "glb_url": "/static/models/decorations/loafer_horsebit_buckle_3d.glb",
+      "preview_2d_url": "/static/designs/previews_3d/loafer_horsebit_buckle_3d.png",
+      "default_scale": 1.0,
+      "default_zone": "toe_box",
+      "description": "Classic minimalist brushed-gold double-ring horsebit snaffle bar anchored over a fine-stitched espresso leather keeper strap.",
+      "supports_tint": true,
+      "material_preset": "brushed_gold_leather",
+      "compatibility": [
+        "men_loafers_formal",
+        "women_flats_sandals"
+      ]
+    },
+    {
+      "id": "formal_tassel_crest_3d",
+      "name": "Formal Beveled Metal Keeper",
+      "category": "formal",
+      "glb_url": "/static/models/decorations/formal_tassel_crest_3d.glb",
+      "preview_2d_url": "/static/designs/previews_3d/formal_tassel_crest_3d.png",
+      "default_scale": 1.0,
+      "default_zone": "tongue",
+      "description": "Sleek minimalist brushed-gunmetal and champagne-gold beveled keeper bar with an embossed octagonal geometric crest.",
+      "supports_tint": true,
+      "material_preset": "brushed_gunmetal_gold",
+      "compatibility": [
+        "men_loafers_formal",
+        "women_flats_sandals"
+      ]
+    },
+    {
+      "id": "logo_nike_3d",
+      "name": "Nike Swoosh 3D Emblem",
+      "category": "logos",
+      "glb_url": "/static/models/decorations/logo_nike_3d.glb",
+      "preview_2d_url": "/static/designs/previews_3d/logo_nike_3d.png",
+      "svg_url": "/static/designs/logos/nike.svg",
+      "default_scale": 1.0,
+      "default_zone": "outer_side",
+      "description": "Canonical Nike Swoosh silhouette extruded with a crisp chamfered bevel and raised 3D perimeter stitch rim.",
+      "supports_tint": true,
+      "material_preset": "logo_metallic_stitch",
+      "compatibility": [
+        "men_sneakers",
+        "women_sneakers",
+        "unisex_sneakers"
+      ]
+    },
+    {
+      "id": "logo_adidas_3d",
+      "name": "Adidas 3-Bar 3D Emblem",
+      "category": "logos",
+      "glb_url": "/static/models/decorations/logo_adidas_3d.glb",
+      "preview_2d_url": "/static/designs/previews_3d/logo_adidas_3d.png",
+      "svg_url": "/static/designs/logos/adidas.svg",
+      "default_scale": 1.0,
+      "default_zone": "outer_side",
+      "description": "Canonical Adidas three-bar athletic emblem with beveled 3D relief and raised perimeter stitch trim.",
+      "supports_tint": true,
+      "material_preset": "logo_metallic_stitch",
+      "compatibility": [
+        "men_sneakers",
+        "women_sneakers",
+        "unisex_sneakers"
+      ]
+    },
+    {
+      "id": "logo_puma_3d",
+      "name": "Puma Leaping 3D Emblem",
+      "category": "logos",
+      "glb_url": "/static/models/decorations/logo_puma_3d.glb",
+      "preview_2d_url": "/static/designs/previews_3d/logo_puma_3d.png",
+      "svg_url": "/static/designs/logos/puma.svg",
+      "default_scale": 1.0,
+      "default_zone": "outer_side",
+      "description": "Canonical leaping Puma silhouette extruded with a sculpted chamfered bevel and fine perimeter stitch rim.",
+      "supports_tint": true,
+      "material_preset": "logo_metallic_stitch",
+      "compatibility": [
+        "men_sneakers",
+        "women_sneakers",
+        "unisex_sneakers"
+      ]
+    }
+  ]
+}

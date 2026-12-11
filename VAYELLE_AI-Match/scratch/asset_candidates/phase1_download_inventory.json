@@ -1,0 +1,158 @@
+{
+  "phase": "Phase 1 - Autonomous 3D Shoe Asset Discovery & Download",
+  "workspace": "D:\\Cse 471 project test\\VAYELLE_INTEGRATION_TEST",
+  "staging_directory": "D:\\Cse 471 project test\\VAYELLE_INTEGRATION_TEST\\scratch\\asset_candidates",
+  "generated_at": "2026-11-27T18:57:00+06:00",
+  "candidates": [
+    {
+      "candidate_name": "Natali-PP 3D Shoe Customizer Sneaker (drcmda shoe-draco)",
+      "category": "Sneaker",
+      "origin_status": "reused_existing",
+      "local_filename": "natali_pp_model.glb",
+      "local_path": "D:\\Cse 471 project test\\VAYELLE_INTEGRATION_TEST\\scratch\\asset_candidates\\sneaker\\natali_pp_model.glb",
+      "file_size_bytes": 248280,
+      "source_url": "https://raw.githubusercontent.com/Natali-PP/3D-shoe-customizer/main/public/model.glb",
+      "source_page_url": "https://github.com/Natali-PP/3D-shoe-customizer",
+      "download_status": "downloaded_existing",
+      "license_status": "Unknown",
+      "license_notes": "Byte-for-byte identical (SHA-256: 4c9fffdbe51a788a40356ff0757fa100b5471625d804562155a6822246293051) to drcmda/floating-shoe public/shoe-draco.glb. Neither repository includes a LICENSE file. Marked Unknown for local evaluation only.",
+      "visual_description": "White athletic knit/mesh sneaker with laces, side stripes, heel pull tabs/band, toe/heel caps, inner lining, and sculpted sole.",
+      "component_separation_clues": "1 mesh ('shoe') with 8 separate Draco-compressed primitives and 8 named materials: laces, mesh, caps, inner, sole, stripes, band, patch; 14 textures / 2 embedded images.",
+      "known_limitations": "Uses KHR_draco_mesh_compression (requires DRACOLoader in Three.js). Single top-level mesh node with 8 primitives; Claude should verify independent color/texture editability.",
+      "recommended_priority_for_claude": 1
+    },
+    {
+      "candidate_name": "ctar0403 Nike Air Force Style Sneaker",
+      "category": "Sneaker",
+      "origin_status": "newly_downloaded",
+      "local_filename": "ctar0403_shoe.glb",
+      "local_path": "D:\\Cse 471 project test\\VAYELLE_INTEGRATION_TEST\\scratch\\asset_candidates\\sneaker\\ctar0403_shoe.glb",
+      "file_size_bytes": 13544676,
+      "source_url": "https://raw.githubusercontent.com/ctar0403/3D-Shoe-Customization/main/public/models/shoe.glb",
+      "source_page_url": "https://github.com/ctar0403/3D-Shoe-Customization",
+      "download_status": "downloaded",
+      "license_status": "Unknown",
+      "license_notes": "No LICENSE file found in ctar0403/3D-Shoe-Customization repository. Marked Unknown for local evaluation only.",
+      "visual_description": "High-detail realistic low-top Air Force style sneaker with distinct laces, tongue flaps/tags, stitched upper body, inner lining, insole, and sole.",
+      "component_separation_clues": "4 separate meshes/nodes ('Laces.005', 'Shoe Flap.008', 'Shoe Flap.009', 'Nike Air Force Right') with 7 primitives total and 7 named materials: Laces, Tag, Flap, Sole, Insole, Main_Body, Main_Shoe_Inside; 18 textures.",
+      "known_limitations": "Large file size (~13.5 MB) and Draco-compressed (KHR_draco_mesh_compression). Contains branded 'Nike Air Force' node naming; check commercial/trademark suitability before any public release.",
+      "recommended_priority_for_claude": 2
+    },
+    {
+      "candidate_name": "AKmahim Custom Shoe Designer Main.glb",
+      "category": "Sneaker",
+      "origin_status": "newly_downloaded",
+      "local_filename": "akmahim_main_sneaker.glb",
+      "local_path": "D:\\Cse 471 project test\\VAYELLE_INTEGRATION_TEST\\scratch\\asset_candidates\\sneaker\\akmahim_main_sneaker.glb",
+      "file_size_bytes": 177144,
+      "source_url": "https://raw.githubusercontent.com/AKmahim/react-three-fiber-custom-shoe-designer/main/public/Main.glb",
+      "source_page_url": "https://github.com/AKmahim/react-three-fiber-custom-shoe-designer",
+      "download_status": "downloaded",
+      "license_status": "Unknown",
+      "license_notes": "No LICENSE file found in repository.",
+      "visual_description": "Small shoe model file bundled alongside shoe-draco.glb in the repository.",
+      "component_separation_clues": "1 node ('Cube'), 1 mesh, 1 primitive, 1 material ('Material'), 1 texture.",
+      "known_limitations": "Single mesh/primitive/material clue suggests it is likely unified (Grade C) or a placeholder. Included as low-priority check only.",
+      "recommended_priority_for_claude": 5
+    },
+    {
+      "candidate_name": "Clover Interactive 3D Heel",
+      "category": "Women's High Heel",
+      "origin_status": "newly_downloaded",
+      "local_filename": "clover_heel.glb",
+      "local_path": "D:\\Cse 471 project test\\VAYELLE_INTEGRATION_TEST\\scratch\\asset_candidates\\heel\\clover_heel.glb",
+      "file_size_bytes": 256524,
+      "source_url": "https://raw.githubusercontent.com/sudhir9297/clover/main/public/heel.glb",
+      "source_page_url": "https://github.com/sudhir9297/clover",
+      "download_status": "downloaded",
+      "license_status": "Unknown",
+      "license_notes": "No LICENSE file found in sudhir9297/clover repository. Marked Unknown for local evaluation only.",
+      "visual_description": "Women's high-heel pump sourced from an interactive 3D heel product configurator.",
+      "component_separation_clues": "5 separate meshes/nodes ('sole', 'inner_base', 'inner_side', 'body', 'shadow_plane') with 5 named materials matching the node names; 1 texture; Draco-compressed.",
+      "known_limitations": "Uses KHR_draco_mesh_compression. Includes a 'shadow_plane' node that should be hidden or excluded during product customization/rendering.",
+      "recommended_priority_for_claude": 1
+    },
+    {
+      "candidate_name": "Poly Pizza Platform Heel by Marisha",
+      "category": "Women's High Heel",
+      "origin_status": "newly_downloaded",
+      "local_filename": "polypizza_platform_heel.glb",
+      "local_path": "D:\\Cse 471 project test\\VAYELLE_INTEGRATION_TEST\\scratch\\asset_candidates\\heel\\polypizza_platform_heel.glb",
+      "file_size_bytes": 300324,
+      "source_url": "https://static.poly.pizza/e5daf492-27e6-49c6-96da-b354c4eb034b.glb",
+      "source_page_url": "https://poly.pizza/m/1BQ8a5WQ9o_",
+      "download_status": "downloaded",
+      "license_status": "Verified",
+      "license_notes": "CC-BY 3.0 (Creative Commons Attribution 3.0) by creator Marisha on Poly Pizza.",
+      "visual_description": "Platform high-heel shoe (4,168 triangles, untextured).",
+      "component_separation_clues": "10 nodes/meshes ('group1330902210', etc.) with 13 primitives total and 2 materials ('mat23', 'mat22'); 0 textures.",
+      "known_limitations": "Untextured, lower polygon count (~4.1k tris) and generic group/material names; may appear stylized rather than retail product photography quality.",
+      "recommended_priority_for_claude": 3
+    }
+  ],
+  "reused_existing_rejected_or_supporting_files": [
+    {
+      "filename": "mint_white_leather_sneaker.glb",
+      "local_path": "D:\\Cse 471 project test\\VAYELLE_INTEGRATION_TEST\\scratch\\asset_candidates\\sneaker\\mint_white_leather_sneaker.glb",
+      "file_size_bytes": 1641524,
+      "status": "previously_rejected_grade_c",
+      "notes": "Preserved in staging folder; single mesh/primitive."
+    },
+    {
+      "filename": "verify_natali_sneaker.html",
+      "local_path": "D:\\Cse 471 project test\\VAYELLE_INTEGRATION_TEST\\scratch\\asset_candidates\\sneaker\\verify_natali_sneaker.html",
+      "file_size_bytes": 4116,
+      "status": "existing_verification_artifact",
+      "notes": "Three.js verification page created in prior step."
+    },
+    {
+      "filename": "natali_default.png",
+      "local_path": "D:\\Cse 471 project test\\VAYELLE_INTEGRATION_TEST\\scratch\\asset_candidates\\sneaker\\natali_default.png",
+      "file_size_bytes": 55969,
+      "status": "existing_verification_artifact",
+      "notes": "Default render screenshot of natali_pp_model.glb."
+    },
+    {
+      "filename": "natali_customized.png",
+      "local_path": "D:\\Cse 471 project test\\VAYELLE_INTEGRATION_TEST\\scratch\\asset_candidates\\sneaker\\natali_customized.png",
+      "file_size_bytes": 7234,
+      "status": "existing_verification_artifact",
+      "notes": "Incomplete/blank capture from prior step (model did not finish loading within budget)."
+    }
+  ],
+  "sources_checked_and_failed": [
+    {
+      "source": "Sketchfab",
+      "reason": "Direct model downloads require user authentication (login-gated)."
+    },
+    {
+      "source": "CGTrader",
+      "reason": "Filtered public-domain sneaker search URL returned 404 Not Found."
+    },
+    {
+      "source": "Free3D",
+      "reason": "Automated fetch returned HTTP 403 Forbidden; earlier candidate had Editorial-Only license."
+    },
+    {
+      "source": "Amazon Berkeley Objects (ABO)",
+      "reason": "Scanned first 10 MB of listings.json (1,485 3D items); contains home furniture/decor/electronics (e.g. shoe racks/cabinets), not wearable sneakers or high heels."
+    },
+    {
+      "source": "Internet Archive",
+      "reason": "0 results for high heel GLB/glTF query."
+    },
+    {
+      "source": "Poly Pizza (other 7 heel search results)",
+      "reason": "Inspected in temp cache: low-poly stylized boots/sandals/stiletto (154-2032 tris) or unrelated ('Master Sword'). Only Platform (1BQ8a5WQ9o_) was kept as a multi-mesh backup."
+    },
+    {
+      "source": "Gazebo Fuel (Google Scanned Objects)",
+      "reason": "Contains CC-BY 4.0 scanned sneakers/boat shoes (single-mesh SDF/OBJ photogrammetry), no women's high heels."
+    }
+  ],
+  "unfinished_downloads": [],
+  "recommendations_for_claude": [
+    "Inspect heel/clover_heel.glb first for Women's High Heel (5 named meshes: sole, inner_base, inner_side, body, shadow_plane; verify realism, Draco decoding, UVs, and whether shadow_plane should be stripped/hidden).",
+    "Inspect sneaker/ctar0403_shoe.glb and sneaker/natali_pp_model.glb for Sneaker (ctar0403_shoe.glb has 4 meshes, 7 named materials, and 18 textures; natali_pp_model.glb is lightweight at 248 KB with 8 named material primitives and already rendered cleanly in natali_default.png)."
+  ]
+}

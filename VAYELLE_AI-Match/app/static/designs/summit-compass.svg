@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="384" viewBox="0 0 512 384" role="img" aria-label="Summit Compass">
+  <circle cx="256" cy="192" r="112" fill="#f7f4ec" stroke="#20201e" stroke-width="15"/>
+  <path d="M170 263 232 151l34 59 28-43 50 96z" fill="#b88b43" stroke="#20201e" stroke-width="11" stroke-linejoin="round"/>
+  <path d="m244 177 22 33 28-43 20 38" fill="none" stroke="#f7f4ec" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="256" cy="87" r="10" fill="#b84e31"/>
+</svg>

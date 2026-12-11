@@ -1,0 +1,384 @@
+/* VAYELLE — Shared On-Foot Preview Stylesheet
+   Consistent with VAYELLE's editorial studio aesthetic. Responsive on desktop & mobile. */
+
+.vy-onfoot-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 1200;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(17, 17, 19, 0.74);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.vy-onfoot-modal.is-open {
+  display: flex;
+}
+
+.vy-onfoot-dialog {
+  width: 100%;
+  max-width: 1120px;
+  max-height: 92vh;
+  overflow-y: auto;
+  background: #ffffff;
+  color: #161616;
+  border-radius: 20px;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  box-shadow: 0 28px 80px rgba(0, 0, 0, 0.34);
+  display: flex;
+  flex-direction: column;
+}
+
+.vy-onfoot-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px 24px;
+  border-bottom: 1px solid #eceae4;
+  flex-wrap: wrap;
+}
+
+.vy-onfoot-kicker {
+  display: inline-block;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent, #c75a3a);
+  margin-bottom: 2px;
+}
+
+.vy-onfoot-title-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.vy-onfoot-title-row h2 {
+  margin: 0;
+  font-size: 1.28rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: #141414;
+}
+
+.vy-onfoot-shoe-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.vy-onfoot-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  background: #f4f2ed;
+  color: #3a3834;
+  border: 1px solid #e4e1d8;
+}
+
+.vy-onfoot-pill.is-context {
+  background: #18181b;
+  color: #ffffff;
+  border-color: #18181b;
+}
+
+.vy-onfoot-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.vy-onfoot-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  gap: 24px;
+  padding: 22px 24px 24px;
+  align-items: start;
+}
+
+.vy-onfoot-stage-col {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.vy-onfoot-stage-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  border-radius: 16px;
+  overflow: hidden;
+  background: #efede8;
+  border: 1px solid #e6e3da;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.vy-onfoot-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  transition: transform 0.2s ease-out;
+  transform-origin: 50% 68%;
+}
+
+.vy-onfoot-loading {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background: rgba(248, 247, 244, 0.88);
+  color: #2c2b29;
+  font-size: 0.88rem;
+  font-weight: 600;
+  z-index: 3;
+}
+
+.vy-onfoot-loading[hidden] {
+  display: none;
+}
+
+.vy-onfoot-spinner {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 3px solid rgba(0, 0, 0, 0.12);
+  border-top-color: var(--accent, #c75a3a);
+  animation: vyOnFootSpin 0.8s linear infinite;
+}
+
+@keyframes vyOnFootSpin {
+  to { transform: rotate(360deg); }
+}
+
+.vy-onfoot-error {
+  position: absolute;
+  bottom: 14px;
+  left: 14px;
+  right: 14px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: rgba(153, 27, 27, 0.92);
+  color: #fff;
+  font-size: 0.8rem;
+  font-weight: 600;
+  z-index: 4;
+}
+
+.vy-onfoot-error[hidden] {
+  display: none;
+}
+
+.vy-onfoot-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.vy-onfoot-zoom-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.vy-onfoot-tool-btn {
+  padding: 7px 12px;
+  border-radius: 999px;
+  border: 1px solid #dcd8ce;
+  background: #ffffff;
+  color: #1c1b19;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.vy-onfoot-tool-btn:hover {
+  background: #f5f3ee;
+  border-color: #bcb7ab;
+}
+
+.vy-onfoot-zoom-readout {
+  min-width: 44px;
+  text-align: center;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #57534e;
+}
+
+.vy-onfoot-caption {
+  font-size: 0.78rem;
+  color: #6b675f;
+}
+
+.vy-onfoot-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.vy-onfoot-section-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #6f6a61;
+  margin-bottom: 8px;
+}
+
+.vy-onfoot-gender-switch {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  padding: 4px;
+  border-radius: 12px;
+  background: #f3f1eb;
+  border: 1px solid #e5e1d7;
+}
+
+.vy-onfoot-gender-btn {
+  padding: 8px 10px;
+  border: none;
+  border-radius: 9px;
+  background: transparent;
+  color: #57534e;
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.vy-onfoot-gender-btn.is-active {
+  background: #161616;
+  color: #ffffff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.14);
+}
+
+.vy-onfoot-templates {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.vy-onfoot-template-card {
+  display: grid;
+  grid-template-columns: 88px minmax(0, 1fr);
+  gap: 12px;
+  align-items: center;
+  padding: 8px;
+  border-radius: 12px;
+  border: 1.5px solid #e7e4dc;
+  background: #ffffff;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.15s, box-shadow 0.15s, background 0.15s;
+}
+
+.vy-onfoot-template-card:hover {
+  border-color: #c8c2b4;
+  background: #faf9f6;
+}
+
+.vy-onfoot-template-card.is-selected {
+  border-color: var(--accent, #c75a3a);
+  background: #fff9f7;
+  box-shadow: 0 4px 14px rgba(199, 90, 58, 0.12);
+}
+
+.vy-onfoot-template-thumb {
+  width: 88px;
+  height: 56px;
+  border-radius: 8px;
+  object-fit: cover;
+  display: block;
+  background: #e9e6df;
+}
+
+.vy-onfoot-template-title {
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: #161616;
+  margin-bottom: 2px;
+}
+
+.vy-onfoot-template-sub {
+  font-size: 0.72rem;
+  color: #6b675f;
+  line-height: 1.35;
+}
+
+.vy-onfoot-note {
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: #f7f5f0;
+  border: 1px solid #eae6dc;
+  font-size: 0.76rem;
+  line-height: 1.5;
+  color: #57534e;
+}
+
+/* Standalone /on-foot page layout */
+.vy-onfoot-page-shell {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 28px 20px 48px;
+}
+
+.vy-onfoot-page-card {
+  background: #ffffff;
+  border-radius: 20px;
+  border: 1px solid #e8e5dc;
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.06);
+  overflow: hidden;
+}
+
+@media (max-width: 900px) {
+  .vy-onfoot-body {
+    grid-template-columns: 1fr;
+    gap: 18px;
+    padding: 16px;
+  }
+
+  .vy-onfoot-templates {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
+  .vy-onfoot-modal {
+    padding: 8px;
+  }
+
+  .vy-onfoot-header {
+    padding: 14px 16px;
+  }
+
+  .vy-onfoot-template-card {
+    grid-template-columns: 72px minmax(0, 1fr);
+  }
+
+  .vy-onfoot-template-thumb {
+    width: 72px;
+    height: 48px;
+  }
+}

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="384" viewBox="0 0 512 384" role="img" aria-label="VAYELLE Atelier Monogram">
+<defs>
+ <radialGradient id="pearl" cx="30%" cy="22%" r="78%"><stop offset="0" stop-color="#fff"/><stop offset=".34" stop-color="#fffdf7"/><stop offset=".72" stop-color="#e7dfd0"/><stop offset="1" stop-color="#a99d8e"/></radialGradient>
+ <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff1ad"/><stop offset=".22" stop-color="#d6a64b"/><stop offset=".48" stop-color="#fff0a1"/><stop offset=".72" stop-color="#9c6420"/><stop offset="1" stop-color="#f5d67a"/></linearGradient>
+ <linearGradient id="roseGold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f8d9d0"/><stop offset=".5" stop-color="#b96859"/><stop offset="1" stop-color="#773c49"/></linearGradient>
+ <linearGradient id="ruby" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffe4ed"/><stop offset=".35" stop-color="#e65a88"/><stop offset="1" stop-color="#8e2451"/></linearGradient>
+ <linearGradient id="sapphire" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f3fdff"/><stop offset=".3" stop-color="#8bd5f0"/><stop offset=".65" stop-color="#467bb1"/><stop offset="1" stop-color="#203f79"/></linearGradient>
+ <linearGradient id="emerald" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#d4ffe5"/><stop offset=".4" stop-color="#46b98b"/><stop offset="1" stop-color="#12644d"/></linearGradient>
+ <linearGradient id="petalPink" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff1eb"/><stop offset=".55" stop-color="#ee8d9c"/><stop offset="1" stop-color="#a93862"/></linearGradient>
+ <linearGradient id="petalLilac" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f9eaff"/><stop offset=".55" stop-color="#ba8bd8"/><stop offset="1" stop-color="#684c9c"/></linearGradient>
+ <linearGradient id="leaf" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#c8e4a1"/><stop offset=".55" stop-color="#4b9068"/><stop offset="1" stop-color="#24533f"/></linearGradient>
+ <filter id="softShadow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="3"/></filter>
+</defs>
+<path d="M120 112 L205 285 L256 175 L307 285 L392 112" fill="none" stroke="url(#gold)" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/><path d="M130 310 H382" stroke="url(#gold)" stroke-width="7"/><circle cx="256" cy="310" r="9" fill="url(#roseGold)"/>
+</svg>

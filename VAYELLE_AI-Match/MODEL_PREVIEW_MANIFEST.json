@@ -1,0 +1,384 @@
+{
+  "renderer": "Trimesh GLB materials/base-colour textures + VTK offscreen; Draco-compressed legacy files decoded with the project-bundled Draco decoder",
+  "size": [
+    500,
+    390
+  ],
+  "views": [
+    "three_quarter",
+    "side",
+    "front",
+    "rear",
+    "top",
+    "bottom"
+  ],
+  "models": {
+    "customizer_shoe": {
+      "source": "app/static/models/customizer_shoe.glb",
+      "preview_images": {
+        "three_quarter": "/static/images/model_previews/customizer_shoe_three_quarter.png",
+        "side": "/static/images/model_previews/customizer_shoe_side.png",
+        "front": "/static/images/model_previews/customizer_shoe_front.png",
+        "rear": "/static/images/model_previews/customizer_shoe_rear.png",
+        "top": "/static/images/model_previews/customizer_shoe_top.png",
+        "bottom": "/static/images/model_previews/customizer_shoe_bottom.png"
+      },
+      "geometry_count": 20,
+      "triangles": 311998,
+      "status": "ready",
+      "render_method": "Trimesh GLB texture/material + VTK offscreen"
+    },
+    "clover_heel": {
+      "source": "app/static/models/heel/clover_heel.glb",
+      "preview_images": {
+        "three_quarter": "/static/images/model_previews/clover_heel_three_quarter.png",
+        "side": "/static/images/model_previews/clover_heel_side.png",
+        "front": "/static/images/model_previews/clover_heel_front.png",
+        "rear": "/static/images/model_previews/clover_heel_rear.png",
+        "top": "/static/images/model_previews/clover_heel_top.png",
+        "bottom": "/static/images/model_previews/clover_heel_bottom.png"
+      },
+      "geometry_count": 4,
+      "triangles": 56664,
+      "status": "ready",
+      "render_method": "Bundled Draco decoder + VTK with original GLB material factors"
+    },
+    "black-high-heel-shoe": {
+      "source": "app/static/models/heel_realistic/black-high-heel-shoe.glb",
+      "preview_images": {
+        "three_quarter": "/static/images/model_previews/black-high-heel-shoe_three_quarter.png",
+        "side": "/static/images/model_previews/black-high-heel-shoe_side.png",
+        "front": "/static/images/model_previews/black-high-heel-shoe_front.png",
+        "rear": "/static/images/model_previews/black-high-heel-shoe_rear.png",
+        "top": "/static/images/model_previews/black-high-heel-shoe_top.png",
+        "bottom": "/static/images/model_previews/black-high-heel-shoe_bottom.png"
+      },
+      "geometry_count": 1,
+      "triangles": 18778,
+      "status": "ready",
+      "render_method": "Trimesh GLB texture/material + VTK offscreen"
+    },
+    "adidas_etrusco_libero": {
+      "source": "app/static/models/imported/adidas_etrusco_libero.glb",
+      "preview_images": {
+        "three_quarter": "/static/images/model_previews/adidas_etrusco_libero_three_quarter.png",
+        "side": "/static/images/model_previews/adidas_etrusco_libero_side.png",
+        "front": "/static/images/model_previews/adidas_etrusco_libero_front.png",
+        "rear": "/static/images/model_previews/adidas_etrusco_libero_rear.png",
+        "top": "/static/images/model_previews/adidas_etrusco_libero_top.png",
+        "bottom": "/static/images/model_previews/adidas_etrusco_libero_bottom.png"
+      },
+      "geometry_count": 2,
+      "triangles": 228060,
+      "status": "ready",
+      "render_method": "Trimesh GLB texture/material + VTK offscreen"
+    },
+    "air_jordan_1": {
+      "source": "app/static/models/imported/air_jordan_1.glb",
+      "preview_images": {
+        "three_quarter": "/static/images/model_previews/air_jordan_1_three_quarter.png",
+        "side": "/static/images/model_previews/air_jordan_1_side.png",
+        "front": "/static/images/model_previews/air_jordan_1_front.png",
+        "rear": "/static/images/model_previews/air_jordan_1_rear.png",
+        "top": "/static/images/model_previews/air_jordan_1_top.png",
+        "bottom": "/static/images/model_previews/air_jordan_1_bottom.png"
+      },
+      "geometry_count": 2,
+      "triangles": 59512,
+      "status": "ready",
+      "render_method": "Trimesh GLB texture/material + VTK offscreen"
+    },
+    "ankle_strap_sandal_high_heels": {
+      "source": "app/static/models/imported/ankle_strap_sandal_high_heels.glb",
+      "preview_images": {
+        "three_quarter": "/static/images/model_previews/ankle_strap_sandal_high_heels_three_quarter.png",
+        "side": "/static/images/model_previews/ankle_strap_sandal_high_heels_side.png",
+        "front": "/static/images/model_previews/ankle_strap_sandal_high_heels_front.png",
+        "rear": "/static/images/model_previews/ankle_strap_sandal_high_heels_rear.png",
+        "top": "/static/images/model_previews/ankle_strap_sandal_high_heels_top.png",
+        "bottom": "/static/images/model_previews/ankle_strap_sandal_high_heels_bottom.png"
+      },
+      "geometry_count": 5,
+      "triangles": 40788,
+      "status": "ready",
+      "render_method": "Trimesh GLB texture/material + VTK offscreen"
+    },
+    "caged_heels_v1": {
+      "source": "app/static/models/imported/caged_heels_v1.glb",
+      "preview_images": {
+        "three_quarter": "/static/images/model_previews/caged_heels_v1_three_quarter.png",
+        "side": "/static/images/model_previews/caged_heels_v1_side.png",
+        "front": "/static/images/model_previews/caged_heels_v1_front.png",
+        "rear": "/static/images/model_previews/caged_heels_v1_rear.png",
+        "top": "/static/images/model_previews/caged_heels_v1_top.png",
+        "bottom": "/static/images/model_previews/caged_heels_v1_bottom.png"
+      },
+      "geometry_count": 1,
+      "triangles": 35056,
+      "status": "ready",
+      "render_method": "Trimesh GLB texture/material + VTK offscreen"
+    },
+    "cat_shoe_-_left": {
+      "source": "app/static/models/imported/cat_shoe_-_left.glb",
+      "preview_images": {
+        "three_quarter": "/static/images/model_previews/cat_shoe_-_left_three_quarter.png",
+        "side": "/static/images/model_previews/cat_shoe_-_left_side.png",
+        "front": "/static/images/model_previews/cat_shoe_-_left_front.png",
+        "rear": "/static/images/model_previews/cat_shoe_-_left_rear.png",
+        "top": "/static/images/model_previews/cat_shoe_-_left_top.png",
+        "bottom": "/static/images/model_previews/cat_shoe_-_left_bottom.png"
+      },
+      "geometry_count": 1,
+      "triangles": 90040,
+      "status": "ready",
+      "render_method": "Trimesh GLB texture/material + VTK offscreen"
+    },
+    "chain_strap_high_heels": {
+      "source": "app/static/models/imported/chain_strap_high_heels.glb",
+      "preview_images": {
+        "three_quarter": "/static/images/model_previews/chain_strap_high_heels_three_quarter.png",
+        "side": "/static/images/model_previews/chain_strap_high_heels_side.png",
+        "front": "/static/images/model_previews/chain_strap_high_heels_front.png",
+        "rear": "/static/images/model_previews/chain_strap_high_heels_rear.png",
+        "top": "/static/images/model_previews/chain_strap_high_heels_top.png",
+        "bottom": "/static/images/model_previews/chain_strap_high_heels_bottom.png"
+      },
+      "geometry_count": 3,
+      "triangles": 159550,
+      "status": "ready",
+      "render_method": "Trimesh GLB texture/material + VTK offscreen"
+    },
+    "curvy_sandal_high_heels": {
+      "source": "app/static/models/imported/curvy_sandal_high_heels.glb",
+      "preview_images": {
+        "three_quarter": "/static/images/model_previews/curvy_sandal_high_heels_three_quarter.png",
+        "side": "/static/images/model_previews/curvy_sandal_high_heels_side.png",
+        "front": "/static/images/model_previews/curvy_sandal_high_heels_front.png",
+        "rear": "/static/images/model_previews/curvy_sandal_high_heels_rear.png",
+        "top": "/static/images/model_previews/curvy_sandal_high_heels_top.png",
+        "bottom": "/static/images/model_previews/curvy_sandal_high_heels_bottom.png"
+      },
+      "geometry_count": 7,
+      "triangles": 141692,
+      "status": "ready",
+      "render_method": "Trimesh GLB texture/material + VTK offscreen"
+    },
+    "duinn_shoes_womens_hiking_sandal_sport": {
+      "source": "app/static/models/imported/duinn_shoes_womens_hiking_sandal_sport.glb",
+      "preview_images": {
+        "three_quarter": "/static/images/model_previews/duinn_shoes_womens_hiking_sandal_sport_three_quarter.png",
+        "side": "/static/images/model_previews/duinn_shoes_womens_hiking_sandal_sport_side.png",
+        "front": "/static/images/model_previews/duinn_shoes_womens_hiking_sandal_sport_front.png",
+        "rear": "/static/images/model_previews/duinn_shoes_womens_hiking_sandal_sport_rear.png",
+        "top": "/static/images/model_previews/duinn_shoes_womens_hiking_sandal_sport_top.png",
+        "bottom": "/static/images/model_previews/duinn_shoes_womens_hiking_sandal_sport_bottom.png"
+      },
+      "geometry_count": 2,
+      "triangles": 147810,
+      "status": "ready",
+      "render_method": "Trimesh GLB texture/material + VTK offscreen"
+    },
+    "free_shoe_model": {
+      "source": "app/static/models/imported/free_shoe_model.glb",
+      "preview_images": {
+        "three_quarter": "/static/images/model_previews/free_shoe_model_three_quarter.png",
+        "side": "/static/images/model_previews/free_shoe_model_side.png",
+        "front": "/static/images/model_previews/free_shoe_model_front.png",
+        "rear": "/static/images/model_previews/free_shoe_model_rear.png",
+        "top": "/static/images/model_previews/free_shoe_model_top.png",
+        "bottom": "/static/images/model_previews/free_shoe_model_bottom.png"
+      },
+      "geometry_count": 4,
+      "triangles": 327600,
+      "status": "ready",
+      "render_method": "Trimesh GLB texture/material + VTK offscreen"
+    },
+    "leather_jewel": {
+      "source": "app/static/models/imported/leather_jewel.glb",
+      "preview_images": {
+        "three_quarter": "/static/images/model_previews/leather_jewel_three_quarter.png",
+        "side": "/static/images/model_previews/leather_jewel_side.png",
+        "front": "/static/images/model_previews/leather_jewel_front.png",
+        "rear": "/static/images/model_previews/leather_jewel_rear.png",
+        "top": "/static/images/model_previews/leather_jewel_top.png",
+        "bottom": "/static/images/model_previews/leather_jewel_bottom.png"
+      },
+      "geometry_count": 2,
+      "triangles": 37132,
+      "status": "ready",
+      "render_method": "Trimesh GLB texture/material + VTK offscreen"
+    },
+    "leather_shoes": {
+      "source": "app/static/models/imported/leather_shoes.glb",
+      "preview_images": {
+        "three_quarter": "/static/images/model_previews/leather_shoes_three_quarter.png",
+        "side": "/static/images/model_previews/leather_shoes_side.png",
+        "front": "/static/images/model_previews/leather_shoes_front.png",
+        "rear": "/static/images/model_previews/leather_shoes_rear.png",
+        "top": "/static/images/model_previews/leather_shoes_top.png",
+        "bottom": "/static/images/model_previews/leather_shoes_bottom.png"
+      },
+      "geometry_count": 1,
+      "triangles": 39364,
+      "status": "ready",
+      "render_method": "Trimesh GLB texture/material + VTK offscreen"
+    },
+    "nike_east_k_75_low_poly_freebie": {
+      "source": "app/static/models/imported/nike_east_k_75_low_poly_freebie.glb",
+      "preview_images": {
+        "three_quarter": "/static/images/model_previews/nike_east_k_75_low_poly_freebie_three_quarter.png",
+        "side": "/static/images/model_previews/nike_east_k_75_low_poly_freebie_side.png",
+        "front": "/static/images/model_previews/nike_east_k_75_low_poly_freebie_front.png",
+        "rear": "/static/images/model_previews/nike_east_k_75_low_poly_freebie_rear.png",
+        "top": "/static/images/model_previews/nike_east_k_75_low_poly_freebie_top.png",
+        "bottom": "/static/images/model_previews/nike_east_k_75_low_poly_freebie_bottom.png"
+      },
+      "geometry_count": 6,
+      "triangles": 21752,
+      "status": "ready",
+      "render_method": "Trimesh GLB texture/material + VTK offscreen"
+    },
+    "skechers_shoe": {
+      "source": "app/static/models/imported/skechers_shoe.glb",
+      "preview_images": {
+        "three_quarter": "/static/images/model_previews/skechers_shoe_three_quarter.png",
+        "side": "/static/images/model_previews/skechers_shoe_side.png",
+        "front": "/static/images/model_previews/skechers_shoe_front.png",
+        "rear": "/static/images/model_previews/skechers_shoe_rear.png",
+        "top": "/static/images/model_previews/skechers_shoe_top.png",
+        "bottom": "/static/images/model_previews/skechers_shoe_bottom.png"
+      },
+      "geometry_count": 3,
+      "triangles": 10188,
+      "status": "ready",
+      "render_method": "Trimesh GLB texture/material + VTK offscreen"
+    },
+    "sneaker_b33": {
+      "source": "app/static/models/imported/sneaker_b33.glb",
+      "preview_images": {
+        "three_quarter": "/static/images/model_previews/sneaker_b33_three_quarter.png",
+        "side": "/static/images/model_previews/sneaker_b33_side.png",
+        "front": "/static/images/model_previews/sneaker_b33_front.png",
+        "rear": "/static/images/model_previews/sneaker_b33_rear.png",
+        "top": "/static/images/model_previews/sneaker_b33_top.png",
+        "bottom": "/static/images/model_previews/sneaker_b33_bottom.png"
+      },
+      "geometry_count": 10,
+      "triangles": 99428,
+      "status": "ready",
+      "render_method": "Trimesh GLB texture/material + VTK offscreen"
+    },
+    "used_canguro_shoes_____free": {
+      "source": "app/static/models/imported/used_canguro_shoes_____free.glb",
+      "preview_images": {
+        "three_quarter": "/static/images/model_previews/used_canguro_shoes_____free_three_quarter.png",
+        "side": "/static/images/model_previews/used_canguro_shoes_____free_side.png",
+        "front": "/static/images/model_previews/used_canguro_shoes_____free_front.png",
+        "rear": "/static/images/model_previews/used_canguro_shoes_____free_rear.png",
+        "top": "/static/images/model_previews/used_canguro_shoes_____free_top.png",
+        "bottom": "/static/images/model_previews/used_canguro_shoes_____free_bottom.png"
+      },
+      "geometry_count": 1,
+      "triangles": 35024,
+      "status": "ready",
+      "render_method": "Trimesh GLB texture/material + VTK offscreen"
+    },
+    "ysl_high_heels": {
+      "source": "app/static/models/imported/ysl_high_heels.glb",
+      "preview_images": {
+        "three_quarter": "/static/images/model_previews/ysl_high_heels_three_quarter.png",
+        "side": "/static/images/model_previews/ysl_high_heels_side.png",
+        "front": "/static/images/model_previews/ysl_high_heels_front.png",
+        "rear": "/static/images/model_previews/ysl_high_heels_rear.png",
+        "top": "/static/images/model_previews/ysl_high_heels_top.png",
+        "bottom": "/static/images/model_previews/ysl_high_heels_bottom.png"
+      },
+      "geometry_count": 5,
+      "triangles": 186532,
+      "status": "ready",
+      "render_method": "Trimesh GLB texture/material + VTK offscreen"
+    },
+    "zapato_de_salon_slingback": {
+      "source": "app/static/models/imported/zapato_de_salon_slingback.glb",
+      "preview_images": {
+        "three_quarter": "/static/images/model_previews/zapato_de_salon_slingback_three_quarter.png",
+        "side": "/static/images/model_previews/zapato_de_salon_slingback_side.png",
+        "front": "/static/images/model_previews/zapato_de_salon_slingback_front.png",
+        "rear": "/static/images/model_previews/zapato_de_salon_slingback_rear.png",
+        "top": "/static/images/model_previews/zapato_de_salon_slingback_top.png",
+        "bottom": "/static/images/model_previews/zapato_de_salon_slingback_bottom.png"
+      },
+      "geometry_count": 6,
+      "triangles": 44820,
+      "status": "ready",
+      "render_method": "Trimesh GLB texture/material + VTK offscreen"
+    },
+    "ctar0403_shoe": {
+      "source": "app/static/models/sneaker/ctar0403_shoe.glb",
+      "preview_images": {
+        "three_quarter": "/static/images/model_previews/ctar0403_shoe_three_quarter.png",
+        "side": "/static/images/model_previews/ctar0403_shoe_side.png",
+        "front": "/static/images/model_previews/ctar0403_shoe_front.png",
+        "rear": "/static/images/model_previews/ctar0403_shoe_rear.png",
+        "top": "/static/images/model_previews/ctar0403_shoe_top.png",
+        "bottom": "/static/images/model_previews/ctar0403_shoe_bottom.png"
+      },
+      "geometry_count": 4,
+      "triangles": 90208,
+      "status": "ready",
+      "render_method": "Bundled Draco decoder + Trimesh/VTK"
+    },
+    "natali_pp_model": {
+      "source": "app/static/models/sneaker/natali_pp_model.glb",
+      "preview_images": {
+        "three_quarter": "/static/images/model_previews/natali_pp_model_three_quarter.png",
+        "side": "/static/images/model_previews/natali_pp_model_side.png",
+        "front": "/static/images/model_previews/natali_pp_model_front.png",
+        "rear": "/static/images/model_previews/natali_pp_model_rear.png",
+        "top": "/static/images/model_previews/natali_pp_model_top.png",
+        "bottom": "/static/images/model_previews/natali_pp_model_bottom.png"
+      },
+      "geometry_count": 1,
+      "triangles": 22700,
+      "status": "ready",
+      "render_method": "Bundled Draco decoder + Trimesh/VTK"
+    },
+    "sneaker": {
+      "source": "app/static/models/sneaker.glb",
+      "preview_images": {
+        "three_quarter": "/static/images/model_previews/sneaker_three_quarter.png",
+        "side": "/static/images/model_previews/sneaker_side.png",
+        "front": "/static/images/model_previews/sneaker_front.png",
+        "rear": "/static/images/model_previews/sneaker_rear.png",
+        "top": "/static/images/model_previews/sneaker_top.png",
+        "bottom": "/static/images/model_previews/sneaker_bottom.png"
+      },
+      "geometry_count": 1,
+      "triangles": 22700,
+      "status": "ready",
+      "render_method": "Trimesh GLB texture/material + VTK offscreen"
+    },
+    "MaterialsVariantsShoe": {
+      "source": "app/static/models/sneaker_realistic/MaterialsVariantsShoe.glb",
+      "preview_images": {
+        "three_quarter": "/static/images/model_previews/MaterialsVariantsShoe_three_quarter.png",
+        "side": "/static/images/model_previews/MaterialsVariantsShoe_side.png",
+        "front": "/static/images/model_previews/MaterialsVariantsShoe_front.png",
+        "rear": "/static/images/model_previews/MaterialsVariantsShoe_rear.png",
+        "top": "/static/images/model_previews/MaterialsVariantsShoe_top.png",
+        "bottom": "/static/images/model_previews/MaterialsVariantsShoe_bottom.png"
+      },
+      "geometry_count": 1,
+      "triangles": 22700,
+      "status": "ready",
+      "render_method": "Trimesh GLB texture/material + VTK offscreen"
+    }
+  },
+  "failed_models": [],
+  "notes": [
+    "All preview images are rendered from the corresponding GLB geometry and source material/base-colour factors.",
+    "Where a model embeds textures, the source texture is preserved; where a model uses a flat material factor, that original factor is used.",
+    "White or grey models remain white or grey when that is how the supplied GLB is authored; no stock-photo recolouring is applied.",
+    "Draco-compressed models must be decoded with the project-bundled Draco decoder before rendering. The general Trimesh renderer now skips zero-geometry outputs rather than saving blank images."
+  ]
+}

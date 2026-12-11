@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>VAYELLE QA — Draco Rendering Verification</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { background: #1a1a2e; color: #eee; font-family: Arial, sans-serif; display: flex; flex-direction: column; height: 100vh; }
+#header { padding: 10px 16px; background: #0f3460; display: flex; align-items: center; gap: 12px; min-height: 50px; }
+#header h1 { font-size: 16px; }
+#main { display: flex; flex: 1; overflow: hidden; }
+#canvas-container { position: relative; flex: 1; }
+canvas { width: 100%; height: 100%; display: block; }
+#sidebar { width: 280px; background: #16213e; padding: 10px; overflow-y: auto; }
+#sidebar h2 { font-size: 13px; color: #e94560; margin-bottom: 8px; }
+.row { display: flex; align-items: center; gap: 6px; margin-bottom: 5px; padding: 5px; background: #0f3460; border-radius: 4px; }
+.row label { flex: 1; font-size: 11px; word-break: break-all; }
+.row input[type=color] { width: 34px; height: 22px; border: none; cursor: pointer; }
+#status { position: absolute; top: 10px; left: 10px; right: 10px; background: rgba(0,0,0,0.8); padding: 8px 12px; border-radius: 6px; font-size: 12px; }
+#hud { position: absolute; bottom: 8px; left: 8px; background: rgba(0,0,0,0.75); padding: 6px 10px; border-radius: 5px; font-size: 10px; color: #bbb; max-width: 90%; }
+#loaded-flag { position: absolute; top: 0; left: 0; opacity: 0; pointer-events: none; font-size: 1px; }
+</style>
+</head>
+<body>
+<div id="header">
+  <h1 id="title">VAYELLE QA — Component Rendering</h1>
+  <select id="model-select">
+    <option value="sneaker/natali_pp_model.glb">Natali-PP Sneaker (8 mat prims, Draco)</option>
+    <option value="sneaker/ctar0403_shoe.glb">CTAR0403 Sneaker (4 nodes, Draco)</option>
+    <option value="heel/clover_heel.glb">Clover Heel (5 nodes, Draco)</option>
+    <option value="heel/polypizza_platform_heel.glb">PolyPizza Heel (10 nodes, no Draco)</option>
+  </select>
+  <label><input type="checkbox" id="rainbow-toggle"> Rainbow colors</label>
+</div>
+<div id="main">
+  <div id="canvas-container">
+    <canvas id="c"></canvas>
+    <div id="status">Initializing…</div>
+    <div id="hud"></div>
+    <div id="loaded-flag">NOT_LOADED</div>
+  </div>
+  <div id="sidebar">
+    <h2>🎨 Components</h2>
+    <div id="controls"></div>
+  </div>
+</div>
+
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.147.0/examples/jsm/"}}
+</script>
+<script type="module">
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
+const canvas = document.getElementById('c');
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, preserveDrawingBuffer: true });
+renderer.setPixelRatio(1); // fixed for headless
+renderer.outputEncoding = THREE.sRGBEncoding;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.5;
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x2a2a4a);
+
+const camera = new THREE.PerspectiveCamera(45, 1, 0.001, 200);
+
+const controls = new OrbitControls(camera, canvas);
+controls.enableDamping = true;
+
+// Lights
+scene.add(new THREE.AmbientLight(0xffffff, 0.7));
+const d1 = new THREE.DirectionalLight(0xffffff, 1.4);
+d1.position.set(2, 4, 3); scene.add(d1);
+const d2 = new THREE.DirectionalLight(0xaabbff, 0.5);
+d2.position.set(-3, 2, -2); scene.add(d2);
+
+const statusEl = document.getElementById('status');
+const controlsEl = document.getElementById('controls');
+const hudEl = document.getElementById('hud');
+const loadedFlag = document.getElementById('loaded-flag');
+
+const dracoLoader = new DRACOLoader();
+dracoLoader.setDecoderPath('https://www.gstatic.com/draco/versioned/decoders/1.5.6/');
+const loader = new GLTFLoader().setDRACOLoader(dracoLoader);
+
+let currentModel = null;
+const materialMap = new Map(); // key → {cloned, objects:[]}
+
+function resize() {
+  const p = canvas.parentElement;
+  renderer.setSize(p.clientWidth, p.clientHeight, false);
+  camera.aspect = p.clientWidth / p.clientHeight;
+  camera.updateProjectionMatrix();
+}
+
+const RAINBOW = ['#e94560','#f5a623','#f8e71c','#7ed321','#4a90e2','#9b59b6','#1abc9c','#e67e22','#ff6b6b','#c0392b'];
+
+function applyRainbow() {
+  let i = 0;
+  materialMap.forEach(entry => {
+    entry.cloned.color.set(RAINBOW[i % RAINBOW.length]);
+    entry.cloned.map = null;
+    entry.cloned.needsUpdate = true;
+    i++;
+  });
+  controlsEl.querySelectorAll('input[type=color]').forEach((inp, idx) => {
+    const vals = [...materialMap.values()];
+    if (idx < vals.length) inp.value = '#' + vals[idx].cloned.color.getHexString();
+  });
+}
+
+function loadModel(url) {
+  loadedFlag.textContent = 'NOT_LOADED';
+  if (currentModel) { scene.remove(currentModel); currentModel = null; }
+  materialMap.clear();
+  controlsEl.innerHTML = '';
+  statusEl.style.background = 'rgba(0,0,0,0.8)';
+  statusEl.textContent = `Loading ${url.split('/').pop()}…`;
+
+  loader.load(url, gltf => {
+    const model = gltf.scene;
+    currentModel = model;
+
+    // Normalize
+    const box = new THREE.Box3().setFromObject(model);
+    const size = box.getSize(new THREE.Vector3());
+    const center = box.getCenter(new THREE.Vector3());
+    const maxDim = Math.max(size.x, size.y, size.z);
+    const scale = 1.5 / maxDim;
+    model.scale.setScalar(scale);
+    model.position.copy(center).multiplyScalar(-scale);
+
+    // Position camera based on model (3/4 profile view)
+    camera.position.set(1.8, 0.9, 1.9);
+    controls.target.set(0, 0, 0);
+    controls.update();
+
+    scene.add(model);
+
+    // Clone materials per named component
+    const componentNames = [];
+    model.traverse(obj => {
+      if (!obj.isMesh) return;
+      if (obj.name === 'shadow_plane') { obj.visible = false; return; }
+      const mats = Array.isArray(obj.material) ? obj.material : [obj.material];
+      mats.forEach((mat, idx) => {
+        const key = mat.name || `${obj.name}_mat${idx}`;
+        if (!materialMap.has(key)) {
+          const cloned = mat.clone();
+          materialMap.set(key, { original: mat, cloned, objects: [] });
+          componentNames.push(key);
+        }
+        const entry = materialMap.get(key);
+        if (Array.isArray(obj.material)) obj.material[idx] = entry.cloned;
+        else obj.material = entry.cloned;
+        entry.objects.push(obj);
+      });
+    });
+
+    const n = materialMap.size;
+    statusEl.style.background = 'rgba(0,80,0,0.85)';
+    statusEl.textContent = `✅ Loaded: ${url.split('/').pop()} — ${n} component(s) editable`;
+    hudEl.textContent = `Components: ${[...materialMap.keys()].join(' | ')}`;
+
+    // Build sidebar controls
+    controlsEl.innerHTML = '';
+    materialMap.forEach((entry, name) => {
+      const row = document.createElement('div');
+      row.className = 'row';
+      const label = document.createElement('label');
+      label.textContent = name;
+      const inp = document.createElement('input');
+      inp.type = 'color';
+      inp.value = '#' + entry.cloned.color.getHexString();
+      inp.addEventListener('input', e => {
+        entry.cloned.color.set(e.target.value);
+        entry.cloned.map = null;
+        entry.cloned.needsUpdate = true;
+      });
+      row.appendChild(label);
+      row.appendChild(inp);
+      controlsEl.appendChild(row);
+    });
+
+    // Check rainbow toggle
+    if (document.getElementById('rainbow-toggle').checked) applyRainbow();
+
+    // Signal loaded for headless screenshot
+    loadedFlag.textContent = 'MODEL_LOADED_' + n + '_COMPONENTS';
+    window.__MODEL_LOADED__ = true;
+    window.__QA_MODEL_URL__ = url;
+
+  }, prog => {
+    if (prog.total > 0) statusEl.textContent = `Loading ${url.split('/').pop()}: ${(prog.loaded/prog.total*100).toFixed(0)}%`;
+  }, err => {
+    statusEl.style.background = 'rgba(120,0,0,0.85)';
+    statusEl.textContent = `❌ Error: ${err.message}`;
+    loadedFlag.textContent = 'LOAD_ERROR';
+    console.error(err);
+  });
+}
+
+// Rainbow toggle
+document.getElementById('rainbow-toggle').addEventListener('change', e => {
+  if (e.target.checked) applyRainbow();
+});
+
+// Model select
+document.getElementById('model-select').addEventListener('change', e => {
+  loadModel(e.target.value);
+});
+
+// URL param handling
+const urlParams = new URLSearchParams(window.location.search);
+const paramModel = urlParams.get('model');
+const paramRainbow = urlParams.get('rainbow') === '1';
+if (paramModel) {
+  document.getElementById('model-select').value = paramModel;
+  if (paramRainbow) document.getElementById('rainbow-toggle').checked = true;
+}
+
+resize();
+window.addEventListener('resize', resize);
+loadModel(paramModel || document.getElementById('model-select').value);
+
+// QA programmatic hooks for CDP verification
+window.__MODEL_LOADED__ = false;
+window.__QA_SET_COLOR__ = (name, hex) => {
+  const entry = materialMap.get(name);
+  if (!entry) return false;
+  entry.cloned.color.set(hex);
+  entry.cloned.map = null;
+  entry.cloned.needsUpdate = true;
+  return true;
+};
+window.__QA_RESET_ALL__ = () => {
+  materialMap.forEach(entry => {
+    entry.cloned.color.copy(entry.original.color);
+    entry.cloned.map = entry.original.map;
+    entry.cloned.needsUpdate = true;
+  });
+};
+window.__QA_SET_VISIBLE__ = (name, visible) => {
+  if (!currentModel) return false;
+  let found = false;
+  currentModel.traverse(obj => {
+    if (obj.isMesh && obj.name === name) {
+      obj.visible = visible;
+      found = true;
+    }
+  });
+  return found;
+};
+window.__QA_GET_STATE__ = () => {
+  const mats = {};
+  materialMap.forEach((entry, k) => {
+    mats[k] = '#' + entry.cloned.color.getHexString();
+  });
+  const meshes = [];
+  if (currentModel) {
+    currentModel.traverse(obj => {
+      if (obj.isMesh) {
+        meshes.push({ name: obj.name, visible: obj.visible });
+      }
+    });
+  }
+  return { loaded: window.__MODEL_LOADED__, materials: mats, meshes };
+};
+
+// Animate
+(function animate() {
+  requestAnimationFrame(animate);
+  controls.update();
+  renderer.render(scene, camera);
+})();
+</script>
+</body>
+</html>

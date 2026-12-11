@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="190" viewBox="0 0 480 190">
+  <defs>
+    <linearGradient id="furBase" x1="0" y1="0" x2="0.1" y2="1"><stop offset="0" stop-color="#52545a"/><stop offset=".24" stop-color="#17191e"/><stop offset=".62" stop-color="#08090c"/><stop offset="1" stop-color="#30323a"/></linearGradient>
+    <filter id="soft" x="-10%" y="-35%" width="120%" height="170%"><feGaussianBlur stdDeviation="2.2"/></filter>
+    <pattern id="fibres" width="13" height="17" patternUnits="userSpaceOnUse">
+      <path d="M2 17 Q-2 8 4 0 M5 17 Q3 9 10 1 M9 17 Q7 8 13 3" fill="none" stroke="#777b83" stroke-width="1.1" opacity=".62"/>
+      <path d="M1 15 Q5 9 2 4 M8 16 Q12 9 8 1" fill="none" stroke="#030407" stroke-width="1.5" opacity=".92"/>
+      <path d="M5 14 Q4 8 7 3" fill="none" stroke="#c4c7cc" stroke-width=".55" opacity=".32"/>
+    </pattern>
+    <clipPath id="trim"><path d="M28 53 C87 19 151 25 218 39 C304 58 367 19 448 51 L440 128 C365 99 302 139 223 119 C150 102 88 135 34 112 Z"/></clipPath>
+  </defs>
+  <path d="M28 59 C87 25 151 31 218 45 C304 64 367 25 448 57 L440 134 C365 105 302 145 223 125 C150 108 88 141 34 118 Z" fill="#000" opacity=".28" filter="url(#soft)"/>
+  <g clip-path="url(#trim)"><rect x="20" y="15" width="445" height="145" fill="url(#furBase)"/><rect x="20" y="15" width="445" height="145" fill="url(#fibres)" opacity=".95"/>
+    <g fill="none" stroke-linecap="round"><path d="M40 80 Q46 35 58 19 M65 97 Q77 48 82 28 M100 109 Q110 56 125 28 M141 108 Q146 60 163 30 M183 116 Q188 66 199 37 M232 118 Q230 69 249 40 M281 115 Q286 65 298 37 M324 103 Q336 57 350 28 M370 100 Q385 58 397 40 M412 104 Q426 71 436 58" stroke="#a6a9af" stroke-width="2" opacity=".28"/></g>
+  </g>
+  <path d="M28 53 C87 19 151 25 218 39 C304 58 367 19 448 51" fill="none" stroke="#d1d3d8" stroke-width="3" opacity=".4"/>
+  <path d="M34 112 C88 135 150 102 223 119 C302 139 365 99 440 128" fill="none" stroke="#030407" stroke-width="5" opacity=".65"/>
+</svg>

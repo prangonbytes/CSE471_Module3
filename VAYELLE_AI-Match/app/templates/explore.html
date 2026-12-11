@@ -1,0 +1,93 @@
+{% extends "base.html" %}
+{% block title %}Shop Footwear — VAYELLE{% endblock %}
+{% block content %}
+<section class="shop-shell">
+  <nav class="pdp-breadcrumb"><a href="{{ url_for('main.index') }}">Home</a><span>/</span><strong>Shop the collection</strong></nav>
+  <header class="shop-heading">
+    <div><p class="eyebrow">THE VAYELLE LINE-UP</p><h1>Find your next favourite.</h1><p>Choose a silhouette, explore its details, then make the colour and components your own.</p></div>
+    <div class="shop-count"><strong>{{ total_count }}</strong><span>STYLES</span></div>
+  </header>
+
+  <div class="shop-filter-panel">
+    <div class="shop-filter-group"><span>SHOP BY</span><div class="shop-chips">
+      <a href="{{ url_for('main.explore', gender='All', category=selected_category) }}" class="shop-chip {% if selected_gender == 'All' %}active{% endif %}">Everyone</a>
+      <a href="{{ url_for('main.explore', gender='Men', category=selected_category) }}" class="shop-chip {% if selected_gender == 'Men' %}active{% endif %}">Men</a>
+      <a href="{{ url_for('main.explore', gender='Women', category=selected_category) }}" class="shop-chip {% if selected_gender == 'Women' %}active{% endif %}">Women</a>
+      <a href="{{ url_for('main.explore', gender='Kids', category=selected_category) }}" class="shop-chip {% if selected_gender == 'Kids' %}active{% endif %}">Kids</a>
+      <a href="{{ url_for('main.explore', gender='Unisex', category=selected_category) }}" class="shop-chip {% if selected_gender == 'Unisex' %}active{% endif %}">Unisex</a>
+    </div></div>
+    <div class="shop-filter-group"><span>FOOTWEAR TYPE</span><div class="shop-chips">
+      {% for category in ['All'] + category_options %}
+        <a href="{{ url_for('main.explore', gender=selected_gender, category=category) }}" class="shop-chip {% if selected_category|lower == category|lower %}active{% endif %}">{{ 'All styles' if category == 'All' else category }}</a>
+      {% endfor %}
+    </div></div>
+    {% if selected_gender != 'All' or selected_category != 'All' %}<a class="shop-clear" href="{{ url_for('main.explore') }}">Clear filters ↗</a>{% endif %}
+  </div>
+
+  {% if shoes and shoes|length > 0 %}
+    <div class="shop-results-line"><span>Showing <strong>{{ total_count }} styles</strong></span><span>Prices shown in BDT · ৳</span></div>
+    <div class="retail-product-grid shop-product-grid" id="shopProductGrid">
+      {% for shoe in shoes %}
+        {% set shoe_id = shoe._id|string %}
+        {% set shoe_name = shoe.shoe_name or shoe.name or 'VAYELLE Silhouette' %}
+        {% set product_type = shoe.get('shoe_type') or 'regular' %}
+        {% set shoe_custom = product_type == 'customizable' %}
+        {% set preview_image = (shoe.get('preview_images') or {}).get('three_quarter') %}
+        {% set mode = shoe.get('customization_mode', '') %}
+        <article class="retail-product-card shop-product-card">
+          <a class="retail-product-image shop-product-image" href="{{ url_for('main.shoe_detail', shoe_id=shoe_id) }}">
+            <img src="{{ preview_image if shoe_custom and preview_image else (shoe.image_url or shoe.cloudinary_url or '') }}" alt="{{ shoe_name }}" loading="lazy" onerror="this.closest('.shop-product-image')?.classList.add('image-unavailable');this.remove()">
+            {% if shoe_custom %}<span class="product-tag">3D CUSTOMIZABLE</span>{% else %}<span class="product-tag">REGULAR SHOE</span>{% endif %}
+          </a>
+          <div class="retail-product-meta"><div><span class="product-category">{{ shoe.category or shoe.type or 'FOOTWEAR' }} · {{ shoe.gender or 'UNISEX' }}</span><h3>{{ shoe_name }}</h3></div><strong>৳{{ "{:,.0f}".format((shoe.base_price or shoe.price or 0)|float) }}</strong></div>
+          <p>{{ shoe.description or 'A VAYELLE silhouette ready for your personal touch.' }}</p>
+          <div class="retail-card-actions"><a class="text-link" href="{{ url_for('main.shoe_detail', shoe_id=shoe_id) }}">View details ↗</a>{% if shoe_custom %}<a class="text-link" href="{{ url_for('main.studio') }}?shoe_id={{ shoe_id }}">Customize ↗</a>{% endif %}</div>
+        </article>
+      {% endfor %}
+    </div>
+  {% else %}
+    <div class="shop-empty"><span>👟</span><h2>No styles found.</h2><p>Try a different audience or footwear type filter.</p><a class="btn btn-dark" href="{{ url_for('main.explore') }}">View all footwear</a></div>
+  {% endif %}
+</section>
+<script>
+(function(){
+  const grid=document.getElementById('shopProductGrid');
+  if(!grid)return;
+  const gender={{ selected_gender|tojson }};
+  const category={{ selected_category|tojson }};
+  const query=new URLSearchParams();
+  if(gender&&gender!=='All')query.set('gender',gender);
+  if(category&&category!=='All')query.set('category',category);
+  fetch('/api/products'+(query.toString()?'?'+query.toString():''),{headers:{'Accept':'application/json'}})
+    .then(response=>response.ok?response.json():Promise.reject(new Error('Product API unavailable')))
+    .then(payload=>{
+      if(!payload||!payload.success||!Array.isArray(payload.products))return;
+      const fragment=document.createDocumentFragment();
+      payload.products.forEach(product=>{
+        const id=String(product._id||'');if(!id)return;
+        const isCustom=product.shoe_type==='customizable';
+        const previews=product.preview_images||{};
+        const image=(isCustom&&previews.three_quarter)||product.image_url||product.cloudinary_url||'';
+        const name=product.shoe_name||product.name||'VAYELLE Silhouette';
+        const card=document.createElement('article');card.className='retail-product-card shop-product-card';
+        const imageLink=document.createElement('a');imageLink.className='retail-product-image shop-product-image';imageLink.href='/shoe/'+encodeURIComponent(id);
+        const img=document.createElement('img');img.src=image;img.alt=name;img.loading='lazy';img.onerror=function(){this.remove();imageLink.classList.add('image-unavailable');};imageLink.appendChild(img);
+        const tag=document.createElement('span');tag.className='product-tag';tag.textContent=isCustom?'3D CUSTOMIZABLE':'REGULAR SHOE';imageLink.appendChild(tag);
+        const meta=document.createElement('div');meta.className='retail-product-meta';
+        const metaText=document.createElement('div');const categoryLabel=document.createElement('span');categoryLabel.className='product-category';categoryLabel.textContent=(product.category||'FOOTWEAR')+' · '+(product.gender||'UNISEX');
+        const title=document.createElement('h3');title.textContent=name;metaText.append(categoryLabel,title);
+        const price=document.createElement('strong');price.textContent='৳'+Number(product.base_price||product.price||0).toLocaleString('en-BD',{maximumFractionDigits:0});meta.append(metaText,price);
+        const description=document.createElement('p');description.textContent=product.description||'A VAYELLE silhouette ready for your personal touch.';
+        const actions=document.createElement('div');actions.className='retail-card-actions';
+        const details=document.createElement('a');details.className='text-link';details.href=imageLink.href;details.textContent='View details ↗';actions.appendChild(details);
+        if(isCustom){const customize=document.createElement('a');customize.className='text-link';customize.href='/studio?shoe_id='+encodeURIComponent(id);customize.textContent='Customize ↗';actions.appendChild(customize);}
+        card.append(imageLink,meta,description,actions);fragment.appendChild(card);
+      });
+      grid.replaceChildren(fragment);
+      const count=document.querySelector('.shop-count strong');if(count)count.textContent=String(payload.products.length);
+      const line=document.querySelector('.shop-results-line strong');if(line)line.textContent=payload.products.length+' styles';
+    })
+    .catch(error=>console.warn('[VAYELLE] Keeping server-rendered product list:',error));
+})();
+</script>
+{% endblock %}

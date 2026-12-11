@@ -1,0 +1,839 @@
+{% extends "base.html" %}
+{% block title %}3D Viewer â€” VAYELLE{% endblock %}
+
+{% block extra_head %}
+<!-- Three.js r128 + loaders -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" crossorigin="anonymous"></script>
+<script src="{{ url_for('static', filename='js/OrbitControls.js') }}"></script>
+<script src="{{ url_for('static', filename='js/GLTFLoader.js') }}"></script>
+<script src="{{ url_for('static', filename='js/DRACOLoader.js') }}"></script>
+<script src="{{ url_for('static', filename='js/meshopt_decoder.js') }}"></script>
+<script src="{{ url_for('static', filename='js/vayelle_gltf_loader.js') }}"></script>
+<!-- VAYELLE config + state + 3D viewer -->
+<script src="{{ url_for('static', filename='js/shoe_configs.js') }}"></script>
+<script src="{{ url_for('static', filename='js/vayelle_customizer_state.js') }}"></script>
+<script src="{{ url_for('static', filename='js/vayelle_3d_viewer.js') }}"></script>
+<style>
+#viewer-wrap  { display:flex; gap:0; height:calc(100vh - 160px); border-radius:12px; overflow:hidden; }
+#viewer-container { flex:1; position:relative; background:#f5f5f2; }
+#three-canvas { width:100%; height:100%; display:block; }
+/* Component panel (right sidebar inside viewer) */
+#comp-panel { width:220px; min-width:220px; background:var(--surface,#fff); border-left:1px solid var(--border,#e5e7eb); padding:14px; overflow-y:auto; display:flex; flex-direction:column; gap:10px; }
+#comp-panel h4 { font-size:0.78rem; font-weight:700; text-transform:uppercase; letter-spacing:.06em; color:var(--text-muted,#6b7280); margin:0 0 6px; }
+.comp-row { display:flex; align-items:center; gap:8px; }
+.comp-row label { font-size:0.8rem; font-weight:600; color:var(--text-heading,#111); flex:1; }
+.comp-row input[type=color] { width:34px; height:28px; border:1px solid var(--border,#e5e7eb); border-radius:6px; cursor:pointer; padding:1px; background:none; }
+.comp-swatches { display:flex; gap:3px; }
+.comp-swatch   { width:14px; height:14px; border-radius:50%; cursor:pointer; border:1px solid rgba(0,0,0,.12); transition:transform .1s; }
+.comp-swatch:hover { transform:scale(1.3); }
+#comp-reset-btn { font-size:0.8rem; padding:6px 10px; }
+@media(max-width:760px){ #comp-panel{display:none;} }
+/* Viewer overlays */
+.viewer-controls { position:absolute; top:16px; left:16px; display:flex; gap:8px; flex-direction:column; }
+.viewer-info { position:absolute; bottom:16px; left:50%; transform:translateX(-50%); background:rgba(255,255,255,.88); color:#333; border:1px solid #e4e4df; padding:10px 20px; border-radius:20px; font-size:0.825rem; pointer-events:none; }
+.btn-viewer { background:rgba(255,255,255,.92); color:#222; border:1px solid #deded8; border-radius:8px; padding:8px 14px; cursor:pointer; font-size:0.8rem; box-shadow:0 2px 8px rgba(0,0,0,.06); transition:all .15s; }
+.btn-viewer:hover { background:#fff; border-color:#aaa; }
+#loading-overlay { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; flex-direction:column; gap:12px; background:#f5f5f2; z-index:10; }
+#loading-overlay .spinner { width:48px; height:48px; border:4px solid rgba(0,0,0,0.10); border-top-color:#333; border-radius:50%; animation:spin 0.8s linear infinite; }
+@keyframes spin { to { transform:rotate(360deg); } }
+#loading-overlay .load-label { color:#666; font-size:0.85rem; }
+#model-badge { position:absolute; top:16px; right:16px; background:rgba(255,255,255,.9); color:#333; font-size:0.72rem; padding:4px 10px; border-radius:20px; border:1px solid #e0e0da; }
+#error-overlay { position:absolute; inset:0; display:none; align-items:center; justify-content:center; flex-direction:column; gap:8px; background:#f5f5f2; color:#b42318; z-index:11; padding:20px; text-align:center; }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="container" style="padding:24px;">
+  <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;">
+    <h2 style="font-weight:800;color:var(--text-heading);">ðŸ”­ 3D Shoe Viewer</h2>
+    <div style="display:flex;gap:8px;">
+      <a id="backToStudioBtn" href="{{ url_for('main.studio') }}" class="btn btn-outline btn-sm">â† Back to Studio</a>
+      <a id="viewerColorStudioBtn" href="{{ url_for('colors.color_studio') }}" class="btn btn-outline btn-sm" style="border-color:var(--accent);color:var(--accent);">ðŸŽ¨ Color Studio</a>
+      <a href="{{ url_for('main.explore') }}" class="btn btn-ghost btn-sm">Explore</a>
+    </div>
+  </div>
+
+  <!-- Wrapper: 3D canvas + component color panel -->
+  <div id="viewer-wrap">
+    <div id="viewer-container">
+      <canvas id="three-canvas"></canvas>
+      <!-- Loading overlay -->
+      <div id="loading-overlay">
+        <div class="spinner"></div>
+        <div class="load-label" id="load-label-text">Loading 3D modelâ€¦</div>
+      </div>
+      <!-- Error overlay -->
+      <div id="error-overlay">
+        <div style="font-size:1.5rem;">âš ï¸</div>
+        <div id="error-msg">Failed to load model.</div>
+        <div style="font-size:0.75rem;color:#aaa;margin-top:4px;">Check console for details.</div>
+      </div>
+      <div class="viewer-controls">
+        <button class="btn-viewer" onclick="resetCamera()">âŸ³ Reset View</button>
+        <button class="btn-viewer" onclick="toggleWireframe()">â—» Wireframe</button>
+        <button class="btn-viewer" onclick="toggleAutoRotate()">â†» Auto Rotate</button>
+      </div>
+      <div id="model-badge">3D Preview</div>
+      <div class="viewer-info">ðŸ–± Drag to rotate Â· Scroll to zoom</div>
+    </div>
+
+    <!-- Component Color Panel (right sidebar) -->
+    <div id="comp-panel">
+      <div>
+        <h4>Component Colors</h4>
+        <div id="comp-controls">
+          <!-- Populated dynamically from shoe_configs.js -->
+          <div style="color:var(--text-muted);font-size:0.78rem;">Loadingâ€¦</div>
+        </div>
+      </div>
+      <div>
+        <button class="btn btn-outline btn-sm w-100" id="comp-reset-btn" onclick="resetColors()" style="margin-top:4px;">â†º Reset Colors</button>
+      </div>
+      <div id="comp-panel-note" style="font-size:0.7rem;color:var(--text-muted);line-height:1.4;display:none;"></div>
+    </div>
+  </div>
+</div>
+
+
+<script>
+(function(){
+  /* ── URL params ── */
+  const params   = new URLSearchParams(window.location.search);
+  const designId = params.get('design_id') || '{{ design_id or "" }}';
+  const shoeId   = params.get('shoe_id')   || '{{ shoe_id or "" }}';
+  const SERVER_SHOE = {{ (shoe | tojson) if shoe else 'null' }};
+  const modelConfigId = params.get('model_config_id') || (SERVER_SHOE && (SERVER_SHOE.model_config_id || SERVER_SHOE.shoe_id)) || shoeId;
+  const allowedPalette = (params.get('palette') || '').split(',').map(v=>v.trim().toUpperCase()).filter(v=>/^#[0-9A-F]{6}$/.test(v)).slice(0,10);
+  let viewerDecos=[];try{const raw=params.get('decos');if(raw)viewerDecos=JSON.parse(raw);}catch(e){console.warn('Invalid decoration query data',e);}
+  let matParam   = params.get('material')  || 'mesh';
+  let soleParam  = params.get('sole_style')|| 'flat';
+
+  /* ── Vayelle config lookup (prefer Cloudinary model_url, support dynamic component_mapping, with local fallback) ── */
+  function buildViewerDynamicConfig(product) {
+    if (!product || !product.component_mapping || !product.component_mapping.categories) return null;
+    const modelUrl = product.model_url || (product.cloudinary_model && product.cloudinary_model.secure_url) || (product.model && product.model.path) || product.model_path || '';
+    if (!modelUrl) return null;
+    const cats = product.component_mapping.categories;
+    const components = {};
+    const legacyMap = {};
+    Object.keys(cats).forEach(catKey => {
+      const def = cats[catKey];
+      if (!def || (!(def.meshes && def.meshes.length) && !(def.materials && def.materials.length))) return;
+      components[catKey] = {
+        label: def.label || catKey,
+        identifyBy: 'dynamic',
+        matchNames: Array.isArray(def.materials) ? def.materials : [],
+        meshNames: Array.isArray(def.meshes) ? def.meshes : [],
+        default: '#FFFFFF'
+      };
+      if (['upper', 'sole', 'laces', 'heel'].includes(catKey)) legacyMap[catKey] = catKey;
+    });
+    if (!Object.keys(components).length) return null;
+    return {
+      displayName: product.shoe_name || product.name || 'Custom 3D Shoe',
+      modelPath: modelUrl,
+      draco: true,
+      supportsSoleProfile: Boolean(components.sole),
+      components: components,
+      legacyMap: legacyMap,
+      _isDynamicMapped: true
+    };
+  }
+  const baseVayelleConfig = (typeof vayelleGetConfig === 'function') ? vayelleGetConfig(modelConfigId) : null;
+  const serverModelUrl = (SERVER_SHOE && (SERVER_SHOE.model_url || (SERVER_SHOE.cloudinary_model && SERVER_SHOE.cloudinary_model.secure_url))) || '';
+  const vayelleConfig = baseVayelleConfig
+    ? ((serverModelUrl && /^https?:\/\//i.test(serverModelUrl))
+        ? Object.assign({}, baseVayelleConfig, { modelPath: serverModelUrl, _localModelPath: baseVayelleConfig.modelPath })
+        : baseVayelleConfig)
+    : buildViewerDynamicConfig(SERVER_SHOE);
+
+  /* ── Legacy color params (backward compat with studio URL) ── */
+  const legacyColors = {
+    upper : params.get('upper')  || '#E55B3C',
+    sole  : params.get('sole')   || '#1A1A1A',
+    toe   : params.get('toe')    || '#FFFFFF',
+    heel  : params.get('heel')   || '#1A1A1A',
+    laces : params.get('laces')  || '#FFFFFF',
+    stripe: params.get('stripe') || '#E55B3C',
+  };
+
+  /* ── Build initial component colors ── */
+  let compColors = {};
+  if (vayelleConfig) {
+    Object.keys(vayelleConfig.components).forEach(k => {
+      compColors[k] = allowedPalette.length ? allowedPalette[Object.keys(vayelleConfig.components).indexOf(k)%allowedPalette.length] : (vayelleConfig.components[k].default || '#FFFFFF');
+    });
+    // Apply legacy params via legacyMap
+    if (vayelleConfig.legacyMap) {
+      Object.keys(vayelleConfig.legacyMap).forEach(lk => {
+        const ck = vayelleConfig.legacyMap[lk];
+        if (legacyColors[lk] && ck) compColors[ck] = legacyColors[lk];
+      });
+    }
+    // Apply comp_ params from URL
+    params.forEach((val, key) => {
+      if (key.startsWith('comp_')) compColors[key.slice(5)] = val;
+    });
+    if (allowedPalette.length) {
+      Object.keys(compColors).forEach((key,index) => {
+        if (!allowedPalette.includes(String(compColors[key]).toUpperCase())) compColors[key] = allowedPalette[index % allowedPalette.length];
+      });
+      Object.keys(vayelleConfig.legacyMap || {}).forEach(lk => {
+        const ck = vayelleConfig.legacyMap[lk];
+        if (ck && legacyColors[lk] && !allowedPalette.includes(String(legacyColors[lk]).toUpperCase())) legacyColors[lk] = compColors[ck];
+      });
+    }
+    if (typeof VayelleState !== 'undefined') {
+      VayelleState.setProductId(shoeId);
+      VayelleState.deserialize({ productId: shoeId, componentColors: compColors, material: matParam, sole: soleParam });
+    }
+  }
+
+  /* ── Material profiles ── */
+  const MAT_PROFILES = {
+    leather  : { roughness:0.42, metalness:0.02, bumpScale:0.010 },
+    suede    : { roughness:0.94, metalness:0.00, bumpScale:0.014 },
+    mesh     : { roughness:0.78, metalness:0.00, bumpScale:0.012 },
+    canvas   : { roughness:0.88, metalness:0.00, bumpScale:0.009 },
+    synthetic: { roughness:0.28, metalness:0.08, bumpScale:0.004 },
+  };
+  const viewerSurfaceTextures = {};
+  function getViewerSurfaceTexture(kind) {
+    if (viewerSurfaceTextures[kind]) return viewerSurfaceTextures[kind];
+    const size = 192, c = document.createElement('canvas'); c.width = c.height = size;
+    const ctx = c.getContext('2d'); ctx.fillStyle = '#808080'; ctx.fillRect(0, 0, size, size);
+    let seed = ({ leather:17, suede:31, mesh:47, canvas:61, synthetic:79 }[kind] || 101);
+    const rand = () => { seed = (seed * 9301 + 49297) % 233280; return seed / 233280; };
+    if (kind === 'mesh') {
+      ctx.strokeStyle='rgba(35,35,35,.46)'; ctx.lineWidth=1.4;
+      for(let x=-size;x<size*2;x+=9){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x+size,size);ctx.stroke();}
+      for(let x=-size;x<size*2;x+=9){ctx.beginPath();ctx.moveTo(x,size);ctx.lineTo(x+size,0);ctx.stroke();}
+    } else if (kind === 'canvas') {
+      for(let p=0;p<size;p+=5){ctx.strokeStyle=p%10?'rgba(35,35,35,.24)':'rgba(245,245,245,.30)';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(p,0);ctx.lineTo(p,size);ctx.stroke();ctx.beginPath();ctx.moveTo(0,p);ctx.lineTo(size,p);ctx.stroke();}
+    } else if (kind === 'leather') {
+      for(let i=0;i<1900;i++){const r=rand()*1.15+.25;ctx.fillStyle=rand()>.5?'rgba(35,35,35,.24)':'rgba(245,245,245,.22)';ctx.beginPath();ctx.ellipse(rand()*size,rand()*size,r*1.7,r,rand()*3.14,0,Math.PI*2);ctx.fill();}
+    } else if (kind === 'suede') {
+      for(let i=0;i<3400;i++){const r=rand()*1.1+.25;ctx.fillStyle=rand()>.52?'rgba(28,28,28,.30)':'rgba(245,245,245,.22)';ctx.beginPath();ctx.arc(rand()*size,rand()*size,r,0,Math.PI*2);ctx.fill();}
+    } else {
+      ctx.strokeStyle='rgba(45,45,45,.20)';ctx.lineWidth=1;for(let x=-size;x<size*2;x+=7){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x+size*.7,size);ctx.stroke();}
+    }
+    const tex = new THREE.CanvasTexture(c); tex.wrapS=tex.wrapT=THREE.RepeatWrapping; tex.repeat.set(2.2,2.2);
+    tex.anisotropy=Math.min(4,renderer.capabilities.getMaxAnisotropy());tex.needsUpdate=true;viewerSurfaceTextures[kind]=tex;return tex;
+  }
+
+  /* ── Three.js setup ── */
+  const container = document.getElementById('viewer-container');
+  const canvas    = document.getElementById('three-canvas');
+  let W = container.clientWidth, H = container.clientHeight;
+
+  const scene    = new THREE.Scene();
+  scene.background = new THREE.Color(0xf5f5f2);
+  scene.fog        = new THREE.Fog(0xf5f5f2, 18, 48);
+
+  const camera = new THREE.PerspectiveCamera(45, W/H, 0.01, 100);
+  camera.position.set(3, 2, 5);
+
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias:true });
+  renderer.setSize(W, H);
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  renderer.outputEncoding    = THREE.sRGBEncoding;
+  renderer.toneMapping       = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.1;
+
+  /* ── Lights ── */
+  scene.add(new THREE.AmbientLight(0xffffff, 0.6));
+  const dirLight = new THREE.DirectionalLight(0xffffff, 0.9);
+  dirLight.position.set(5, 8, 5);
+  scene.add(dirLight);
+  const fillLight = new THREE.DirectionalLight(0xd7d9de, 0.48);
+  fillLight.position.set(-4, 2, -4);
+  scene.add(fillLight);
+
+  /* ── Ground ── */
+  const ground = new THREE.Mesh(
+    new THREE.PlaneGeometry(14, 14),
+    new THREE.MeshStandardMaterial({ color:0xe8e8e3, roughness:0.94 })
+  );
+  ground.rotation.x = -Math.PI / 2;
+  ground.position.y = -1.4;
+  scene.add(ground);
+
+  /* ── OrbitControls ── */
+  let controls = null, autoRotate = true, wireframe = false;
+  if (typeof THREE.OrbitControls !== 'undefined') {
+    controls = new THREE.OrbitControls(camera, renderer.domElement);
+    controls.enableDamping  = true;
+    controls.dampingFactor  = 0.08;
+    controls.autoRotate     = autoRotate;
+    controls.autoRotateSpeed= 1.5;
+    controls.minDistance    = 1;
+    controls.maxDistance    = 20;
+    controls.target.set(0, 0.1, 0);
+  }
+
+  /* ── Helpers ── */
+  function threeColor(h){ return new THREE.Color(String(h).startsWith('#') ? h : '#'+h); }
+  function hexInt(h){ return parseInt(String(h).replace('#',''), 16); }
+
+  /* ── GLB state ── */
+  let glbGroup  = null;
+  let matLookup = {};   // { componentKey: [THREE.Material, ...] }
+  let viewerSoleMeshes = [];
+  const VIEWER_DESIGN_ASSETS = new Map(({{ (deco_assets or [])|tojson }}).map(asset => [asset.asset_id, asset.image_path]));
+  const viewerDecalOverlays = [];
+  const viewerDecalImageCache = {};
+  function viewerResolveDecalMesh(record) {
+    if(!glbGroup) return null;
+    const path=Array.isArray(record.mesh_path)?record.mesh_path.slice():[];
+    // Studio stores a path from its wrapper group; the standalone viewer's root is the GLTF scene itself.
+    if(path.length && (!path[0].name || path[0].name===glbGroup.name)) path.shift();
+    let node=glbGroup;
+    for(const entry of path){let next=node.children[entry.index];if(!next||(entry.name&&next.name!==entry.name))next=node.children.find(child=>child.name===entry.name);if(!next){node=null;break;}node=next;}
+    if(node&&node.isMesh)return node;
+    let match=null;glbGroup.traverse(obj=>{if(!match&&obj.isMesh&&obj.name===record.mesh_name)match=obj;});return match;
+  }
+  function viewerLoadDesignImage(assetId){
+    if(viewerDecalImageCache[assetId])return Promise.resolve(viewerDecalImageCache[assetId]);
+    return new Promise((resolve,reject)=>{const image=new Image();image.onload=()=>{viewerDecalImageCache[assetId]=image;resolve(image);};image.onerror=reject;image.src=VIEWER_DESIGN_ASSETS.get(assetId)||('/static/designs/'+assetId+'.svg');});
+  }
+  function viewerClearDecalOverlays(){
+    viewerDecalOverlays.splice(0).forEach(overlay=>{if(overlay.parent)overlay.parent.remove(overlay);if(overlay.material){const mats=Array.isArray(overlay.material)?overlay.material:[overlay.material];mats.forEach(m=>{if(m.map)m.map.dispose();m.dispose();});}});
+  }
+  async function viewerApplyUVDecals(){
+    if(!glbGroup||!THREE)return;
+    viewerClearDecalOverlays();
+    const records=(viewerDecos||[]).filter(d=>d&&d.layer_type==='uv_decal'&&d.visible!==false&&(!d.product_id||String(d.product_id)===String(shoeId))&&VIEWER_DESIGN_ASSETS.has(d.asset_id));
+    const byMesh=new Map();
+    records.forEach(record=>{const mesh=viewerResolveDecalMesh(record);if(!mesh||!mesh.geometry||!mesh.geometry.attributes||!mesh.geometry.attributes.uv)return;if(!byMesh.has(mesh))byMesh.set(mesh,[]);byMesh.get(mesh).push(record);});
+    for(const [mesh,meshRecords] of byMesh.entries()){
+      const size=1024,paint=document.createElement('canvas');paint.width=paint.height=size;const ctx=paint.getContext('2d');ctx.clearRect(0,0,size,size);
+      for(const record of meshRecords){
+        try{
+          const image=await viewerLoadDesignImage(record.asset_id);const u=Math.max(0,Math.min(1,Number(record.u)||0)),v=Math.max(0,Math.min(1,Number(record.v)||0));
+          const w=Math.max(.025,Math.min(.45,Number(record.width_u)||.12))*size;const h=Math.max(.025,Math.min(.45,Number(record.height_v)||.12))*size;
+          ctx.save();ctx.translate(u*size,v*size);ctx.rotate(-(Number(record.rotation)||0)*Math.PI/180);
+          if(record.tint){const tmp=document.createElement('canvas');tmp.width=image.naturalWidth||128;tmp.height=image.naturalHeight||128;const t=tmp.getContext('2d');t.drawImage(image,0,0,tmp.width,tmp.height);t.globalCompositeOperation='source-in';t.fillStyle=record.tint;t.fillRect(0,0,tmp.width,tmp.height);ctx.drawImage(tmp,-w/2,-h/2,w,h);}
+          else ctx.drawImage(image,-w/2,-h/2,w,h);
+          ctx.restore();
+        }catch(error){console.warn('[VAYELLE Viewer] Could not load decal',record.asset_id,error);}
+      }
+      const texture=new THREE.CanvasTexture(paint);texture.flipY=false;texture.encoding=THREE.sRGBEncoding;texture.generateMipmaps=true;texture.minFilter=THREE.LinearMipmapLinearFilter;texture.needsUpdate=true;
+      const original=Array.isArray(mesh.material)?mesh.material:[mesh.material];const overlayMat=new THREE.MeshBasicMaterial({map:texture,transparent:true,alphaTest:.002,depthWrite:false,depthTest:true,side:THREE.DoubleSide,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2,toneMapped:false});
+      const mats=Array.isArray(mesh.material)?original.map(()=>overlayMat):overlayMat;const overlay=new THREE.Mesh(mesh.geometry,mats);overlay.name='VAYELLE_VIEWER_UV_DECAL_'+(mesh.name||'mesh');overlay.position.copy(mesh.position);overlay.quaternion.copy(mesh.quaternion);overlay.scale.copy(mesh.scale);overlay.visible=mesh.visible;overlay.renderOrder=(mesh.renderOrder||0)+2;overlay.frustumCulled=false;overlay.userData.vayelleDecalOverlay=true;mesh.parent.add(overlay);viewerDecalOverlays.push(overlay);
+    }
+  }
+
+  function viewerClearPhysicalDetails(){
+    if(!glbGroup)return;
+    glbGroup.traverse(parent=>{const matches=parent.children.filter(child=>child.userData&&child.userData.vayelleViewerPhysicalDetail);matches.forEach(group=>{parent.remove(group);group.traverse(obj=>{if(obj.geometry)obj.geometry.dispose();if(obj.material){const mats=Array.isArray(obj.material)?obj.material:[obj.material];mats.forEach(m=>m&&m.dispose&&m.dispose());}});});});
+  }
+  function viewerApplyPhysicalDetails(){
+    if(!glbGroup||!THREE)return;
+    viewerClearPhysicalDetails();
+    (viewerDecos||[]).filter(d=>d&&d.layer_type==='physical_detail'&&d.visible!==false&&(!d.product_id||String(d.product_id)===String(shoeId))&&Array.isArray(d.local_position)).forEach(record=>{
+      const mesh=viewerResolveDecalMesh(record);if(!mesh)return;
+      const group=new THREE.Group();group.position.fromArray(record.local_position);const normal=new THREE.Vector3().fromArray(record.local_normal||[0,0,1]).normalize();group.quaternion.setFromUnitVectors(new THREE.Vector3(0,0,1),normal);group.userData.vayelleViewerPhysicalDetail=true;
+      const radius=Number(record.radius)||.011;
+      if(record.category==='pearls'){
+        const points=[[0,0],[-1.55,0],[1.55,0],[0,1.55],[0,-1.55],[-1.1,1.1],[1.1,-1.1]];
+        points.forEach((pt,index)=>{const mat=new THREE.MeshPhysicalMaterial({color:record.tint||0xf5eee0,roughness:.19,metalness:.06,clearcoat:.95,clearcoatRoughness:.12});const bead=new THREE.Mesh(new THREE.SphereGeometry(radius*(index===0?1.12:1),16,12),mat);bead.position.set(pt[0]*radius,pt[1]*radius,radius*.42);bead.castShadow=true;group.add(bead);});
+      }else{
+        const points=[[0,0],[-1.7,0],[1.7,0],[0,1.7],[0,-1.7]];
+        points.forEach((pt,index)=>{const mat=new THREE.MeshPhysicalMaterial({color:record.tint||0xd8e9f4,roughness:.13,metalness:.16,clearcoat:1,clearcoatRoughness:.08});const gem=new THREE.Mesh(new THREE.OctahedronGeometry(radius*(index===0?1.25:1),0),mat);gem.position.set(pt[0]*radius,pt[1]*radius,radius*.42);gem.castShadow=true;group.add(gem);});
+      }
+      mesh.add(group);group.visible=record.visible!==false;
+    });
+  }
+
+  /* ── VAYELLE component color application ── */
+  function applyVayelleColors(colors) {
+    Object.keys(colors).forEach(key => {
+      const mats = matLookup[key];
+      if (!mats) return;
+      const c = new THREE.Color(colors[key]);
+      mats.forEach(m => { m.color.set(c); m.needsUpdate = true; });
+    });
+  }
+
+  function applyViewerMaterialProfile() {
+    const viewerMatKind = MAT_PROFILES[matParam] ? matParam : 'mesh';
+    const profile = MAT_PROFILES[viewerMatKind];
+    Object.keys(matLookup).forEach(key => {
+      const isSole = key.toLowerCase() === 'sole';
+      const isHardware = /(rings|hook|hardware|eyelet)/i.test(key);
+      const isStitch = /stitch/i.test(key);
+      (matLookup[key] || []).forEach(m => {
+        if (typeof m.roughness === 'number') m.roughness = isHardware ? 0.26 : (isSole ? 0.78 : (isStitch ? 0.9 : profile.roughness));
+        if (typeof m.metalness === 'number') m.metalness = isHardware ? 0.72 : (isSole || isStitch ? 0.02 : profile.metalness);
+        const textureEligible = !isSole && !isHardware && !isStitch && !/(lace|insole|inside|lining|tag|patch)/i.test(key);
+        if (textureEligible) {
+          m.bumpMap = getViewerSurfaceTexture(viewerMatKind);
+          m.bumpScale = profile.bumpScale;
+        }
+        m.needsUpdate = true;
+      });
+    });
+  }
+
+  function applyViewerSoleProfile() {
+    if (!vayelleConfig || vayelleConfig.supportsSoleProfile === false || !viewerSoleMeshes.length) return;
+    const profiles = {
+      flat: { heel: 1.00, toe: 1.00 },
+      platform: { heel: 1.34, toe: 1.34 },
+      chunky: { heel: 1.52, toe: 1.46 },
+      runner: { heel: 1.24, toe: 1.10 },
+      wedge: { heel: 1.56, toe: 1.04 }
+    };
+    const profile = profiles[soleParam || 'flat'] || profiles.flat;
+    const heelDirection = Number(vayelleConfig.heelDirection || vayelleConfig.heelDirectionX || 1);
+    viewerSoleMeshes.forEach(mesh => {
+      const base = mesh.userData.vayelleSoleBasePositions;
+      const bounds = mesh.userData.vayelleSoleBounds;
+      const attribute = mesh.geometry && mesh.geometry.attributes.position;
+      if (!base || !bounds || !attribute) return;
+      const output = attribute.array;
+      const axisIndex = Number(mesh.userData.vayelleSoleAxisIndex || 0);
+      const span = Math.max(0.0001, bounds.maxAxis - bounds.minAxis);
+      for (let i = 0; i < base.length; i += 3) {
+        const along = base[i + axisIndex], y = base[i + 1];
+        const t = Math.max(0, Math.min(1, (along - bounds.minAxis) / span));
+        const heelT = heelDirection > 0 ? t : 1 - t;
+        const factor = profile.toe + (profile.heel - profile.toe) * heelT;
+        output[i] = base[i];
+        output[i + 1] = bounds.topY - (bounds.topY - y) * factor;
+        output[i + 2] = base[i + 2];
+      }
+      attribute.needsUpdate = true;
+      mesh.geometry.computeVertexNormals();
+      mesh.geometry.computeBoundingBox();
+      mesh.geometry.computeBoundingSphere();
+    });
+  }
+
+  /* ── Build component panel UI ── */
+  function buildCompPanel(cfg) {
+    const ctrl = document.getElementById('comp-controls');
+    if (!ctrl || !cfg) return;
+    const SWATCHES = allowedPalette.length ? allowedPalette : ['#FFFFFF','#1A1A1A','#E55B3C','#2563EB','#10B981','#F59E0B','#8B4E6B','#D4B996'];
+    let html = '';
+    Object.keys(cfg.components).forEach(key => {
+      const def = cfg.components[key];
+      const val = compColors[key] || def.default || '#FFFFFF';
+      html += `<div style="margin-bottom:10px;">
+        <div class="comp-row">
+          <label title="${key}">${def.label}</label>
+          ${allowedPalette.length ? '' : `<input type="color" value="${val}" data-comp="${key}"
+            oninput="onCompColorChange(this.dataset.comp, this.value)"
+            onchange="onCompColorChange(this.dataset.comp, this.value)" />`}
+        </div>
+        <div class="comp-swatches" style="margin-top:4px;padding-left:4px;">
+          ${SWATCHES.map(sw => `<span class="comp-swatch" style="background:${sw};"
+            onclick="onCompColorChange('${key}','${sw}')" title="${sw}"></span>`).join('')}
+        </div>
+      </div>`;
+    });
+    ctrl.innerHTML = html;
+    if (cfg.brandingNote || cfg.notes) {
+      const noteEl = document.getElementById('comp-panel-note');
+      if (noteEl) {
+        noteEl.textContent = '⚠ ' + (cfg.brandingNote || '') + (cfg.notes ? ' — ' + cfg.notes : '');
+        noteEl.style.display = 'block';
+      }
+    }
+  }
+
+  window.onCompColorChange = function(key, hex) {
+    if(allowedPalette.length && !allowedPalette.includes(String(hex).toUpperCase())) return;
+    compColors[key] = hex;
+    if (vayelleConfig && vayelleConfig.legacyMap) {
+      Object.keys(vayelleConfig.legacyMap).forEach(lk => { if (vayelleConfig.legacyMap[lk] === key) legacyColors[lk] = hex; });
+    }
+    if (typeof VayelleState !== 'undefined') VayelleState.setColor(key, hex);
+    applyVayelleColors({ [key]: hex });
+    const inp = document.querySelector(`input[data-comp="${key}"]`);
+    if (inp) inp.value = hex;
+    syncViewerCustomizationLinks();
+  };
+
+  /* ── Load VAYELLE GLB with Draco ── */
+  function loadVayelleGLB(cfg, onDone, onErr) {
+    const loader = (typeof createVayelleGLTFLoader === 'function') ? createVayelleGLTFLoader() : new THREE.GLTFLoader();
+    if (typeof createVayelleGLTFLoader !== 'function') {
+      if (typeof THREE.DRACOLoader !== 'undefined') {
+        const draco = new THREE.DRACOLoader();
+        draco.setDecoderPath('/static/draco/');
+        draco.preload();
+        loader.setDRACOLoader(draco);
+      }
+      if (typeof MeshoptDecoder !== 'undefined' && typeof loader.setMeshoptDecoder === 'function') {
+        loader.setMeshoptDecoder(MeshoptDecoder);
+      }
+    }
+    const overlay = document.getElementById('loading-overlay');
+    const badge   = document.getElementById('model-badge');
+
+    const startLoad = () => loader.load(
+      cfg.modelPath,
+      function(gltf) {
+        const group = gltf.scene;
+        const hidden = cfg.hiddenNodes || [];
+        matLookup = {};
+        viewerSoleMeshes = [];
+
+        group.traverse(function(obj) {
+          if (hidden.indexOf(obj.name) !== -1) { obj.visible = false; return; }
+          if (!obj.isMesh) return;
+          const mats = Array.isArray(obj.material) ? obj.material : [obj.material];
+
+          Object.keys(cfg.components).forEach(key => {
+            const def = cfg.components[key];
+            let matchedSoleMesh = false;
+            mats.forEach((m, i) => {
+              if (!m) return;
+              const materialNames = Array.isArray(def.matchNames) && def.matchNames.length ? def.matchNames : [key];
+              const meshNames = Array.isArray(def.meshNames) ? def.meshNames : [];
+              const match = (def.identifyBy === 'material' && materialNames.indexOf(m.name) !== -1) ||
+                            (def.identifyBy === 'node' && obj.name === key) ||
+                            (def.identifyBy === 'dynamic' && (meshNames.indexOf(obj.name) !== -1 || (m.name && def.matchNames && def.matchNames.indexOf(m.name) !== -1)));
+              if (match) {
+                const cl = m.clone();
+                if (Array.isArray(obj.material)) obj.material[i] = cl;
+                else obj.material = cl;
+                if (!matLookup[key]) matLookup[key] = [];
+                matLookup[key].push(cl);
+                if (key.toLowerCase() === 'sole') matchedSoleMesh = true;
+              }
+            });
+            if (key.toLowerCase() === 'sole' && def.identifyBy === 'node' && obj.name === key) matchedSoleMesh = true;
+            if (matchedSoleMesh && obj.geometry && !obj.userData.vayelleSoleBasePositions) {
+              obj.geometry = obj.geometry.clone();
+              const position = obj.geometry.attributes.position;
+              if (position) {
+                const base = new Float32Array(position.array);
+                const axisIndex = vayelleConfig.soleAxis === 'z' ? 2 : 0;
+                let minAxis = Infinity, maxAxis = -Infinity, topY = -Infinity;
+                for (let vi = 0; vi < base.length; vi += 3) {
+                  minAxis = Math.min(minAxis, base[vi + axisIndex]);
+                  maxAxis = Math.max(maxAxis, base[vi + axisIndex]);
+                  topY = Math.max(topY, base[vi + 1]);
+                }
+                obj.userData.vayelleSoleBasePositions = base;
+                obj.userData.vayelleSoleAxisIndex = axisIndex;
+                obj.userData.vayelleSoleBounds = { minAxis, maxAxis, topY };
+                viewerSoleMeshes.push(obj);
+              }
+            }
+          });
+        });
+
+        // Center + scale
+        const box    = new THREE.Box3().setFromObject(group);
+        const center = box.getCenter(new THREE.Vector3());
+        const size   = box.getSize(new THREE.Vector3());
+        const sc     = 2.5 / Math.max(size.x, size.y, size.z);
+        group.scale.setScalar(sc);
+        group.position.sub(center.multiplyScalar(sc));
+
+        applyVayelleColors(compColors);
+        scene.add(group);
+        glbGroup = group;
+        applyViewerMaterialProfile();
+        applyViewerSoleProfile();
+        viewerApplyUVDecals();
+        viewerApplyPhysicalDetails();
+
+        if (overlay) overlay.style.display = 'none';
+        if (badge)   badge.textContent = cfg.displayName + ' — Live 3D';
+        if (cfg.cameraPos) camera.position.set(...cfg.cameraPos);
+        if (cfg.cameraTarget && controls) { controls.target.set(...cfg.cameraTarget); controls.update(); }
+
+        if (onDone) onDone(group);
+      },
+      function(xhr) {
+        if (overlay && xhr.total) {
+          const pct = Math.round(xhr.loaded / xhr.total * 100);
+          const lbl = document.getElementById('load-label-text');
+          if (lbl) lbl.textContent = 'Loading ' + (cfg.displayName||'model') + '… ' + pct + '%';
+        }
+      },
+      function(err) {
+        if (cfg._localModelPath && cfg.modelPath !== cfg._localModelPath) {
+          console.warn('[VAYELLE 3D] Remote GLB failed, falling back to local modelPath:', cfg._localModelPath);
+          loadVayelleGLB(Object.assign({}, cfg, { modelPath: cfg._localModelPath }), onDone, onErr);
+          return;
+        }
+        console.error('[VAYELLE 3D] GLB load error:', err);
+        if (overlay) overlay.style.display = 'none';
+        const errOverlay = document.getElementById('error-overlay');
+        const errMsg     = document.getElementById('error-msg');
+        if (errOverlay) errOverlay.style.display = 'flex';
+        if (errMsg)     errMsg.textContent = 'Failed to load: ' + cfg.modelPath;
+        if (onErr) onErr(err);
+        else buildFallbackShoe();
+      }
+    );
+    if (typeof whenVayelleDecodersReady === 'function') whenVayelleDecodersReady().then(startLoad);
+    else startLoad();
+  }
+
+  /* ── Load legacy GLB (non-Draco) ── */
+  function loadLegacyGLB() {
+    if (typeof THREE.GLTFLoader === 'undefined') { buildFallbackShoe(); return; }
+    const loader = (typeof createVayelleGLTFLoader === 'function') ? createVayelleGLTFLoader() : new THREE.GLTFLoader();
+    const overlay = document.getElementById('loading-overlay');
+    const startLegacy = () => loader.load('/static/models/customizer_shoe.glb',
+      function(gltf) {
+        glbGroup = gltf.scene;
+        glbGroup.scale.set(1.4,1.4,1.4);
+        glbGroup.position.set(0,-0.25,0);
+        applyLegacyColors(glbGroup, legacyColors);
+        scene.add(glbGroup);
+        viewerApplyUVDecals();
+        viewerApplyPhysicalDetails();
+        if (overlay) overlay.style.display = 'none';
+        document.getElementById('model-badge').textContent = '3D — Sneaker Model';
+        if (designId) fetchAndApplyDesign();
+      },
+      function(xhr) {
+        if (overlay && xhr.total) {
+          const lbl = document.getElementById('load-label-text');
+          if (lbl) lbl.textContent = 'Loading 3D model… ' + Math.round(xhr.loaded/xhr.total*100) + '%';
+        }
+      },
+      function(err) { console.warn('Legacy GLB failed:', err); buildFallbackShoe(); if (overlay) overlay.style.display='none'; }
+    );
+    if (typeof whenVayelleDecodersReady === 'function') whenVayelleDecodersReady().then(startLegacy);
+    else startLegacy();
+  }
+
+  function loadManagerUploadedGLB(modelPath) {
+    const overlay = document.getElementById('loading-overlay');
+    const badge = document.getElementById('model-badge');
+    const loader = (typeof createVayelleGLTFLoader === 'function') ? createVayelleGLTFLoader() : new THREE.GLTFLoader();
+    if (typeof createVayelleGLTFLoader !== 'function') {
+      if (typeof THREE.DRACOLoader !== 'undefined') {
+        const dracoLoader = new THREE.DRACOLoader();
+        dracoLoader.setDecoderPath('/static/draco/');
+        dracoLoader.preload();
+        loader.setDRACOLoader(dracoLoader);
+      }
+      if (typeof MeshoptDecoder !== 'undefined' && typeof loader.setMeshoptDecoder === 'function') {
+        loader.setMeshoptDecoder(MeshoptDecoder);
+      }
+    }
+    const startManagerLoad = () => loader.load(modelPath, function(gltf) {
+      glbGroup = gltf.scene;
+      let meshCount = 0;
+      glbGroup.traverse(function(obj) {
+        if (!obj.isMesh) return;
+        meshCount += 1;
+        obj.castShadow = true;
+        obj.receiveShadow = true;
+        if (Array.isArray(obj.material)) obj.material = obj.material.map(m => m ? m.clone() : m);
+        else if (obj.material) obj.material = obj.material.clone();
+      });
+      const bounds = new THREE.Box3().setFromObject(glbGroup);
+      if (!meshCount || bounds.isEmpty()) {
+        if (overlay) overlay.style.display = 'none';
+        document.getElementById('error-msg').textContent = 'This uploaded GLB has no visible 3D mesh.';
+        document.getElementById('error-overlay').style.display = 'flex';
+        return;
+      }
+      const center = bounds.getCenter(new THREE.Vector3());
+      const size = bounds.getSize(new THREE.Vector3());
+      const scale = 2.8 / Math.max(size.x, size.y, size.z, 0.0001);
+      glbGroup.scale.setScalar(scale);
+      glbGroup.position.sub(center.multiplyScalar(scale));
+      scene.add(glbGroup);
+      applyLegacyColors(glbGroup, legacyColors);
+      viewerApplyUVDecals();
+      viewerApplyPhysicalDetails();
+      if (overlay) overlay.style.display = 'none';
+      if (badge) badge.textContent = '3D Preview · Manager GLB';
+      const note = document.getElementById('comp-controls');
+      if (note) note.innerHTML = '<div style="font-size:.78rem;color:var(--text-muted);line-height:1.55;">This is a Manager-uploaded model. Mesh-specific colour mapping depends on the model structure. Use Design Studio for the full supported customization workflow.</div>';
+      if (designId) fetchAndApplyDesign();
+    }, function(xhr) {
+      if (overlay && xhr.total) {
+        const label = document.getElementById('load-label-text');
+        if (label) label.textContent = 'Loading uploaded 3D model… ' + Math.round(xhr.loaded / xhr.total * 100) + '%';
+      }
+    }, function(error) {
+      console.error('[VAYELLE Viewer] Manager GLB load failed:', error);
+      if (overlay) overlay.style.display = 'none';
+      const message = document.getElementById('error-msg');
+      if (message) message.textContent = 'The uploaded model could not be loaded. Check its GLB file and any compression extensions.';
+      const errorOverlay = document.getElementById('error-overlay');
+      if (errorOverlay) errorOverlay.style.display = 'flex';
+    });
+    if (typeof whenVayelleDecodersReady === 'function') whenVayelleDecodersReady().then(startManagerLoad);
+    else startManagerLoad();
+  }
+
+  /* ── Apply colors to legacy GLB by name heuristics ── */
+  function applyLegacyColors(group, colors) {
+    const prof = MAT_PROFILES[matParam] || MAT_PROFILES.mesh;
+    group.traverse(o => {
+      if (!o.isMesh || !o.material) return;
+      if (!o._vayelleCloned) { o.material = o.material.clone(); o._vayelleCloned = true; }
+      const name = (o.name||'').toLowerCase(), mat = (o.material.name||'').toLowerCase();
+      if (name.includes('side')||name.includes('plane_1')||mat.includes('upper')) {
+        o.material.color.set(threeColor(colors.upper)); o.material.roughness=prof.roughness; o.material.metalness=prof.metalness;
+      } else if (name.includes('front')||mat.includes('sidedesign')) {
+        o.material.color.set(threeColor(colors.toe)); o.material.roughness=prof.roughness;
+      } else if (name.includes('back')||name.includes('middle_back')||mat.includes('bottumback')) {
+        o.material.color.set(threeColor(colors.heel)); o.material.roughness=prof.roughness;
+      } else if (name.includes('bottum')||name.includes('cube002')||mat.includes('sole')) {
+        o.material.color.set(threeColor(colors.sole)); o.material.roughness=0.75;
+      } else if (name.includes('lace')||name.includes('ring')||mat.includes('upper.002')) {
+        o.material.color.set(threeColor(colors.laces)); o.material.roughness=0.85;
+      } else if (name.includes('logo')||name.includes('stitch')||mat.includes('brick')) {
+        o.material.color.set(threeColor(colors.stripe)); o.material.roughness=0.5;
+      }
+      o.material.needsUpdate = true;
+    });
+  }
+
+  /* ── Procedural fallback ── */
+  let fallbackGroup=null;
+  function buildFallbackShoe() {
+    fallbackGroup = new THREE.Group();
+    const c = legacyColors;
+    const solMat  = new THREE.MeshStandardMaterial({color:hexInt(c.sole), roughness:0.75});
+    const upperMat= new THREE.MeshStandardMaterial({color:hexInt(c.upper),roughness:0.45});
+    const soleMesh = new THREE.Mesh(new THREE.BoxGeometry(2.4,0.24,0.88),solMat);
+    soleMesh.position.set(0,-0.3,0);
+    fallbackGroup.add(soleMesh);
+    const upperMesh = new THREE.Mesh(new THREE.BoxGeometry(1.85,0.68,0.78),upperMat);
+    upperMesh.position.set(-0.1,0.1,0);
+    fallbackGroup.add(upperMesh);
+    fallbackGroup.position.y=0.08;
+    scene.add(fallbackGroup);
+    document.getElementById('model-badge').textContent = '3D Preview (Geometric)';
+  }
+
+  /* ── Fetch saved design ── */
+  function fetchAndApplyDesign() {
+    if (!designId) return;
+    fetch('/api/designs/' + designId).then(r=>r.json()).then(d=>{
+      const ds = (d.design||d).design_state || (d.design||d);
+      if(ds&&Array.isArray(ds.decos)){viewerDecos=ds.decos;viewerApplyUVDecals();viewerApplyPhysicalDetails();}
+      if (ds && ds.material) matParam = ds.material;
+      if (ds && (ds.sole || ds.sole_style)) soleParam = ds.sole || ds.sole_style;
+      if (ds && ds.component_colors && Object.keys(matLookup).length) {
+        Object.assign(compColors, ds.component_colors);
+        if(allowedPalette.length)Object.keys(compColors).forEach((key,index)=>{if(!allowedPalette.includes(String(compColors[key]).toUpperCase()))compColors[key]=allowedPalette[index%allowedPalette.length];});
+        applyVayelleColors(compColors);
+        Object.keys(compColors).forEach(k=>{
+          const inp = document.querySelector(`input[data-comp="${k}"]`);
+          if (inp) inp.value = compColors[k];
+        });
+      } else if (ds && ds.colors) {
+        Object.assign(legacyColors, ds.colors);
+        if (glbGroup) applyLegacyColors(glbGroup, legacyColors);
+      }
+      if (glbGroup) { applyViewerMaterialProfile(); applyViewerSoleProfile(); }
+    }).catch(()=>{});
+  }
+
+  /* ── Nav links ── */
+  const backBtn = document.getElementById('backToStudioBtn');
+  const colorBtn = document.getElementById('viewerColorStudioBtn');
+  function syncViewerCustomizationLinks() {
+    const q = new URLSearchParams(window.location.search);
+    if (shoeId) q.set('shoe_id', shoeId);
+    if (modelConfigId) q.set('model_config_id', modelConfigId);
+    if (allowedPalette.length) q.set('palette', allowedPalette.join(','));
+    if (viewerDecos.length) q.set('decos', JSON.stringify(viewerDecos));
+    else q.delete('decos');
+    if (designId) q.set('design_id', designId);
+    Object.entries(legacyColors).forEach(([key, value]) => {
+      if (value) q.set(key, value);
+    });
+    Object.entries(compColors).forEach(([key, value]) => {
+      if (value) q.set('comp_' + key, value);
+    });
+    q.set('material', matParam);
+    q.set('sole_style', soleParam);
+
+    window.history.replaceState({}, '', window.location.pathname + '?' + q.toString());
+    if (backBtn) backBtn.href = '/studio?' + q.toString();
+
+    const colorParams = new URLSearchParams();
+    if (shoeId) colorParams.set('shoe_id', shoeId);
+    if (legacyColors.upper) colorParams.set('hex', legacyColors.upper.replace('#', ''));
+    if (colorBtn) colorBtn.href = '/colors?' + colorParams.toString();
+  }
+  syncViewerCustomizationLinks();
+
+  /* ── Global controls ── */
+  window.resetCamera = () => {
+    const cp = vayelleConfig && vayelleConfig.cameraPos    ? vayelleConfig.cameraPos    : [3,2,5];
+    const ct = vayelleConfig && vayelleConfig.cameraTarget ? vayelleConfig.cameraTarget : [0,0.1,0];
+    camera.position.set(...cp);
+    if (controls) { controls.target.set(...ct); controls.update(); }
+  };
+  window.resetColors = () => {
+    if (!vayelleConfig) return;
+    Object.keys(vayelleConfig.components).forEach(k => {
+      const def = vayelleConfig.components[k].default || '#FFFFFF';
+      compColors[k] = def;
+      const inp = document.querySelector(`input[data-comp="${k}"]`);
+      if (inp) inp.value = def;
+    });
+    Object.keys(vayelleConfig.legacyMap || {}).forEach(lk => {
+      const key = vayelleConfig.legacyMap[lk];
+      if (key && compColors[key]) legacyColors[lk] = compColors[key];
+    });
+    if (typeof VayelleState !== 'undefined') {
+      VayelleState.deserialize({ productId: shoeId, componentColors: compColors, material: matParam, sole: soleParam });
+    }
+    applyVayelleColors(compColors);
+    syncViewerCustomizationLinks();
+  };
+  window.toggleWireframe = () => {
+    wireframe = !wireframe;
+    const grp = glbGroup || fallbackGroup;
+    if (grp) grp.traverse(o=>{ if(o.isMesh) { const ms=Array.isArray(o.material)?o.material:[o.material]; ms.forEach(m=>{if(m)m.wireframe=wireframe;}); }});
+  };
+  window.toggleAutoRotate = () => {
+    autoRotate = !autoRotate;
+    if (controls) controls.autoRotate = autoRotate;
+  };
+
+  /* ── Render loop ── */
+  (function animate() {
+    requestAnimationFrame(animate);
+    if (controls) controls.update();
+    renderer.render(scene, camera);
+  })();
+
+  /* ── Resize ── */
+  window.addEventListener('resize', ()=>{
+    W = container.clientWidth; H = container.clientHeight;
+    camera.aspect = W/H; camera.updateProjectionMatrix();
+    renderer.setSize(W, H);
+  });
+
+  /* ── Kick off ── */
+  const managerModelPath = SERVER_SHOE && SERVER_SHOE.shoe_type === 'customizable' && !vayelleConfig
+    ? ((SERVER_SHOE.model && SERVER_SHOE.model.path) || SERVER_SHOE.model_path || SERVER_SHOE.model_url || '') : '';
+  if (managerModelPath) {
+    const ctrl = document.getElementById('comp-controls');
+    if (ctrl) ctrl.innerHTML = '<div style="font-size:.78rem;color:var(--text-muted);">Loading Manager-uploaded model…</div>';
+    loadManagerUploadedGLB(managerModelPath);
+  } else if (vayelleConfig) {
+    buildCompPanel(vayelleConfig);
+    loadVayelleGLB(vayelleConfig,
+      () => { if (designId) fetchAndApplyDesign(); },
+      () => loadLegacyGLB()
+    );
+  } else {
+    const ctrl = document.getElementById('comp-controls');
+    if (ctrl) ctrl.innerHTML = '<div style="font-size:0.78rem;color:var(--text-muted);">No component config for this shoe.</div>';
+    loadLegacyGLB();
+  }
+
+})();
+</script>
+{% endblock %}

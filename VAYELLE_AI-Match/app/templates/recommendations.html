@@ -1,0 +1,297 @@
+{% extends "base.html" %}
+{% block title %}Shoe Recommendations — VAYELLE{% endblock %}
+
+{% block extra_head %}
+<style>
+.reco-header { text-align:center; padding:40px 24px 24px; }
+.analysis-summary { background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:20px 24px; margin-bottom:28px; display:flex; align-items:center; gap:20px; flex-wrap:wrap; }
+.reco-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(240px,1fr)); gap:20px; }
+.reco-card { background:var(--surface); border:1px solid var(--border); border-radius:14px; overflow:hidden; transition:box-shadow .2s,transform .2s; }
+.reco-card:hover { box-shadow:0 6px 24px rgba(0,0,0,.13); transform:translateY(-2px); }
+.reco-preview { height:160px; display:flex; align-items:center; justify-content:center; font-size:4rem; background:var(--bg-alt,#f9f9f9); position:relative; }
+.reco-match-badge { position:absolute; top:10px; right:10px; background:var(--accent); color:#fff; font-size:0.7rem; font-weight:700; padding:3px 8px; border-radius:10px; }
+.reco-info { padding:14px 16px; }
+.reco-name { font-weight:700; font-size:0.95rem; color:var(--text-heading); margin-bottom:4px; }
+.reco-price { color:var(--accent); font-weight:700; font-size:0.9rem; margin-bottom:12px; }
+.style-tag-row { display:flex; gap:4px; flex-wrap:wrap; margin-bottom:10px; }
+.style-tag { font-size:0.75rem; padding:3px 9px; border-radius:12px; background:var(--bg); border:1px solid var(--border); }
+.gender-filter-bar { display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:20px; }
+.gender-filter-pill { padding:5px 14px; border-radius:999px; font-size:0.78rem; font-weight:700; border:1px solid var(--border); background:var(--surface); color:var(--text-heading); text-decoration:none; }
+.gender-filter-pill.active { background:#0F172A; color:#fff; border-color:#0F172A; }
+.reco-concepts-box { background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:20px 24px; margin-bottom:28px; }
+.reco-concepts-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px; margin-top:14px; }
+.reco-concept-card { background:var(--bg, #FAFAF8); border:1px solid var(--border); border-radius:14px; overflow:hidden; display:flex; flex-direction:column; }
+.reco-concept-img { aspect-ratio:1/1; background:#F1EFEA; position:relative; overflow:hidden; }
+.reco-concept-img img { width:100%; height:100%; object-fit:cover; display:block; }
+.reco-concept-badge { position:absolute; top:10px; left:10px; background:rgba(15,23,42,.85); color:#fff; font-size:0.68rem; font-weight:700; padding:4px 9px; border-radius:999px; }
+.reco-concept-body { padding:14px; display:flex; flex-direction:column; gap:7px; flex:1; }
+.reco-loading { display:none; align-items:center; gap:10px; padding:12px 14px; background:var(--bg); border:1px solid var(--border); border-radius:10px; font-size:0.85rem; margin-top:12px; }
+.reco-spinner { width:15px; height:15px; border:2px solid #CBD5E1; border-top-color:var(--accent); border-radius:50%; animation:reco-spin .8s linear infinite; }
+@keyframes reco-spin { to { transform:rotate(360deg); } }
+.reco-error { display:none; color:#dc2626; background:#fee2e2; border:1px solid #fecaca; border-radius:10px; padding:10px 14px; font-size:0.84rem; margin-top:12px; }
+@media(max-width:900px){ .reco-concepts-grid{grid-template-columns:repeat(2,minmax(0,1fr));} }
+@media(max-width:600px){ .reco-concepts-grid{grid-template-columns:1fr;} }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="reco-header">
+  <h2 style="font-weight:800;font-size:2rem;color:var(--text-heading);">✨ Shoe Recommendations</h2>
+  <p style="color:var(--text-muted);max-width:480px;margin:0 auto;">Shoes matched to your outfit's style profile.</p>
+</div>
+
+<div class="container" style="padding:0 24px 48px;">
+  {% if analysis %}
+    <div class="analysis-summary">
+      <div>
+        <div style="font-size:0.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--text-muted);margin-bottom:6px;">Your Style</div>
+        <span style="padding:5px 14px;background:var(--accent);color:#fff;border-radius:16px;font-weight:700;font-size:0.875rem;">{{ analysis.style_category or 'Casual' }}</span>
+        {% if target_gender and target_gender != 'All' %}
+          <span style="padding:5px 12px;background:#0F172A;color:#fff;border-radius:16px;font-weight:700;font-size:0.78rem;margin-left:6px;">{{ target_gender }}</span>
+        {% endif %}
+      </div>
+      {% if analysis.outfit_type %}
+        <div>
+          <div style="font-size:0.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--text-muted);margin-bottom:6px;">Detected Outfit</div>
+          <span style="font-weight:700;font-size:0.88rem;color:var(--text-heading);">{{ analysis.outfit_type }}</span>
+        </div>
+      {% endif %}
+      {% if analysis.dominant_colors %}
+        <div>
+          <div style="font-size:0.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--text-muted);margin-bottom:6px;">Outfit Colors</div>
+          <div style="display:flex;gap:6px;">
+            {% for color in analysis.dominant_colors[:5] %}
+              {% set hex_code = color.hex if color is mapping else color %}
+              <div style="width:28px;height:28px;border-radius:6px;background:{{ hex_code }};border:1px solid var(--border, #E5E7EB);" title="{{ color.name ~ ' (' ~ hex_code ~ ')' if color is mapping and color.name else hex_code }}"></div>
+            {% endfor %}
+          </div>
+        </div>
+      {% endif %}
+      <div style="margin-left:auto;display:flex;gap:8px;flex-wrap:wrap;">
+        <a href="{{ url_for('main.outfit_analysis') }}" class="btn btn-outline btn-sm">← Back to Analysis</a>
+        <a href="{{ url_for('main.outfit_upload') }}" class="btn btn-outline btn-sm">Change Outfit</a>
+      </div>
+    </div>
+
+    <!-- AI-Generated Matching Shoe Pictures -->
+    <div class="reco-concepts-box" id="recoConceptsSection">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;">
+        <div>
+          <h3 style="margin:0 0 4px;font-weight:800;font-size:1.15rem;">✨ AI-Generated Matching Shoe Pictures</h3>
+          <p style="margin:0;color:var(--text-muted);font-size:0.84rem;">Custom shoe concepts generated for your outfit — click <strong>Design in Studio</strong> on any picture to customize it.</p>
+        </div>
+        <button type="button" class="btn btn-outline btn-sm" id="recoRegenBtn" onclick="loadRecoConcepts(true)">🔄 Regenerate Pictures</button>
+      </div>
+      <div class="reco-loading" id="recoConceptsLoading">
+        <span class="reco-spinner" aria-hidden="true"></span>
+        <span>Generating custom matching shoe pictures… please wait…</span>
+      </div>
+      <div class="reco-error" id="recoConceptsError" role="alert"></div>
+      <div class="reco-concepts-grid" id="recoConceptsGrid">
+        {% if ai_concepts %}
+          {% for c in ai_concepts %}
+            <div class="reco-concept-card">
+              <div class="reco-concept-img">
+                <img src="{{ c.image_url }}" alt="{{ c.title }}">
+                <span class="reco-concept-badge">{{ c.style_label }}</span>
+              </div>
+              <div class="reco-concept-body">
+                <div style="font-weight:800;font-size:0.92rem;color:var(--text-heading);">{{ c.title }}</div>
+                <div style="font-size:0.78rem;color:var(--text-muted);line-height:1.45;">{{ c.subtitle }}</div>
+                <div style="display:flex;align-items:center;gap:6px;margin-top:auto;font-size:0.72rem;color:var(--text-muted);">
+                  <span style="width:14px;height:14px;border-radius:50%;background:{{ c.primary_color }};border:1px solid rgba(15,23,42,.2);"></span>
+                  <span style="width:14px;height:14px;border-radius:50%;background:{{ c.secondary_color }};border:1px solid rgba(15,23,42,.2);"></span>
+                  <span style="width:14px;height:14px;border-radius:50%;background:{{ c.accent_color }};border:1px solid rgba(15,23,42,.2);"></span>
+                  <span>Base: {{ c.base_shoe_name }}</span>
+                </div>
+                <a href="{{ url_for('main.studio') }}?shoe_id={{ c.base_shoe_id|urlencode }}&concept_id={{ c.id|urlencode }}&upper={{ c.primary_color|urlencode }}&sole={{ c.secondary_color|urlencode }}&material={{ c.material|urlencode }}"
+                   class="btn btn-accent btn-sm" style="text-align:center;margin-top:6px;">
+                  🎨 Design in Studio →
+                </a>
+              </div>
+            </div>
+          {% endfor %}
+        {% endif %}
+      </div>
+    </div>
+  {% else %}
+    <div style="background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:16px 24px;margin-bottom:28px;font-size:0.875rem;color:var(--text-muted);">
+      No outfit analysis found. Showing all shoes.
+      <a href="{{ url_for('main.outfit_upload') }}" style="margin-left:12px;">Upload outfit →</a>
+    </div>
+  {% endif %}
+
+  <div class="gender-filter-bar" id="recoOccasionBar">
+    <span style="font-size:0.78rem;font-weight:700;color:var(--text-muted);text-transform:uppercase;letter-spacing:.06em;">Occasion:</span>
+    {% for occ_val, occ_label in [('', '✨ Auto'), ('wedding', '💍 Wedding'), ('formal', '🎩 Formal'), ('casual', '👟 Casual'), ('regular', '🚶 Regular'), ('party', '🥂 Party'), ('sport', '🏃 Sport')] %}
+      <a href="{{ url_for('main.recommendations', occasion=(occ_val or 'auto'), gender=target_gender, shoe_style=(selected_shoe_style or 'auto') if target_gender != 'Men' else 'auto') }}"
+         class="gender-filter-pill {% if (selected_occasion or '') == occ_val %}active{% endif %}"
+         data-occasion="{{ occ_val }}">{{ occ_label }}</a>
+    {% endfor %}
+  </div>
+
+  {% if target_gender != 'Men' %}
+  <div class="gender-filter-bar" id="recoShoeStyleBar">
+    <span style="font-size:0.78rem;font-weight:700;color:var(--text-muted);text-transform:uppercase;letter-spacing:.06em;">Women's Heel / Style:</span>
+    {% for st_val, st_label in [('', '⊘ None'), ('high_heels', '👠 High Heels'), ('semi_heel', '👡 Semi Heel'), ('flat', '🥿 Flat'), ('wedge', '🩴 Wedge'), ('sandal', '👡 Sandal'), ('sneaker', '👟 Sneaker')] %}
+      <a href="{{ url_for('main.recommendations', occasion=(selected_occasion or 'auto'), gender=target_gender, shoe_style=(st_val or 'auto')) }}"
+         class="gender-filter-pill {% if (selected_shoe_style or '') == st_val %}active{% endif %}"
+         data-shoe-style="{{ st_val }}">{{ st_label }}</a>
+    {% endfor %}
+  </div>
+  {% endif %}
+
+  <div class="gender-filter-bar">
+    <span style="font-size:0.78rem;font-weight:700;color:var(--text-muted);text-transform:uppercase;letter-spacing:.06em;">Fit Filter:</span>
+    {% for g_opt in ['All', 'Men', 'Women', 'Unisex'] %}
+      <a href="{{ url_for('main.recommendations', style=selected_style, gender=g_opt, occasion=(selected_occasion or 'auto'), shoe_style=(selected_shoe_style or 'auto') if g_opt != 'Men' else 'auto') }}"
+         class="gender-filter-pill {% if target_gender == g_opt %}active{% endif %}">{{ g_opt }}</a>
+    {% endfor %}
+  </div>
+
+  {% if shoes %}
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px;">
+      <h3 style="margin:0;font-weight:800;font-size:1.1rem;color:var(--text-heading);">
+        Matching Shoes from Our Shop ({{ shoes|length }})
+      </h3>
+      {% if analysis %}
+        <span style="font-size:0.8rem;color:var(--text-muted);">
+          Filtered strictly for <strong>{{ target_gender }}</strong> · <strong>{{ selected_style }}</strong>
+        </span>
+      {% endif %}
+    </div>
+    <div class="reco-grid">
+      {% for shoe in shoes %}
+        <div class="reco-card">
+          <div class="reco-preview">
+            {% if shoe.get('cloudinary_url') or shoe.get('image_url') %}
+              <img src="{{ shoe.cloudinary_url or shoe.image_url }}" alt="{{ shoe.shoe_name or shoe.name }}" style="width:100%;height:100%;object-fit:contain;padding:16px;">
+            {% else %}
+              👟
+            {% endif %}
+            {% if analysis and analysis.style_category and (shoe.get('style') or shoe.get('category')) %}
+              {% set s_cat = (shoe.get('style') or shoe.get('category') or '')|lower %}
+              {% set a_cat = (analysis.style_category or '')|lower %}
+              {% if a_cat in s_cat or s_cat in a_cat %}
+                <span class="reco-match-badge">✓ Match</span>
+              {% endif %}
+            {% endif %}
+          </div>
+            <div class="reco-info">
+            <div class="reco-name">{{ shoe.shoe_name or shoe.name or 'VAYELLE Silhouette' }}</div>
+            <div style="display:flex;gap:6px;margin-bottom:6px;flex-wrap:wrap;">
+              {% if shoe.get('gender') %}<span class="style-tag">{{ shoe.gender }}</span>{% endif %}
+              {% if shoe.get('category') or shoe.get('type') %}<span class="style-tag">{{ shoe.category or shoe.type }}</span>{% endif %}
+            </div>
+            {% if shoe.get('match_reason') %}
+              <div style="font-size:0.74rem;color:var(--text-muted);margin-bottom:8px;">{{ shoe.match_reason }}</div>
+            {% endif %}
+            <div class="reco-price">৳{{ "{:,.0f}".format((shoe.base_price or shoe.price|default(2500))|float) }}</div>
+            <div style="display:flex;gap:6px;">
+              {% if shoe.get('is_customizable') %}
+                {% set primary_hex = (analysis.dominant_colors[0].hex if analysis and analysis.dominant_colors and analysis.dominant_colors[0] is mapping else '') %}
+                <a href="{{ url_for('main.studio') }}?shoe_id={{ shoe._id }}{% if primary_hex %}&upper={{ primary_hex|urlencode }}{% endif %}" class="btn btn-accent btn-sm">Customize</a>
+              {% endif %}
+              <a href="{{ url_for('main.shoe_detail', shoe_id=shoe._id|string) }}" class="btn btn-outline btn-sm">View</a>
+            </div>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  {% else %}
+    <div style="text-align:center;padding:60px 24px;color:var(--text-muted);">
+      <div style="font-size:4rem;margin-bottom:16px;">👟</div>
+      <h3>No matching shoes in our shop</h3>
+      {% if selected_occasion or selected_shoe_style %}
+        <p>No shoes in our shop match <strong>{{ target_gender }}</strong>{% if selected_occasion %} · <strong>{{ selected_occasion|title }}</strong>{% endif %}{% if selected_shoe_style %} · <strong>{{ selected_shoe_style|replace('_', ' ')|title }}</strong>{% endif %}. Try another option above or customize one of the AI-generated shoe designs in Design Studio.</p>
+      {% else %}
+        <p>Try browsing all shoes in Explore.</p>
+      {% endif %}
+      <a href="{{ url_for('main.explore') }}" class="btn btn-accent" style="margin-top:16px;">Explore Shoes</a>
+    </div>
+  {% endif %}
+</div>
+
+{% if analysis %}
+<script>
+function escapeRecoHtml(val) {
+  return String(val == null ? '' : val)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+function renderRecoConcepts(concepts) {
+  const grid = document.getElementById('recoConceptsGrid');
+  if (!grid || !Array.isArray(concepts)) return;
+  grid.innerHTML = concepts.map(c => {
+    const href = `{{ url_for('main.studio') }}?shoe_id=${encodeURIComponent(c.base_shoe_id || 'urban-runner')}&concept_id=${encodeURIComponent(c.id || '')}&upper=${encodeURIComponent(c.primary_color || '#192841')}&sole=${encodeURIComponent(c.secondary_color || '#18181B')}&material=${encodeURIComponent(c.material || 'leather')}`;
+    return `<div class="reco-concept-card">
+      <div class="reco-concept-img">
+        <img src="${escapeRecoHtml(c.image_url)}" alt="${escapeRecoHtml(c.title)}">
+        <span class="reco-concept-badge">${escapeRecoHtml(c.style_label || 'AI Concept')}</span>
+      </div>
+      <div class="reco-concept-body">
+        <div style="font-weight:800;font-size:0.92rem;color:var(--text-heading);">${escapeRecoHtml(c.title)}</div>
+        <div style="font-size:0.78rem;color:var(--text-muted);line-height:1.45;">${escapeRecoHtml(c.subtitle || '')}</div>
+        <div style="display:flex;align-items:center;gap:6px;margin-top:auto;font-size:0.72rem;color:var(--text-muted);">
+          <span style="width:14px;height:14px;border-radius:50%;background:${escapeRecoHtml(c.primary_color || '#192841')};border:1px solid rgba(15,23,42,.2);"></span>
+          <span style="width:14px;height:14px;border-radius:50%;background:${escapeRecoHtml(c.secondary_color || '#18181B')};border:1px solid rgba(15,23,42,.2);"></span>
+          <span style="width:14px;height:14px;border-radius:50%;background:${escapeRecoHtml(c.accent_color || '#D4AF37')};border:1px solid rgba(15,23,42,.2);"></span>
+          <span>Base: ${escapeRecoHtml(c.base_shoe_name || 'Studio Shoe')}</span>
+        </div>
+        <a href="${href}" class="btn btn-accent btn-sm" style="text-align:center;margin-top:6px;">🎨 Design in Studio →</a>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+async function loadRecoConcepts(forceRefresh) {
+  const loading = document.getElementById('recoConceptsLoading');
+  const errEl = document.getElementById('recoConceptsError');
+  const btn = document.getElementById('recoRegenBtn');
+  if (errEl) { errEl.style.display = 'none'; errEl.textContent = ''; }
+  if (loading) loading.style.display = 'flex';
+  if (btn) btn.disabled = true;
+  try {
+    const r = await fetch('{{ url_for("main.api_generate_outfit_shoe_concepts") }}', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'X-Requested-With': 'XMLHttpRequest' },
+      body: JSON.stringify({
+        force_refresh: Boolean(forceRefresh),
+        occasion: '{{ selected_occasion or "" }}',
+        shoe_style: '{{ selected_shoe_style or "" }}'
+      })
+    });
+    const d = await r.json().catch(() => null);
+    if (loading) loading.style.display = 'none';
+    if (btn) btn.disabled = false;
+    if (!r.ok || !d || !d.success || !Array.isArray(d.concepts)) {
+      if (errEl) {
+        errEl.textContent = 'Could not generate matching shoe pictures: ' + ((d && d.error) || 'Please try again.');
+        errEl.style.display = 'block';
+      }
+      return;
+    }
+    renderRecoConcepts(d.concepts);
+  } catch (e) {
+    if (loading) loading.style.display = 'none';
+    if (btn) btn.disabled = false;
+    if (errEl) {
+      errEl.textContent = 'Network error while generating matching shoe pictures.';
+      errEl.style.display = 'block';
+    }
+    console.error(e);
+  }
+}
+
+{% if not ai_concepts %}
+document.addEventListener('DOMContentLoaded', () => {
+  loadRecoConcepts(false);
+});
+{% endif %}
+</script>
+{% endif %}
+{% endblock %}

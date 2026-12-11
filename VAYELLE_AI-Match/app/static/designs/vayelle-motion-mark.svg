@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="384" viewBox="0 0 512 384" role="img" aria-label="VAYELLE Motion Mark">
+  <path d="M256 48 285 132 369 104 341 188 425 217 341 246 369 330 285 302 256 386 227 302 143 330 171 246 87 217 171 188 143 104 227 132Z" fill="#17211f" transform="translate(0 -25)"/>
+  <circle cx="256" cy="192" r="69" fill="#f3eee1"/>
+  <path d="m226 160 30 64 30-64" fill="none" stroke="#b84e31" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="256" cy="192" r="97" fill="none" stroke="#d7a84b" stroke-width="7" stroke-dasharray="34 17"/>
+</svg>

@@ -1,0 +1,139 @@
+{% extends "base.html" %}
+{% block title %}On-Foot Preview — VAYELLE{% endblock %}
+
+{% block extra_head %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/on_foot_preview.css') }}">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" crossorigin="anonymous"></script>
+<script src="{{ url_for('static', filename='js/GLTFLoader.js') }}"></script>
+<script src="{{ url_for('static', filename='js/DRACOLoader.js') }}"></script>
+<script src="{{ url_for('static', filename='js/meshopt_decoder.js') }}"></script>
+<script src="{{ url_for('static', filename='js/vayelle_gltf_loader.js') }}"></script>
+<script src="{{ url_for('static', filename='js/shoe_configs.js') }}"></script>
+<script src="{{ url_for('static', filename='js/vayelle_customizer_state.js') }}"></script>
+<script src="{{ url_for('static', filename='js/vayelle_deco_sync.js') }}"></script>
+<script src="{{ url_for('static', filename='js/vayelle_3d_decos.js') }}"></script>
+<script src="{{ url_for('static', filename='js/vayelle_peel_paint.js') }}"></script>
+<script src="{{ url_for('static', filename='js/vayelle_on_foot.js') }}"></script>
+{% endblock %}
+
+{% block content %}
+<div class="vy-onfoot-page-shell">
+  <div class="vy-onfoot-page-card">
+    <div class="vy-onfoot-header">
+      <div>
+        <span class="vy-onfoot-kicker">VAYELLE · Live Wearing Context</span>
+        <div class="vy-onfoot-title-row">
+          <h2 id="onFootModalTitle">On-Foot Preview</h2>
+          <div class="vy-onfoot-shoe-meta">
+            <span class="vy-onfoot-pill" id="onFootShoeName">{{ (shoe.shoe_name or shoe.name) if shoe else 'VAYELLE Runner' }}</span>
+            <span class="vy-onfoot-pill" id="onFootCategoryBadge">{{ shoe.category if shoe and shoe.category else 'Sneakers' }}</span>
+            <span class="vy-onfoot-pill is-context" id="onFootContextBadge">{{ on_foot_context.label if on_foot_context else "Unisex On-Foot Preview" }}</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="vy-onfoot-header-actions">
+        {% if peel_off_workspace %}
+        <a id="onFootReturnBtn" href="{{ url_for('main.peel_off_studio', shoe_id=shoe_id or 'vayelle-runner') }}" class="btn btn-primary btn-sm">← Return to Peel-off Studio</a>
+        {% else %}
+        <a id="onFootReturnBtn" href="{{ url_for('main.studio', shoe_id=shoe_id or 'urban-runner') }}" class="btn btn-primary btn-sm">← Return to Customization</a>
+        {% endif %}
+      </div>
+    </div>
+
+    <div class="vy-onfoot-body">
+      <div class="vy-onfoot-stage-col">
+        <div class="vy-onfoot-stage-wrap">
+          <canvas id="onFootCanvas" class="vy-onfoot-canvas" width="1280" height="800"></canvas>
+          <div id="onFootLoading" class="vy-onfoot-loading">
+            <div class="vy-onfoot-spinner" aria-hidden="true"></div>
+            <span id="onFootLoadingText">Rendering your customized shoe on-foot…</span>
+          </div>
+          <div id="onFootError" class="vy-onfoot-error" hidden></div>
+        </div>
+
+        <div class="vy-onfoot-toolbar">
+          <div class="vy-onfoot-zoom-group" role="group" aria-label="Preview zoom controls">
+            <button type="button" id="onFootZoomOutBtn" class="vy-onfoot-tool-btn" onclick="VayelleOnFoot.zoom(-0.2)">Zoom −</button>
+            <span id="onFootZoomReadout" class="vy-onfoot-zoom-readout">100%</span>
+            <button type="button" id="onFootZoomInBtn" class="vy-onfoot-tool-btn" onclick="VayelleOnFoot.zoom(0.2)">Zoom +</button>
+            <button type="button" id="onFootResetViewBtn" class="vy-onfoot-tool-btn" onclick="VayelleOnFoot.resetView()">Reset View</button>
+          </div>
+          <span id="onFootCaption" class="vy-onfoot-caption">Showing your live customized 3D footwear inside calibrated wearing contexts.</span>
+        </div>
+      </div>
+
+      <aside class="vy-onfoot-sidebar" aria-label="On-Foot context and scene templates">
+        {% if catalog_shoes %}
+        <div>
+          <label class="vy-onfoot-section-label" for="onFootShoePicker" style="display:block;">Previewed Shoe Model</label>
+          <select id="onFootShoePicker" class="form-control" style="width:100%;padding:8px 10px;border-radius:10px;border:1px solid #dcd8ce;font-size:.82rem;" onchange="if(this.value){window.location.href='/on-foot?shoe_id='+encodeURIComponent(this.value);}">
+            {% for item in catalog_shoes %}
+            {% if item.is_customizable %}
+            <option value="{{ item._id }}" {% if shoe and (item._id|string == shoe._id|string) %}selected{% endif %}>{{ item.shoe_name or item.name }} ({{ item.gender or 'Unisex' }} · {{ item.category or 'Sneakers' }})</option>
+            {% endif %}
+            {% endfor %}
+          </select>
+        </div>
+        {% endif %}
+
+        <div id="onFootGenderBox" {% if on_foot_context and not on_foot_context.allow_gender_switch %}hidden{% endif %}>
+          <div class="vy-onfoot-section-label">Wearing Context (Unisex)</div>
+          <div id="onFootGenderSwitch" class="vy-onfoot-gender-switch" role="group" aria-label="Choose Men's or Women's On-Foot Preview">
+            <button type="button" class="vy-onfoot-gender-btn is-active" data-gender="men" onclick="VayelleOnFoot.setGender('men')">Men's Preview</button>
+            <button type="button" class="vy-onfoot-gender-btn" data-gender="women" onclick="VayelleOnFoot.setGender('women')">Women's Preview</button>
+          </div>
+        </div>
+
+        <div>
+          <div class="vy-onfoot-section-label">Lifestyle / Foot Templates</div>
+          <div id="onFootTemplates" class="vy-onfoot-templates"></div>
+        </div>
+
+        <div class="vy-onfoot-note">
+          Templates automatically match Men's, Women's, or Unisex catalog metadata. Open this preview directly from Design Studio or Peel-off Studio to inspect unsaved edits live.
+        </div>
+      </aside>
+    </div>
+  </div>
+</div>
+
+<script>
+window.VAYELLE_ON_FOOT_TEMPLATES = {{ (on_foot_templates | default([])) | tojson }};
+(function () {
+  var serverShoe = {{ (shoe | tojson) if shoe else 'null' }};
+  var initialDesign = {{ (initial_design | tojson) if initial_design else 'null' }};
+  var shoeId = {{ (shoe_id or 'urban-runner') | tojson }};
+  var ds = (initialDesign && initialDesign.design_state) ? initialDesign.design_state : {};
+  var urlParams = new URLSearchParams(window.location.search);
+  var cfgId = (serverShoe && serverShoe.model_config_id) || shoeId;
+  var cfg = (typeof vayelleGetConfig === 'function') ? vayelleGetConfig(cfgId) : null;
+
+  var compColors = Object.assign({}, ds.component_colors || {});
+  urlParams.forEach(function (val, key) {
+    if (key.indexOf('comp_') === 0) compColors[key.slice(5)] = val;
+  });
+
+  var peelPaint = { peel_off: ds.peel_off || {}, paint_art: ds.paint_art || {} };
+  if (typeof VayellePeelPaint !== 'undefined') {
+    var draftPP = VayellePeelPaint.loadDraft(shoeId, urlParams.get('design_id') || '');
+    if (Object.keys(draftPP.peel_off || {}).length || Object.keys(draftPP.paint_art || {}).length) {
+      peelPaint = draftPP;
+    }
+  }
+
+  VayelleOnFoot.initStandalonePage({
+    shoeId: shoeId,
+    product: serverShoe || { _id: shoeId, shoe_name: 'VAYELLE Runner', category: 'Sneakers', gender: 'Unisex', model_config_id: cfgId },
+    customization: {
+      componentColors: compColors,
+      material: urlParams.get('material') || ds.material || (cfg && cfg.defaultMaterial) || 'mesh',
+      sole: urlParams.get('sole_style') || ds.sole || 'flat',
+      decos: ds.decos || [],
+      peel_off: peelPaint.peel_off || {},
+      paint_art: peelPaint.paint_art || {},
+    },
+  });
+})();
+</script>
+{% endblock %}

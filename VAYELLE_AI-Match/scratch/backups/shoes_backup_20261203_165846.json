@@ -1,0 +1,226 @@
+[
+  {
+    "_id": {
+      "$oid": "6af34e8d8b606f2441dea532"
+    },
+    "shoe_name": "Urban Runner",
+    "availability": "In Stock",
+    "base_price": 2500.0,
+    "category": "Sneakers",
+    "created_at": {
+      "$date": "2026-11-10T17:04:13.779Z"
+    },
+    "created_by": "system",
+    "description": "High-performance street runner with breathable mesh and reinforced heel.",
+    "gender": "Unisex",
+    "image_url": "https://res.cloudinary.com/jrhwnxlz/image/upload/q_auto/f_auto/c_limit,h_800,w_800/v1/vayelle/shoes/presets/shoe-black-runner.jpg"
+  },
+  {
+    "_id": {
+      "$oid": "6af34e8d8b606f2441dea533"
+    },
+    "shoe_name": "Cloud Street",
+    "availability": "In Stock",
+    "base_price": 3200.0,
+    "category": "Sneakers",
+    "created_at": {
+      "$date": "2026-11-10T17:04:13.779Z"
+    },
+    "created_by": "system",
+    "description": "Cloud-like cushioning with clean minimal aesthetics for everyday wear.",
+    "gender": "Unisex",
+    "image_url": "https://res.cloudinary.com/jrhwnxlz/image/upload/q_auto/f_auto/c_limit,h_800,w_800/v1/vayelle/shoes/presets/shoe-white.jpg"
+  },
+  {
+    "_id": {
+      "$oid": "6af34e8d8b606f2441dea534"
+    },
+    "shoe_name": "Mono Classic",
+    "availability": "In Stock",
+    "base_price": 2800.0,
+    "category": "Casual",
+    "created_at": {
+      "$date": "2026-11-10T17:04:13.779Z"
+    },
+    "created_by": "system",
+    "description": "Timeless two-tone design blending refined and urban street aesthetics.",
+    "gender": "Men",
+    "image_url": "https://res.cloudinary.com/jrhwnxlz/image/upload/q_auto/f_auto/c_limit,h_800,w_800/v1/vayelle/shoes/presets/shoe-black-beige.jpg"
+  },
+  {
+    "_id": {
+      "$oid": "6af34e8d8b606f2441dea535"
+    },
+    "shoe_name": "Retro Flex",
+    "availability": "In Stock",
+    "base_price": 3500.0,
+    "category": "Sneakers",
+    "created_at": {
+      "$date": "2026-11-10T17:04:13.779Z"
+    },
+    "created_by": "system",
+    "description": "Vintage-inspired flex sole meets modern durable materials.",
+    "gender": "Women",
+    "image_url": "https://res.cloudinary.com/jrhwnxlz/image/upload/q_auto/f_auto/c_limit,h_800,w_800/v1/vayelle/shoes/presets/shoe-retro.jpg"
+  },
+  {
+    "_id": {
+      "$oid": "6af34e8d8b606f2441dea536"
+    },
+    "shoe_name": "Urban Formal",
+    "availability": "In Stock",
+    "base_price": 4200.0,
+    "category": "Formal",
+    "created_at": {
+      "$date": "2026-11-10T17:04:13.779Z"
+    },
+    "created_by": "system",
+    "description": "Refined formal shoe with premium leather finish and all-day comfort.",
+    "gender": "Men",
+    "image_url": "https://res.cloudinary.com/jrhwnxlz/image/upload/q_auto/f_auto/c_limit,h_800,w_800/v1/vayelle/shoes/presets/shoe-formal.jpg"
+  },
+  {
+    "_id": {
+      "$oid": "6af34e8d8b606f2441dea537"
+    },
+    "shoe_name": "Daily Canvas",
+    "availability": "In Stock",
+    "base_price": 1900.0,
+    "category": "Casual",
+    "created_at": {
+      "$date": "2026-11-10T17:04:13.779Z"
+    },
+    "created_by": "system",
+    "description": "Lightweight canvas slip-on for effortless everyday summer styling.",
+    "gender": "Women",
+    "image_url": "https://res.cloudinary.com/jrhwnxlz/image/upload/q_auto/f_auto/c_limit,h_800,w_800/v1/vayelle/shoes/presets/shoe-canvas.jpg"
+  },
+  {
+    "_id": {
+      "$oid": "6af491c52167d30406f3c549"
+    },
+    "shoe_name": "Aero Flow Runner",
+    "availability": "In Stock",
+    "base_price": 4500.0,
+    "category": "Sneakers",
+    "created_at": {
+      "$date": "2026-11-11T16:03:17.267Z"
+    },
+    "created_by": "audit_manager@vayelle.com",
+    "description": "Engineered lightweight mesh with dynamic street cushioning.",
+    "gender": "Unisex",
+    "image_url": "https://res.cloudinary.com/jrhwnxlz/image/upload/q_auto/f_auto/c_limit,h_800,w_800/v1/vayelle/shoes/presets/shoe-black-runner.jpg"
+  },
+  {
+    "_id": {
+      "$oid": "6af8372f4378c78b8fe80553"
+    },
+    "shoe_name": "Apex Stride Pro",
+    "availability": "In Stock",
+    "base_price": 4200.0,
+    "category": "Sneakers",
+    "created_at": {
+      "$date": "2026-11-14T10:25:51.462Z"
+    },
+    "created_by": "manager@gmail.com",
+    "description": "Engineered athletic running sneaker featuring breathable black mesh, sculpted white cushioning midsole, and reinforced heel counter.",
+    "gender": "Men",
+    "image_url": "https://res.cloudinary.com/jrhwnxlz/image/upload/c_limit,f_auto,h_800,q_auto,w_800/v1794651950/vayelle/shoes/shoe_image_wy1v2v.jpg"
+  },
+  {
+    "_id": {
+      "$oid": "6af837314378c78b8fe80554"
+    },
+    "shoe_name": "Luna Minimal Casual",
+    "availability": "In Stock",
+    "base_price": 3600.0,
+    "category": "Casual",
+    "created_at": {
+      "$date": "2026-11-14T10:25:53.475Z"
+    },
+    "created_by": "manager@gmail.com",
+    "description": "Understated beige and off-white casual sneaker with subtle suede overlays and ultra-soft ergonomic insole for daily comfort.",
+    "gender": "Women",
+    "image_url": "https://res.cloudinary.com/jrhwnxlz/image/upload/c_limit,f_auto,h_800,q_auto,w_800/v1794651952/vayelle/shoes/shoe_image_dgnujs.jpg"
+  },
+  {
+    "_id": {
+      "$oid": "6af837334378c78b8fe80555"
+    },
+    "shoe_name": "Heritage Cognac Oxford",
+    "availability": "In Stock",
+    "base_price": 5800.0,
+    "category": "Formal",
+    "created_at": {
+      "$date": "2026-11-14T10:25:55.643Z"
+    },
+    "created_by": "manager@gmail.com",
+    "description": "Handcrafted classic brown leather formal dress shoe with refined cap-toe stitching, premium polished leather finish, and Goodyear welt.",
+    "gender": "Men",
+    "image_url": "https://res.cloudinary.com/jrhwnxlz/image/upload/c_limit,f_auto,h_800,q_auto,w_800/v1794651955/vayelle/shoes/shoe_image_vyyfuk.jpg"
+  },
+  {
+    "_id": {
+      "$oid": "6af837354378c78b8fe80556"
+    },
+    "shoe_name": "Vibe Classic White",
+    "availability": "In Stock",
+    "base_price": 3900.0,
+    "category": "Sneakers",
+    "created_at": {
+      "$date": "2026-11-14T10:25:57.749Z"
+    },
+    "created_by": "manager@gmail.com",
+    "description": "Clean minimalist all-white urban sneaker crafted with smooth leather, low-profile silhouette, and durable rubber cupsole.",
+    "gender": "Unisex",
+    "image_url": "https://res.cloudinary.com/jrhwnxlz/image/upload/c_limit,f_auto,h_800,q_auto,w_800/v1794651957/vayelle/shoes/shoe_image_mkpaln.jpg"
+  },
+  {
+    "_id": {
+      "$oid": "6afb0d0107eb060f2d211afe"
+    },
+    "shoe_name": "Rafaella \u2014 Everyday Casual Flat",
+    "category": "Casual",
+    "gender": "Women",
+    "description": "Rafaella is the everyday flat with a design that does a little more. The loopy upper construction creates an interesting texture on the surface \u2014 tactile, distinctive, and entirely handcrafted. PU leather throughout and memory foam underfoot make this a flat that is as durable as it is comfortable.",
+    "base_price": 1000.0,
+    "image_url": "https://res.cloudinary.com/jrhwnxlz/image/upload/c_limit,f_auto,h_800,q_auto,w_800/v1794837761/vayelle/shoes/stream_rpnnzs.jpg",
+    "availability": "Low Stock",
+    "created_at": {
+      "$date": "2026-11-16T14:02:41.647Z"
+    },
+    "created_by": "manager@gmail.com"
+  },
+  {
+    "_id": {
+      "$oid": "6afb0e3607eb060f2d211aff"
+    },
+    "shoe_name": "WOMEN'S COURT SHOES",
+    "category": "Formal",
+    "gender": "Women",
+    "description": "DESCRIPTION\r\nA stylish and elegant Ladies' slip-on mule designed for both comfort and sophistication. The shoe is made with a smooth finish and comes with a low round block heel for stability and ease of wear.",
+    "base_price": 4000.0,
+    "image_url": "https://res.cloudinary.com/jrhwnxlz/image/upload/c_limit,f_auto,h_800,q_auto,w_800/v1794838071/vayelle/shoes/shoe_image_z2zmak.jpg",
+    "availability": "In Stock",
+    "created_at": {
+      "$date": "2026-11-16T14:07:50.707Z"
+    },
+    "created_by": "manager@gmail.com"
+  },
+  {
+    "_id": {
+      "$oid": "6b0dcfdf8b0cee30cb94060f"
+    },
+    "shoe_name": "Tony Mens Dress",
+    "category": "Sneakers",
+    "gender": "Men",
+    "description": "",
+    "base_price": 1850.0,
+    "image_url": "https://res.cloudinary.com/jrhwnxlz/image/upload/c_limit,f_auto,h_800,q_auto,w_800/v1796067294/vayelle/shoes/shoe_image_rc0gk9.jpg",
+    "availability": "In Stock",
+    "created_at": {
+      "$date": "2026-11-30T19:34:55.634Z"
+    },
+    "created_by": "manager@gmail.com"
+  }
+]

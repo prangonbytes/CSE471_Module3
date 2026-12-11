@@ -1,0 +1,163 @@
+{% extends "base.html" %}
+{% set shoe_title = shoe.shoe_name or shoe.name or "VAYELLE Silhouette" %}
+{% set preview_images = shoe.get('preview_images') or {} %}
+{% set inferred_type = 'regular' if shoe.get('is_customizable') == false else ('customizable' if (shoe.get('model') or shoe.get('model_config_id') or shoe.get('has_3d_model') or shoe.get('is_customizable') or shoe.get('customization_mode') == '2d-only') else ('regular' if (shoe.category or '')|lower in ['formal','loafers','boots','heels','sandals'] else 'customizable')) %}
+{% set product_type = shoe.get('shoe_type') or inferred_type %}
+{% set detail_image = (preview_images.get('three_quarter') or shoe.cloudinary_url or shoe.image_url) if product_type == 'customizable' else (shoe.cloudinary_url or shoe.image_url) %}
+
+{% block title %}{{ shoe_title }} — VAYELLE{% endblock %}
+
+{% block content %}
+<section class="pdp-shell">
+  <nav class="pdp-breadcrumb">
+    <a href="{{ url_for('main.index') }}">Home</a><span>/</span>
+    <a href="{{ url_for('main.explore') }}">Shop</a><span>/</span>
+    <strong>{{ shoe_title }}</strong>
+  </nav>
+
+  <div class="pdp-grid">
+    <div class="pdp-gallery">
+      <div class="pdp-main-image">
+        {% if detail_image %}
+          <img id="pdpMainProductImage" src="{{ detail_image }}" alt="{{ shoe_title }}">
+        {% else %}
+          <span>VAYELLE</span>
+        {% endif %}
+      </div>
+
+      {% if is_customizable and preview_images %}
+        <div class="pdp-preview-thumbnails" aria-label="Generated views of the uploaded 3D shoe model" style="display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:7px;margin-top:10px;">
+          {% for view_key, view_label in [('three_quarter','3/4'),('side','Side'),('front','Front'),('rear','Rear'),('top','Top'),('bottom','Bottom')] %}
+            {% if preview_images.get(view_key) %}
+              <button type="button" class="pdp-preview-thumb" data-preview-src="{{ preview_images.get(view_key) }}" aria-label="Show {{ view_label }} view" aria-pressed="{{ 'true' if view_key == 'three_quarter' else 'false' }}" onclick="showPdpPreview(this)" style="border:1px solid {{ '#9a7444' if view_key == 'three_quarter' else '#dedbd3' }};padding:3px;background:#f6f5f1;cursor:pointer;min-width:0;">
+                <img src="{{ preview_images.get(view_key) }}" alt="{{ view_label }} view" loading="lazy" style="width:100%;height:64px;object-fit:contain;display:block;">
+                <span style="font-size:.62rem;color:#555;display:block;text-align:center;padding:3px 0;">{{ view_label }}</span>
+              </button>
+            {% endif %}
+          {% endfor %}
+        </div>
+      {% endif %}
+
+      <div class="pdp-gallery-note">
+        <span>{% if is_customizable and preview_images %}MODEL-GENERATED 3D VIEWS{% else %}PRODUCT IMAGE{% endif %}</span>
+        {% if is_customizable %}
+          <a href="{{ url_for('main.studio') }}?shoe_id={{ shoe._id|string }}">Open live 3D Design Studio ↗</a>
+        {% else %}
+          <span>Regular shoe · image gallery</span>
+        {% endif %}
+      </div>
+    </div>
+
+    <div class="pdp-details">
+      <div class="pdp-tags">
+        <span>{{ shoe.category or shoe.type or 'FOOTWEAR' }}</span>
+        <span>{{ shoe.gender or 'UNISEX' }}</span>
+        {% if product_type == 'customizable' %}<span>3D CUSTOMIZABLE</span>{% else %}<span>REGULAR SHOE</span>{% endif %}
+      </div>
+      <p class="eyebrow">VAYELLE ORIGINALS</p>
+      <h1>{{ shoe_title }}</h1>
+      <div class="pdp-price">৳{{ "{:,.0f}".format((shoe.price or shoe.base_price or 0)|float) }}</div>
+      <p class="pdp-description">{{ shoe.description or 'A thoughtfully designed VAYELLE silhouette, ready to make your own.' }}</p>
+
+      {% if shoe.get('editable_components') %}
+        <div class="pdp-component-list">
+          <h3>Customize these parts</h3>
+          <div>{% for part in shoe.editable_components %}<span>{{ part }}</span>{% endfor %}</div>
+        </div>
+      {% endif %}
+      {% if shoe.get('customization_mode') == 'multi-part-3d' %}
+        <p class="pdp-capability"><b>Component-level 3D customization.</b> Colour controls target the model parts listed above.</p>
+      {% elif shoe.get('customization_mode') == 'whole-shoe' %}
+        <p class="pdp-capability"><b>Whole-shoe 3D finish.</b> This model does not expose separate sole/panel meshes.</p>
+      {% elif shoe.get('customization_mode') == '2d-only' %}
+        <p class="pdp-capability"><b>2D design mode.</b> 3D material and geometry editing are not available for this base.</p>
+      {% endif %}
+
+      {% if is_customizable %}
+        <div class="pdp-actions">
+          <a class="btn btn-dark btn-lg" href="{{ url_for('main.studio') }}?shoe_id={{ shoe._id|string }}">Customize this shoe ↗</a>
+          <a class="btn btn-light-outline btn-lg" href="{{ url_for('colors.color_studio') }}?shoe_id={{ shoe._id|string }}&shoe_name={{ shoe_title|urlencode }}">Build a colour palette</a>
+        </div>
+      {% else %}
+        <p class="pdp-capability">This is a Regular Shoe. It can be purchased normally and does not open Design Studio.</p>
+        <div class="pdp-regular-cart" style="display:flex;gap:10px;align-items:end;flex-wrap:wrap;margin:22px 0;">
+          <label style="display:grid;gap:6px;font-size:.78rem;font-weight:700;">SIZE · EU
+            <select id="regularShoeSize" class="form-control" style="min-width:140px;">
+              <option value="">Choose size</option>
+              {% for size in range(35,48) %}<option value="{{ size }}">EU {{ size }}</option>{% endfor %}
+            </select>
+          </label>
+          <label style="display:grid;gap:6px;font-size:.78rem;font-weight:700;">QUANTITY
+            <input id="regularShoeQty" class="form-control" type="number" min="1" max="10" value="1" style="width:100px;">
+          </label>
+          <button type="button" class="btn btn-dark btn-lg" onclick="addRegularShoeToCart()">Add to Bag</button>
+        </div>
+        <p id="regularCartStatus" role="status" style="font-size:.82rem;color:#777;"></p>
+      {% endif %}
+
+      <div class="pdp-accordions">
+        <details><summary>Design & materials</summary><p>Surface-material appearance and available component controls depend on the selected shoe model and its included 3D geometry.</p></details>
+        <details><summary>Preview experience</summary><p>Open Design Studio to inspect the product gallery, switch between 2D design canvas and 3D view, and review the current configuration.</p></details>
+      </div>
+      <a class="pdp-back" href="{{ url_for('main.explore') }}">← Back to collection</a>
+    </div>
+  </div>
+</section>
+
+{% if is_customizable and preview_images %}
+<script>
+function showPdpPreview(button) {
+  const main = document.getElementById('pdpMainProductImage');
+  if (!main || !button || !button.dataset.previewSrc) return;
+  main.src = button.dataset.previewSrc;
+  document.querySelectorAll('.pdp-preview-thumb').forEach(item => {
+    const active = item === button;
+    item.style.borderColor = active ? '#9a7444' : '#dedbd3';
+    item.setAttribute('aria-pressed', active ? 'true' : 'false');
+  });
+}
+</script>
+{% endif %}
+
+{% if not is_customizable %}
+<script>
+async function addRegularShoeToCart() {
+  const size = document.getElementById('regularShoeSize');
+  const qty = document.getElementById('regularShoeQty');
+  const status = document.getElementById('regularCartStatus');
+  if (!size || !size.value) {
+    status.textContent = 'Please choose an EU shoe size.';
+    status.style.color = '#a22d27';
+    if (size) size.focus();
+    return;
+  }
+  const quantity = Math.max(1, Math.min(10, parseInt(qty.value, 10) || 1));
+  qty.value = String(quantity);
+  try {
+    const response = await fetch('{{ url_for("main.cart_add") }}', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        shoe_id: {{ shoe._id|string|tojson }},
+        shoe_name: {{ shoe_title|tojson }},
+        shoe_size_eu: size.value,
+        quantity: quantity,
+        material: 'mesh',
+        sole: 'flat',
+        decos: [],
+        design_name: 'Regular shoe'
+      })
+    });
+    const result = await response.json();
+    if (!response.ok || !result.success) throw new Error(result.error || 'Could not add this shoe to your bag.');
+    status.textContent = 'Added to bag. Taking you to checkout…';
+    status.style.color = '#17633a';
+    window.location.href = result.redirect || '{{ url_for("main.checkout") }}';
+  } catch (error) {
+    status.textContent = error.message;
+    status.style.color = '#a22d27';
+  }
+}
+</script>
+{% endif %}
+{% endblock %}

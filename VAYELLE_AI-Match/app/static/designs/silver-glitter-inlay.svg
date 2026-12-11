@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="260" viewBox="0 0 420 260">
+ <defs>
+  <linearGradient id="silver" x1="0" y1="0" x2=".9" y2="1"><stop stop-color="#fff"/><stop offset=".22" stop-color="#cbd0d8"/><stop offset=".48" stop-color="#747d8d"/><stop offset=".7" stop-color="#eef1f5"/><stop offset="1" stop-color="#7b8492"/></linearGradient>
+  <pattern id="glitter" width="21" height="19" patternUnits="userSpaceOnUse"><path d="M4 1l1.4 4 3.6 1.3-3.6 1.3L4 12 2.6 7.6 0 6.3l2.6-1.3z" fill="#fff"/><circle cx="15" cy="4" r="1.2" fill="#fff" opacity=".9"/><path d="M17 10l1 3 3 1-3 1-1 3-1-3-3-1 3-1z" fill="#dce8ff"/><circle cx="6" cy="17" r=".9" fill="#596477"/></pattern>
+  <clipPath id="patch"><path d="M32 68 C60 33 116 27 163 37 C214 13 270 29 301 44 C351 32 389 59 390 103 C411 149 373 204 319 206 C265 238 204 216 164 221 C102 239 47 213 38 174 C12 142 12 101 32 68Z"/></clipPath>
+  <filter id="shadow" x="-20%" y="-20%" width="140%" height="150%"><feGaussianBlur stdDeviation="7"/></filter>
+ </defs>
+ <path d="M32 74 C60 39 116 33 163 43 C214 19 270 35 301 50 C351 38 389 65 390 109 C411 155 373 210 319 212 C265 244 204 222 164 227 C102 245 47 219 38 180 C12 148 12 107 32 74Z" fill="#1b2330" opacity=".25" filter="url(#shadow)"/>
+ <g clip-path="url(#patch)"><rect x="12" y="20" width="400" height="220" fill="url(#silver)"/><rect x="12" y="20" width="400" height="220" fill="url(#glitter)" opacity=".9"/></g>
+ <path d="M32 68 C60 33 116 27 163 37 C214 13 270 29 301 44 C351 32 389 59 390 103" fill="none" stroke="#fff" stroke-width="2.5" opacity=".75"/>
+</svg>
